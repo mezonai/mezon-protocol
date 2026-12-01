@@ -28634,10 +28634,12 @@ func (x *ReviewVoiceJoinResponse) GetApproved() bool {
 }
 
 // A user's avatar decoration. frame: -1 hidden, 0 automatic (derived from the user id), n = frame n of the client catalog.
+// pro_plan: the user currently has Pro; clients draw the frame and the Pro badge only when it is set.
 type UserDecoration struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	UserId        int64                  `protobuf:"varint,1,opt,name=user_id,json=userId,proto3" json:"user_id,omitempty"`
 	Frame         int32                  `protobuf:"varint,2,opt,name=frame,proto3" json:"frame,omitempty"`
+	ProPlan       bool                   `protobuf:"varint,3,opt,name=pro_plan,json=proPlan,proto3" json:"pro_plan,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -28684,6 +28686,13 @@ func (x *UserDecoration) GetFrame() int32 {
 		return x.Frame
 	}
 	return 0
+}
+
+func (x *UserDecoration) GetProPlan() bool {
+	if x != nil {
+		return x.ProPlan
+	}
+	return false
 }
 
 // Read avatar decorations: up to 500 user_ids (clan_id 0), or the members of one clan (clan_id set, user_ids empty; the caller must be a member).
@@ -28739,7 +28748,7 @@ func (x *ListUserDecorationsRequest) GetClanId() int64 {
 	return 0
 }
 
-// user_ids mode: one entry per existing user (frame 0 when none is stored). clan_id mode: only members whose frame is not 0; a member left out has frame 0.
+// user_ids mode: one entry per existing user (frame 0 when none is stored). clan_id mode: only members whose frame is not 0 or who have Pro; a member left out has frame 0 and no Pro.
 type UserDecorationList struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Decorations   []*UserDecoration      `protobuf:"bytes,1,rep,name=decorations,proto3" json:"decorations,omitempty"`
@@ -31697,10 +31706,11 @@ const file_api_proto_rawDesc = "" +
 	"\n" +
 	"channel_id\x18\x01 \x01(\x03R\tchannelId\x12\x17\n" +
 	"\auser_id\x18\x02 \x01(\x03R\x06userId\x12\x1a\n" +
-	"\bapproved\x18\x03 \x01(\bR\bapproved\"?\n" +
+	"\bapproved\x18\x03 \x01(\bR\bapproved\"Z\n" +
 	"\x0eUserDecoration\x12\x17\n" +
 	"\auser_id\x18\x01 \x01(\x03R\x06userId\x12\x14\n" +
-	"\x05frame\x18\x02 \x01(\x05R\x05frame\"P\n" +
+	"\x05frame\x18\x02 \x01(\x05R\x05frame\x12\x19\n" +
+	"\bpro_plan\x18\x03 \x01(\bR\aproPlan\"P\n" +
 	"\x1aListUserDecorationsRequest\x12\x19\n" +
 	"\buser_ids\x18\x01 \x03(\x03R\auserIds\x12\x17\n" +
 	"\aclan_id\x18\x02 \x01(\x03R\x06clanId\"Q\n" +
