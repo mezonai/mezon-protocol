@@ -1658,4 +1658,6 @@ message VoiceJoinReviewedEvent {
 message UserDecorationUpdatedEvent {
   int64 user_id = 1;
   int32 frame = 2;
+  // The user's current Pro state; also sent when Pro is unlocked or expires.
+  bool pro_plan = 3;
 }

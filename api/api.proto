@@ -4077,9 +4077,11 @@ message ReviewVoiceJoinResponse {
 }
 
 // A user's avatar decoration. frame: -1 hidden, 0 automatic (derived from the user id), n = frame n of the client catalog.
+// pro_plan: the user currently has Pro; clients draw the frame and the Pro badge only when it is set.
 message UserDecoration {
   int64 user_id = 1;
   int32 frame = 2;
+  bool pro_plan = 3;
 }
 
 // Read avatar decorations: up to 500 user_ids (clan_id 0), or the members of one clan (clan_id set, user_ids empty; the caller must be a member).
@@ -4088,7 +4090,7 @@ message ListUserDecorationsRequest {
   int64 clan_id = 2;
 }
 
-// user_ids mode: one entry per existing user (frame 0 when none is stored). clan_id mode: only members whose frame is not 0; a member left out has frame 0.
+// user_ids mode: one entry per existing user (frame 0 when none is stored). clan_id mode: only members whose frame is not 0 or who have Pro; a member left out has frame 0 and no Pro.
 message UserDecorationList {
   repeated UserDecoration decorations = 1;
 }
