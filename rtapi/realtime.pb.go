@@ -11270,9 +11270,11 @@ func (x *VoiceJoinReviewedEvent) GetUrl() string {
 
 // A user's avatar decoration changed. frame: -1 hidden, 0 automatic, n = frame n of the client catalog.
 type UserDecorationUpdatedEvent struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	UserId        int64                  `protobuf:"varint,1,opt,name=user_id,json=userId,proto3" json:"user_id,omitempty"`
-	Frame         int32                  `protobuf:"varint,2,opt,name=frame,proto3" json:"frame,omitempty"`
+	state  protoimpl.MessageState `protogen:"open.v1"`
+	UserId int64                  `protobuf:"varint,1,opt,name=user_id,json=userId,proto3" json:"user_id,omitempty"`
+	Frame  int32                  `protobuf:"varint,2,opt,name=frame,proto3" json:"frame,omitempty"`
+	// The user's current Pro state; also sent when Pro is unlocked or expires.
+	ProPlan       bool `protobuf:"varint,3,opt,name=pro_plan,json=proPlan,proto3" json:"pro_plan,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -11319,6 +11321,13 @@ func (x *UserDecorationUpdatedEvent) GetFrame() int32 {
 		return x.Frame
 	}
 	return 0
+}
+
+func (x *UserDecorationUpdatedEvent) GetProPlan() bool {
+	if x != nil {
+		return x.ProPlan
+	}
+	return false
 }
 
 var File_rtapi_realtime_proto protoreflect.FileDescriptor
@@ -12292,10 +12301,11 @@ const file_rtapi_realtime_proto_rawDesc = "" +
 	"reviewerId\x12\x1a\n" +
 	"\bapproved\x18\x05 \x01(\bR\bapproved\x12\x14\n" +
 	"\x05token\x18\x06 \x01(\tR\x05token\x12\x10\n" +
-	"\x03url\x18\a \x01(\tR\x03url\"K\n" +
+	"\x03url\x18\a \x01(\tR\x03url\"f\n" +
 	"\x1aUserDecorationUpdatedEvent\x12\x17\n" +
 	"\auser_id\x18\x01 \x01(\x03R\x06userId\x12\x14\n" +
-	"\x05frame\x18\x02 \x01(\x05R\x05frameBe\n" +
+	"\x05frame\x18\x02 \x01(\x05R\x05frame\x12\x19\n" +
+	"\bpro_plan\x18\x03 \x01(\bR\aproPlanBe\n" +
 	"\x15com.mezon.mezon.rtapiB\rMezonRealtimeP\x01Z*github.com/mezonai/mezon-protocol/v2/rtapi\xaa\x02\x0eMezon.Protobufb\x06proto3"
 
 var (
