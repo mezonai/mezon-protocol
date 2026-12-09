@@ -4099,3 +4099,15 @@ message UserDecorationList {
 message UpdateUserDecorationRequest {
   int32 frame = 1;
 }
+
+// Toggle the privacy of a thread.
+message ChangeThreadPrivateRequest {
+  // The clan ID
+  int64 clan_id = 1;
+  // The ID of the parent channel of the thread.
+  int64 channel_id = 2;
+  // The ID of the thread to update.
+  int64 thread_id = 3;
+  // The current privacy of the thread (0 = public, 1 = private); the server flips it.
+  int32 channel_private = 4;
+}

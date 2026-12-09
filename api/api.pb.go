@@ -28838,6 +28838,79 @@ func (x *UpdateUserDecorationRequest) GetFrame() int32 {
 	return 0
 }
 
+// Toggle the privacy of a thread.
+type ChangeThreadPrivateRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// The clan ID
+	ClanId int64 `protobuf:"varint,1,opt,name=clan_id,json=clanId,proto3" json:"clan_id,omitempty"`
+	// The ID of the parent channel of the thread.
+	ChannelId int64 `protobuf:"varint,2,opt,name=channel_id,json=channelId,proto3" json:"channel_id,omitempty"`
+	// The ID of the thread to update.
+	ThreadId int64 `protobuf:"varint,3,opt,name=thread_id,json=threadId,proto3" json:"thread_id,omitempty"`
+	// The current privacy of the thread (0 = public, 1 = private); the server flips it.
+	ChannelPrivate int32 `protobuf:"varint,4,opt,name=channel_private,json=channelPrivate,proto3" json:"channel_private,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
+}
+
+func (x *ChangeThreadPrivateRequest) Reset() {
+	*x = ChangeThreadPrivateRequest{}
+	mi := &file_api_proto_msgTypes[393]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ChangeThreadPrivateRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ChangeThreadPrivateRequest) ProtoMessage() {}
+
+func (x *ChangeThreadPrivateRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_api_proto_msgTypes[393]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ChangeThreadPrivateRequest.ProtoReflect.Descriptor instead.
+func (*ChangeThreadPrivateRequest) Descriptor() ([]byte, []int) {
+	return file_api_proto_rawDescGZIP(), []int{393}
+}
+
+func (x *ChangeThreadPrivateRequest) GetClanId() int64 {
+	if x != nil {
+		return x.ClanId
+	}
+	return 0
+}
+
+func (x *ChangeThreadPrivateRequest) GetChannelId() int64 {
+	if x != nil {
+		return x.ChannelId
+	}
+	return 0
+}
+
+func (x *ChangeThreadPrivateRequest) GetThreadId() int64 {
+	if x != nil {
+		return x.ThreadId
+	}
+	return 0
+}
+
+func (x *ChangeThreadPrivateRequest) GetChannelPrivate() int32 {
+	if x != nil {
+		return x.ChannelPrivate
+	}
+	return 0
+}
+
 // A single user-role pair.
 type ChannelUserList_ChannelUser struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
@@ -28867,7 +28940,7 @@ type ChannelUserList_ChannelUser struct {
 
 func (x *ChannelUserList_ChannelUser) Reset() {
 	*x = ChannelUserList_ChannelUser{}
-	mi := &file_api_proto_msgTypes[396]
+	mi := &file_api_proto_msgTypes[397]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -28879,7 +28952,7 @@ func (x *ChannelUserList_ChannelUser) String() string {
 func (*ChannelUserList_ChannelUser) ProtoMessage() {}
 
 func (x *ChannelUserList_ChannelUser) ProtoReflect() protoreflect.Message {
-	mi := &file_api_proto_msgTypes[396]
+	mi := &file_api_proto_msgTypes[397]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -28983,7 +29056,7 @@ type ClanUserList_ClanUser struct {
 
 func (x *ClanUserList_ClanUser) Reset() {
 	*x = ClanUserList_ClanUser{}
-	mi := &file_api_proto_msgTypes[397]
+	mi := &file_api_proto_msgTypes[398]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -28995,7 +29068,7 @@ func (x *ClanUserList_ClanUser) String() string {
 func (*ClanUserList_ClanUser) ProtoMessage() {}
 
 func (x *ClanUserList_ClanUser) ProtoReflect() protoreflect.Message {
-	mi := &file_api_proto_msgTypes[397]
+	mi := &file_api_proto_msgTypes[398]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -29056,7 +29129,7 @@ type UpdateClanOrderRequest_ClanOrder struct {
 
 func (x *UpdateClanOrderRequest_ClanOrder) Reset() {
 	*x = UpdateClanOrderRequest_ClanOrder{}
-	mi := &file_api_proto_msgTypes[398]
+	mi := &file_api_proto_msgTypes[399]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -29068,7 +29141,7 @@ func (x *UpdateClanOrderRequest_ClanOrder) String() string {
 func (*UpdateClanOrderRequest_ClanOrder) ProtoMessage() {}
 
 func (x *UpdateClanOrderRequest_ClanOrder) ProtoReflect() protoreflect.Message {
-	mi := &file_api_proto_msgTypes[398]
+	mi := &file_api_proto_msgTypes[399]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -29121,7 +29194,7 @@ type RoleUserList_RoleUser struct {
 
 func (x *RoleUserList_RoleUser) Reset() {
 	*x = RoleUserList_RoleUser{}
-	mi := &file_api_proto_msgTypes[399]
+	mi := &file_api_proto_msgTypes[400]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -29133,7 +29206,7 @@ func (x *RoleUserList_RoleUser) String() string {
 func (*RoleUserList_RoleUser) ProtoMessage() {}
 
 func (x *RoleUserList_RoleUser) ProtoReflect() protoreflect.Message {
-	mi := &file_api_proto_msgTypes[399]
+	mi := &file_api_proto_msgTypes[400]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -29208,7 +29281,7 @@ type GetPubKeysResponse_UserPubKey struct {
 
 func (x *GetPubKeysResponse_UserPubKey) Reset() {
 	*x = GetPubKeysResponse_UserPubKey{}
-	mi := &file_api_proto_msgTypes[401]
+	mi := &file_api_proto_msgTypes[402]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -29220,7 +29293,7 @@ func (x *GetPubKeysResponse_UserPubKey) String() string {
 func (*GetPubKeysResponse_UserPubKey) ProtoMessage() {}
 
 func (x *GetPubKeysResponse_UserPubKey) ProtoReflect() protoreflect.Message {
-	mi := &file_api_proto_msgTypes[401]
+	mi := &file_api_proto_msgTypes[402]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -31717,7 +31790,13 @@ const file_api_proto_rawDesc = "" +
 	"\x12UserDecorationList\x12;\n" +
 	"\vdecorations\x18\x01 \x03(\v2\x19.mezon.api.UserDecorationR\vdecorations\"3\n" +
 	"\x1bUpdateUserDecorationRequest\x12\x14\n" +
-	"\x05frame\x18\x01 \x01(\x05R\x05frame*o\n" +
+	"\x05frame\x18\x01 \x01(\x05R\x05frame\"\x9a\x01\n" +
+	"\x1aChangeThreadPrivateRequest\x12\x17\n" +
+	"\aclan_id\x18\x01 \x01(\x03R\x06clanId\x12\x1d\n" +
+	"\n" +
+	"channel_id\x18\x02 \x01(\x03R\tchannelId\x12\x1b\n" +
+	"\tthread_id\x18\x03 \x01(\x03R\bthreadId\x12'\n" +
+	"\x0fchannel_private\x18\x04 \x01(\x05R\x0echannelPrivate*o\n" +
 	"\rStoreProvider\x12\x13\n" +
 	"\x0fAPPLE_APP_STORE\x10\x00\x12\x15\n" +
 	"\x11GOOGLE_PLAY_STORE\x10\x01\x12\x16\n" +
@@ -31761,7 +31840,7 @@ func file_api_proto_rawDescGZIP() []byte {
 }
 
 var file_api_proto_enumTypes = make([]protoimpl.EnumInfo, 10)
-var file_api_proto_msgTypes = make([]protoimpl.MessageInfo, 405)
+var file_api_proto_msgTypes = make([]protoimpl.MessageInfo, 406)
 var file_api_proto_goTypes = []any{
 	(StoreProvider)(0),                             // 0: mezon.api.StoreProvider
 	(StoreEnvironment)(0),                          // 1: mezon.api.StoreEnvironment
@@ -32166,77 +32245,78 @@ var file_api_proto_goTypes = []any{
 	(*ListUserDecorationsRequest)(nil),             // 400: mezon.api.ListUserDecorationsRequest
 	(*UserDecorationList)(nil),                     // 401: mezon.api.UserDecorationList
 	(*UpdateUserDecorationRequest)(nil),            // 402: mezon.api.UpdateUserDecorationRequest
-	nil,                                            // 403: mezon.api.AccountRefresh.VarsEntry
-	nil,                                            // 404: mezon.api.SessionRefreshRequest.VarsEntry
-	nil,                                            // 405: mezon.api.Event.PropertiesEntry
-	(*ChannelUserList_ChannelUser)(nil),            // 406: mezon.api.ChannelUserList.ChannelUser
-	(*ClanUserList_ClanUser)(nil),                  // 407: mezon.api.ClanUserList.ClanUser
-	(*UpdateClanOrderRequest_ClanOrder)(nil),       // 408: mezon.api.UpdateClanOrderRequest.ClanOrder
-	(*RoleUserList_RoleUser)(nil),                  // 409: mezon.api.RoleUserList.RoleUser
-	nil,                                            // 410: mezon.api.RegistrationEmailRequest.VarsEntry
-	(*GetPubKeysResponse_UserPubKey)(nil),          // 411: mezon.api.GetPubKeysResponse.UserPubKey
-	nil,                                            // 412: mezon.api.AccountEmail.VarsEntry
-	nil,                                            // 413: mezon.api.AccountMezon.VarsEntry
-	nil,                                            // 414: mezon.api.NotificationBatchRequest.NotificationsEntry
-	(*wrapperspb.StringValue)(nil),                 // 415: google.protobuf.StringValue
-	(*wrapperspb.BoolValue)(nil),                   // 416: google.protobuf.BoolValue
-	(*wrapperspb.Int32Value)(nil),                  // 417: google.protobuf.Int32Value
+	(*ChangeThreadPrivateRequest)(nil),             // 403: mezon.api.ChangeThreadPrivateRequest
+	nil,                                            // 404: mezon.api.AccountRefresh.VarsEntry
+	nil,                                            // 405: mezon.api.SessionRefreshRequest.VarsEntry
+	nil,                                            // 406: mezon.api.Event.PropertiesEntry
+	(*ChannelUserList_ChannelUser)(nil),            // 407: mezon.api.ChannelUserList.ChannelUser
+	(*ClanUserList_ClanUser)(nil),                  // 408: mezon.api.ClanUserList.ClanUser
+	(*UpdateClanOrderRequest_ClanOrder)(nil),       // 409: mezon.api.UpdateClanOrderRequest.ClanOrder
+	(*RoleUserList_RoleUser)(nil),                  // 410: mezon.api.RoleUserList.RoleUser
+	nil,                                            // 411: mezon.api.RegistrationEmailRequest.VarsEntry
+	(*GetPubKeysResponse_UserPubKey)(nil),          // 412: mezon.api.GetPubKeysResponse.UserPubKey
+	nil,                                            // 413: mezon.api.AccountEmail.VarsEntry
+	nil,                                            // 414: mezon.api.AccountMezon.VarsEntry
+	nil,                                            // 415: mezon.api.NotificationBatchRequest.NotificationsEntry
+	(*wrapperspb.StringValue)(nil),                 // 416: google.protobuf.StringValue
+	(*wrapperspb.BoolValue)(nil),                   // 417: google.protobuf.BoolValue
+	(*wrapperspb.Int32Value)(nil),                  // 418: google.protobuf.Int32Value
 }
 var file_api_proto_depIdxs = []int32{
 	69,  // 0: mezon.api.Account.user:type_name -> mezon.api.User
-	403, // 1: mezon.api.AccountRefresh.vars:type_name -> mezon.api.AccountRefresh.VarsEntry
-	404, // 2: mezon.api.SessionRefreshRequest.vars:type_name -> mezon.api.SessionRefreshRequest.VarsEntry
+	404, // 1: mezon.api.AccountRefresh.vars:type_name -> mezon.api.AccountRefresh.VarsEntry
+	405, // 2: mezon.api.SessionRefreshRequest.vars:type_name -> mezon.api.SessionRefreshRequest.VarsEntry
 	101, // 3: mezon.api.NotificationInfo.channel:type_name -> mezon.api.ChannelDescription
 	21,  // 4: mezon.api.ChannelMessageList.messages:type_name -> mezon.api.ChannelMessage
 	100, // 5: mezon.api.ChannelMessageList.last_seen_message:type_name -> mezon.api.ChannelMessageHeader
 	100, // 6: mezon.api.ChannelMessageList.last_sent_message:type_name -> mezon.api.ChannelMessageHeader
-	405, // 7: mezon.api.Event.properties:type_name -> mezon.api.Event.PropertiesEntry
+	406, // 7: mezon.api.Event.properties:type_name -> mezon.api.Event.PropertiesEntry
 	69,  // 8: mezon.api.Friend.user:type_name -> mezon.api.User
 	34,  // 9: mezon.api.FriendList.friends:type_name -> mezon.api.Friend
-	406, // 10: mezon.api.ChannelUserList.channel_users:type_name -> mezon.api.ChannelUserList.ChannelUser
+	407, // 10: mezon.api.ChannelUserList.channel_users:type_name -> mezon.api.ChannelUserList.ChannelUser
 	38,  // 11: mezon.api.VoiceChannelUserList.voice_channel_users:type_name -> mezon.api.VoiceChannelUser
 	40,  // 12: mezon.api.ChannelAttachmentList.attachments:type_name -> mezon.api.ChannelAttachment
-	407, // 13: mezon.api.ClanUserList.clan_users:type_name -> mezon.api.ClanUserList.ClanUser
+	408, // 13: mezon.api.ClanUserList.clan_users:type_name -> mezon.api.ClanUserList.ClanUser
 	53,  // 14: mezon.api.ClanUserStatusList.clan_user_statuses:type_name -> mezon.api.ClanUserStatusEntry
 	101, // 15: mezon.api.Notification.channel:type_name -> mezon.api.ChannelDescription
 	58,  // 16: mezon.api.EmojiRecentList.emoji_recents:type_name -> mezon.api.EmojiRecent
 	57,  // 17: mezon.api.NotificationList.notifications:type_name -> mezon.api.Notification
-	415, // 18: mezon.api.UpdateAccountRequest.display_name:type_name -> google.protobuf.StringValue
-	415, // 19: mezon.api.UpdateAccountRequest.avatar_url:type_name -> google.protobuf.StringValue
-	415, // 20: mezon.api.UpdateAccountRequest.lang_tag:type_name -> google.protobuf.StringValue
-	415, // 21: mezon.api.UpdateAccountRequest.location:type_name -> google.protobuf.StringValue
-	415, // 22: mezon.api.UpdateAccountRequest.timezone:type_name -> google.protobuf.StringValue
-	415, // 23: mezon.api.UpdateAccountRequest.about_me:type_name -> google.protobuf.StringValue
-	415, // 24: mezon.api.UpdateAccountRequest.logo:type_name -> google.protobuf.StringValue
-	415, // 25: mezon.api.UpdateAccountRequest.splash_screen:type_name -> google.protobuf.StringValue
-	415, // 26: mezon.api.UpdateAccountRequest.email:type_name -> google.protobuf.StringValue
-	415, // 27: mezon.api.UpdateAccountRequest.banner:type_name -> google.protobuf.StringValue
-	416, // 28: mezon.api.UpdateAccountRequest.pro_plan:type_name -> google.protobuf.BoolValue
-	417, // 29: mezon.api.UpdateAccountRequest.frame:type_name -> google.protobuf.Int32Value
-	415, // 30: mezon.api.UpdateGroupRequest.name:type_name -> google.protobuf.StringValue
-	415, // 31: mezon.api.UpdateGroupRequest.description:type_name -> google.protobuf.StringValue
-	415, // 32: mezon.api.UpdateGroupRequest.lang_tag:type_name -> google.protobuf.StringValue
-	415, // 33: mezon.api.UpdateGroupRequest.avatar_url:type_name -> google.protobuf.StringValue
+	416, // 18: mezon.api.UpdateAccountRequest.display_name:type_name -> google.protobuf.StringValue
+	416, // 19: mezon.api.UpdateAccountRequest.avatar_url:type_name -> google.protobuf.StringValue
+	416, // 20: mezon.api.UpdateAccountRequest.lang_tag:type_name -> google.protobuf.StringValue
+	416, // 21: mezon.api.UpdateAccountRequest.location:type_name -> google.protobuf.StringValue
+	416, // 22: mezon.api.UpdateAccountRequest.timezone:type_name -> google.protobuf.StringValue
+	416, // 23: mezon.api.UpdateAccountRequest.about_me:type_name -> google.protobuf.StringValue
+	416, // 24: mezon.api.UpdateAccountRequest.logo:type_name -> google.protobuf.StringValue
+	416, // 25: mezon.api.UpdateAccountRequest.splash_screen:type_name -> google.protobuf.StringValue
+	416, // 26: mezon.api.UpdateAccountRequest.email:type_name -> google.protobuf.StringValue
+	416, // 27: mezon.api.UpdateAccountRequest.banner:type_name -> google.protobuf.StringValue
+	417, // 28: mezon.api.UpdateAccountRequest.pro_plan:type_name -> google.protobuf.BoolValue
+	418, // 29: mezon.api.UpdateAccountRequest.frame:type_name -> google.protobuf.Int32Value
+	416, // 30: mezon.api.UpdateGroupRequest.name:type_name -> google.protobuf.StringValue
+	416, // 31: mezon.api.UpdateGroupRequest.description:type_name -> google.protobuf.StringValue
+	416, // 32: mezon.api.UpdateGroupRequest.lang_tag:type_name -> google.protobuf.StringValue
+	416, // 33: mezon.api.UpdateGroupRequest.avatar_url:type_name -> google.protobuf.StringValue
 	69,  // 34: mezon.api.Users.users:type_name -> mezon.api.User
-	416, // 35: mezon.api.ClanDesc.direct_voice_access:type_name -> google.protobuf.BoolValue
-	415, // 36: mezon.api.UpdateClanDescRequest.logo:type_name -> google.protobuf.StringValue
-	415, // 37: mezon.api.UpdateClanDescRequest.banner:type_name -> google.protobuf.StringValue
-	416, // 38: mezon.api.UpdateClanDescRequest.is_onboarding:type_name -> google.protobuf.BoolValue
-	415, // 39: mezon.api.UpdateClanDescRequest.onboarding_banner:type_name -> google.protobuf.StringValue
-	416, // 40: mezon.api.UpdateClanDescRequest.is_community:type_name -> google.protobuf.BoolValue
-	415, // 41: mezon.api.UpdateClanDescRequest.community_banner:type_name -> google.protobuf.StringValue
-	415, // 42: mezon.api.UpdateClanDescRequest.description:type_name -> google.protobuf.StringValue
-	415, // 43: mezon.api.UpdateClanDescRequest.about:type_name -> google.protobuf.StringValue
-	415, // 44: mezon.api.UpdateClanDescRequest.short_url:type_name -> google.protobuf.StringValue
-	415, // 45: mezon.api.UpdateClanDescRequest.hashtags:type_name -> google.protobuf.StringValue
-	416, // 46: mezon.api.UpdateClanDescRequest.pro_plan:type_name -> google.protobuf.BoolValue
-	417, // 47: mezon.api.UpdateClanDescRequest.join_mode:type_name -> google.protobuf.Int32Value
-	417, // 48: mezon.api.UpdateClanDescRequest.frame:type_name -> google.protobuf.Int32Value
-	416, // 49: mezon.api.UpdateClanDescRequest.direct_voice_access:type_name -> google.protobuf.BoolValue
+	417, // 35: mezon.api.ClanDesc.direct_voice_access:type_name -> google.protobuf.BoolValue
+	416, // 36: mezon.api.UpdateClanDescRequest.logo:type_name -> google.protobuf.StringValue
+	416, // 37: mezon.api.UpdateClanDescRequest.banner:type_name -> google.protobuf.StringValue
+	417, // 38: mezon.api.UpdateClanDescRequest.is_onboarding:type_name -> google.protobuf.BoolValue
+	416, // 39: mezon.api.UpdateClanDescRequest.onboarding_banner:type_name -> google.protobuf.StringValue
+	417, // 40: mezon.api.UpdateClanDescRequest.is_community:type_name -> google.protobuf.BoolValue
+	416, // 41: mezon.api.UpdateClanDescRequest.community_banner:type_name -> google.protobuf.StringValue
+	416, // 42: mezon.api.UpdateClanDescRequest.description:type_name -> google.protobuf.StringValue
+	416, // 43: mezon.api.UpdateClanDescRequest.about:type_name -> google.protobuf.StringValue
+	416, // 44: mezon.api.UpdateClanDescRequest.short_url:type_name -> google.protobuf.StringValue
+	416, // 45: mezon.api.UpdateClanDescRequest.hashtags:type_name -> google.protobuf.StringValue
+	417, // 46: mezon.api.UpdateClanDescRequest.pro_plan:type_name -> google.protobuf.BoolValue
+	418, // 47: mezon.api.UpdateClanDescRequest.join_mode:type_name -> google.protobuf.Int32Value
+	418, // 48: mezon.api.UpdateClanDescRequest.frame:type_name -> google.protobuf.Int32Value
+	417, // 49: mezon.api.UpdateClanDescRequest.direct_voice_access:type_name -> google.protobuf.BoolValue
 	74,  // 50: mezon.api.ClanDescList.clandesc:type_name -> mezon.api.ClanDesc
-	415, // 51: mezon.api.UpdateClanProfileRequest.nick_name:type_name -> google.protobuf.StringValue
-	415, // 52: mezon.api.UpdateClanProfileRequest.avatar:type_name -> google.protobuf.StringValue
-	408, // 53: mezon.api.UpdateClanOrderRequest.clans_order:type_name -> mezon.api.UpdateClanOrderRequest.ClanOrder
+	416, // 51: mezon.api.UpdateClanProfileRequest.nick_name:type_name -> google.protobuf.StringValue
+	416, // 52: mezon.api.UpdateClanProfileRequest.avatar:type_name -> google.protobuf.StringValue
+	409, // 53: mezon.api.UpdateClanOrderRequest.clans_order:type_name -> mezon.api.UpdateClanOrderRequest.ClanOrder
 	95,  // 54: mezon.api.UpdateCategoryOrderRequest.categories:type_name -> mezon.api.CategoryOrderUpdate
 	94,  // 55: mezon.api.UpdateRoleOrderRequest.roles:type_name -> mezon.api.RoleOrderUpdate
 	91,  // 56: mezon.api.CategoryDescList.categorydesc:type_name -> mezon.api.CategoryDesc
@@ -32244,8 +32324,8 @@ var file_api_proto_depIdxs = []int32{
 	100, // 58: mezon.api.ChannelDescription.last_seen_message:type_name -> mezon.api.ChannelMessageHeader
 	101, // 59: mezon.api.ChannelDescList.channeldesc:type_name -> mezon.api.ChannelDescription
 	101, // 60: mezon.api.ChannelDescListNoPool.channeldesc:type_name -> mezon.api.ChannelDescription
-	415, // 61: mezon.api.UpdateChannelDescRequest.channel_label:type_name -> google.protobuf.StringValue
-	415, // 62: mezon.api.UpdateChannelDescRequest.channel_avatar:type_name -> google.protobuf.StringValue
+	416, // 61: mezon.api.UpdateChannelDescRequest.channel_label:type_name -> google.protobuf.StringValue
+	416, // 62: mezon.api.UpdateChannelDescRequest.channel_avatar:type_name -> google.protobuf.StringValue
 	116, // 63: mezon.api.BannedUserList.banned_users:type_name -> mezon.api.BannedUser
 	101, // 64: mezon.api.ListArchivedChannelDescsResponse.channeldesc:type_name -> mezon.api.ChannelDescription
 	149, // 65: mezon.api.Role.role_user_list:type_name -> mezon.api.RoleUserList
@@ -32257,12 +32337,12 @@ var file_api_proto_depIdxs = []int32{
 	123, // 71: mezon.api.RoleList.roles:type_name -> mezon.api.Role
 	124, // 72: mezon.api.EventList.events:type_name -> mezon.api.EventManagement
 	125, // 73: mezon.api.PermissionList.permissions:type_name -> mezon.api.Permission
-	409, // 74: mezon.api.RoleUserList.role_users:type_name -> mezon.api.RoleUserList.RoleUser
+	410, // 74: mezon.api.RoleUserList.role_users:type_name -> mezon.api.RoleUserList.RoleUser
 	302, // 75: mezon.api.CreateEventRequest.meet_room:type_name -> mezon.api.GenerateMezonMeetResponse
-	415, // 76: mezon.api.UpdateRoleRequest.title:type_name -> google.protobuf.StringValue
-	415, // 77: mezon.api.UpdateRoleRequest.color:type_name -> google.protobuf.StringValue
-	415, // 78: mezon.api.UpdateRoleRequest.role_icon:type_name -> google.protobuf.StringValue
-	415, // 79: mezon.api.UpdateRoleRequest.description:type_name -> google.protobuf.StringValue
+	416, // 76: mezon.api.UpdateRoleRequest.title:type_name -> google.protobuf.StringValue
+	416, // 77: mezon.api.UpdateRoleRequest.color:type_name -> google.protobuf.StringValue
+	416, // 78: mezon.api.UpdateRoleRequest.role_icon:type_name -> google.protobuf.StringValue
+	416, // 79: mezon.api.UpdateRoleRequest.description:type_name -> google.protobuf.StringValue
 	159, // 80: mezon.api.UpdateRoleChannelRequest.permission_update:type_name -> mezon.api.PermissionUpdate
 	162, // 81: mezon.api.UploadBatchAttachmentRequest.upload_files:type_name -> mezon.api.UploadAttachmentRequest
 	164, // 82: mezon.api.UploadAttachmentBatch.uploaded_files:type_name -> mezon.api.UploadAttachment
@@ -32270,15 +32350,15 @@ var file_api_proto_depIdxs = []int32{
 	170, // 84: mezon.api.SearchMessageRequest.filters:type_name -> mezon.api.FilterParam
 	169, // 85: mezon.api.SearchMessageRequest.sorts:type_name -> mezon.api.SortParam
 	171, // 86: mezon.api.SearchMessageResponse.messages:type_name -> mezon.api.SearchMessageDocument
-	410, // 87: mezon.api.RegistrationEmailRequest.vars:type_name -> mezon.api.RegistrationEmailRequest.VarsEntry
+	411, // 87: mezon.api.RegistrationEmailRequest.vars:type_name -> mezon.api.RegistrationEmailRequest.VarsEntry
 	174, // 88: mezon.api.EmojiListedResponse.emoji_list:type_name -> mezon.api.ClanEmoji
 	177, // 89: mezon.api.StickerListedResponse.stickers:type_name -> mezon.api.ClanSticker
 	184, // 90: mezon.api.WebhookListResponse.webhooks:type_name -> mezon.api.Webhook
 	201, // 91: mezon.api.AppList.apps:type_name -> mezon.api.App
-	415, // 92: mezon.api.UpdateAppRequest.appname:type_name -> google.protobuf.StringValue
-	415, // 93: mezon.api.UpdateAppRequest.metadata:type_name -> google.protobuf.StringValue
-	415, // 94: mezon.api.UpdateAppRequest.applogo:type_name -> google.protobuf.StringValue
-	415, // 95: mezon.api.UpdateAppRequest.token:type_name -> google.protobuf.StringValue
+	416, // 92: mezon.api.UpdateAppRequest.appname:type_name -> google.protobuf.StringValue
+	416, // 93: mezon.api.UpdateAppRequest.metadata:type_name -> google.protobuf.StringValue
+	416, // 94: mezon.api.UpdateAppRequest.applogo:type_name -> google.protobuf.StringValue
+	416, // 95: mezon.api.UpdateAppRequest.token:type_name -> google.protobuf.StringValue
 	211, // 96: mezon.api.SystemMessagesList.system_messages_list:type_name -> mezon.api.SystemMessage
 	219, // 97: mezon.api.StreamingChannelUserList.streaming_channel_users:type_name -> mezon.api.StreamingChannelUser
 	226, // 98: mezon.api.ListChannelAppsResponse.channel_apps:type_name -> mezon.api.ChannelAppResponse
@@ -32291,7 +32371,7 @@ var file_api_proto_depIdxs = []int32{
 	243, // 105: mezon.api.ChannelCanvasListResponse.channel_canvases:type_name -> mezon.api.ChannelCanvasItem
 	252, // 106: mezon.api.ListUserActivity.activities:type_name -> mezon.api.UserActivity
 	258, // 107: mezon.api.PushPubKeyRequest.PK:type_name -> mezon.api.PubKey
-	411, // 108: mezon.api.GetPubKeysResponse.pub_keys:type_name -> mezon.api.GetPubKeysResponse.UserPubKey
+	412, // 108: mezon.api.GetPubKeysResponse.pub_keys:type_name -> mezon.api.GetPubKeysResponse.UserPubKey
 	264, // 109: mezon.api.ListAuditLog.logs:type_name -> mezon.api.AuditLog
 	272, // 110: mezon.api.ListOnboardingResponse.list_onboarding:type_name -> mezon.api.OnboardingItem
 	273, // 111: mezon.api.OnboardingItem.answers:type_name -> mezon.api.OnboardingAnswer
@@ -32309,8 +32389,8 @@ var file_api_proto_depIdxs = []int32{
 	25,  // 123: mezon.api.Message2InboxRequest.attachments:type_name -> mezon.api.MessageAttachment
 	24,  // 124: mezon.api.Message2InboxRequest.reactions:type_name -> mezon.api.MessageReaction
 	26,  // 125: mezon.api.Message2InboxRequest.references:type_name -> mezon.api.MessageRef
-	412, // 126: mezon.api.AccountEmail.vars:type_name -> mezon.api.AccountEmail.VarsEntry
-	413, // 127: mezon.api.AccountMezon.vars:type_name -> mezon.api.AccountMezon.VarsEntry
+	413, // 126: mezon.api.AccountEmail.vars:type_name -> mezon.api.AccountEmail.VarsEntry
+	414, // 127: mezon.api.AccountMezon.vars:type_name -> mezon.api.AccountMezon.VarsEntry
 	314, // 128: mezon.api.QuickMenuAccessList.list_menus:type_name -> mezon.api.QuickMenuAccess
 	318, // 129: mezon.api.ForSaleItemList.for_sale_items:type_name -> mezon.api.ForSaleItem
 	326, // 130: mezon.api.LogedDeviceList.devices:type_name -> mezon.api.LogedDevice
@@ -32332,7 +32412,7 @@ var file_api_proto_depIdxs = []int32{
 	343, // 146: mezon.api.UpdateChannelTimelineRequest.attachments:type_name -> mezon.api.ChannelTimelineAttachment
 	345, // 147: mezon.api.UpdateChannelTimelineResponse.event:type_name -> mezon.api.ChannelTimeline
 	345, // 148: mezon.api.ChannelTimelineDetailResponse.event:type_name -> mezon.api.ChannelTimeline
-	414, // 149: mezon.api.NotificationBatchRequest.notifications:type_name -> mezon.api.NotificationBatchRequest.NotificationsEntry
+	415, // 149: mezon.api.NotificationBatchRequest.notifications:type_name -> mezon.api.NotificationBatchRequest.NotificationsEntry
 	4,   // 150: mezon.api.CreatePollRequest.type:type_name -> mezon.api.PollType
 	363, // 151: mezon.api.CreatePollResponse.answers:type_name -> mezon.api.PollAnswer
 	4,   // 152: mezon.api.CreatePollResponse.type:type_name -> mezon.api.PollType
@@ -32369,7 +32449,7 @@ func file_api_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_api_proto_rawDesc), len(file_api_proto_rawDesc)),
 			NumEnums:      10,
-			NumMessages:   405,
+			NumMessages:   406,
 			NumExtensions: 0,
 			NumServices:   0,
 		},
