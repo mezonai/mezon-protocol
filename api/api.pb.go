@@ -28843,14 +28843,14 @@ type ChangeThreadPrivateRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// The clan ID
 	ClanId int64 `protobuf:"varint,1,opt,name=clan_id,json=clanId,proto3" json:"clan_id,omitempty"`
+	// The ID of the parent channel of the thread.
+	ChannelId int64 `protobuf:"varint,2,opt,name=channel_id,json=channelId,proto3" json:"channel_id,omitempty"`
 	// The ID of the thread to update.
-	ThreadId int64 `protobuf:"varint,2,opt,name=thread_id,json=threadId,proto3" json:"thread_id,omitempty"`
+	ThreadId int64 `protobuf:"varint,3,opt,name=thread_id,json=threadId,proto3" json:"thread_id,omitempty"`
 	// The current privacy of the thread (0 = public, 1 = private); the server flips it.
-	ChannelPrivate int32 `protobuf:"varint,3,opt,name=channel_private,json=channelPrivate,proto3" json:"channel_private,omitempty"`
-	// The users to add when the thread becomes private.
-	UserIds       []int64 `protobuf:"varint,4,rep,packed,name=user_ids,json=userIds,proto3" json:"user_ids,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	ChannelPrivate int32 `protobuf:"varint,4,opt,name=channel_private,json=channelPrivate,proto3" json:"channel_private,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
 }
 
 func (x *ChangeThreadPrivateRequest) Reset() {
@@ -28890,6 +28890,13 @@ func (x *ChangeThreadPrivateRequest) GetClanId() int64 {
 	return 0
 }
 
+func (x *ChangeThreadPrivateRequest) GetChannelId() int64 {
+	if x != nil {
+		return x.ChannelId
+	}
+	return 0
+}
+
 func (x *ChangeThreadPrivateRequest) GetThreadId() int64 {
 	if x != nil {
 		return x.ThreadId
@@ -28902,13 +28909,6 @@ func (x *ChangeThreadPrivateRequest) GetChannelPrivate() int32 {
 		return x.ChannelPrivate
 	}
 	return 0
-}
-
-func (x *ChangeThreadPrivateRequest) GetUserIds() []int64 {
-	if x != nil {
-		return x.UserIds
-	}
-	return nil
 }
 
 // A single user-role pair.
@@ -31790,12 +31790,13 @@ const file_api_proto_rawDesc = "" +
 	"\x12UserDecorationList\x12;\n" +
 	"\vdecorations\x18\x01 \x03(\v2\x19.mezon.api.UserDecorationR\vdecorations\"3\n" +
 	"\x1bUpdateUserDecorationRequest\x12\x14\n" +
-	"\x05frame\x18\x01 \x01(\x05R\x05frame\"\x96\x01\n" +
+	"\x05frame\x18\x01 \x01(\x05R\x05frame\"\x9a\x01\n" +
 	"\x1aChangeThreadPrivateRequest\x12\x17\n" +
-	"\aclan_id\x18\x01 \x01(\x03R\x06clanId\x12\x1b\n" +
-	"\tthread_id\x18\x02 \x01(\x03R\bthreadId\x12'\n" +
-	"\x0fchannel_private\x18\x03 \x01(\x05R\x0echannelPrivate\x12\x19\n" +
-	"\buser_ids\x18\x04 \x03(\x03R\auserIds*o\n" +
+	"\aclan_id\x18\x01 \x01(\x03R\x06clanId\x12\x1d\n" +
+	"\n" +
+	"channel_id\x18\x02 \x01(\x03R\tchannelId\x12\x1b\n" +
+	"\tthread_id\x18\x03 \x01(\x03R\bthreadId\x12'\n" +
+	"\x0fchannel_private\x18\x04 \x01(\x05R\x0echannelPrivate*o\n" +
 	"\rStoreProvider\x12\x13\n" +
 	"\x0fAPPLE_APP_STORE\x10\x00\x12\x15\n" +
 	"\x11GOOGLE_PLAY_STORE\x10\x01\x12\x16\n" +
