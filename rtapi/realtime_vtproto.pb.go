@@ -10746,6 +10746,16 @@ func (m *UserDecorationUpdatedEvent) MarshalToSizedBufferVT(dAtA []byte) (int, e
 		i -= len(m.unknownFields)
 		copy(dAtA[i:], m.unknownFields)
 	}
+	if m.ShowProBadge {
+		i--
+		if m.ShowProBadge {
+			dAtA[i] = 1
+		} else {
+			dAtA[i] = 0
+		}
+		i--
+		dAtA[i] = 0x20
+	}
 	if m.ProPlan {
 		i--
 		if m.ProPlan {
@@ -15594,6 +15604,9 @@ func (m *UserDecorationUpdatedEvent) SizeVT() (n int) {
 		n += 1 + protohelpers.SizeOfVarint(uint64(m.Frame))
 	}
 	if m.ProPlan {
+		n += 2
+	}
+	if m.ShowProBadge {
 		n += 2
 	}
 	n += len(m.unknownFields)
@@ -42192,6 +42205,26 @@ func (m *UserDecorationUpdatedEvent) UnmarshalVT(dAtA []byte) error {
 				}
 			}
 			m.ProPlan = bool(v != 0)
+		case 4:
+			if wireType != 0 {
+				return fmt.Errorf("proto: wrong wireType = %d for field ShowProBadge", wireType)
+			}
+			var v int
+			for shift := uint(0); ; shift += 7 {
+				if shift >= 64 {
+					return protohelpers.ErrIntOverflow
+				}
+				if iNdEx >= l {
+					return io.ErrUnexpectedEOF
+				}
+				b := dAtA[iNdEx]
+				iNdEx++
+				v |= int(b&0x7F) << shift
+				if b < 0x80 {
+					break
+				}
+			}
+			m.ShowProBadge = bool(v != 0)
 		default:
 			iNdEx = preIndex
 			skippy, err := protohelpers.Skip(dAtA[iNdEx:])

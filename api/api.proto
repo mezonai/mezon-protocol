@@ -4082,6 +4082,7 @@ message UserDecoration {
   int64 user_id = 1;
   int32 frame = 2;
   bool pro_plan = 3;
+  bool show_pro_badge = 4;
 }
 
 // Read avatar decorations: up to 500 user_ids (clan_id 0), or the members of one clan (clan_id set, user_ids empty; the caller must be a member).
@@ -4098,6 +4099,7 @@ message UserDecorationList {
 // Set the caller's avatar frame (-1..1000; a value above 0 needs Pro).
 message UpdateUserDecorationRequest {
   int32 frame = 1;
+  google.protobuf.BoolValue show_pro_badge = 2;
 }
 
 // Toggle the privacy of a thread.

@@ -1660,4 +1660,5 @@ message UserDecorationUpdatedEvent {
   int32 frame = 2;
   // The user's current Pro state; also sent when Pro is unlocked or expires.
   bool pro_plan = 3;
+  bool show_pro_badge = 4;
 }
