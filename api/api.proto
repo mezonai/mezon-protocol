@@ -4083,6 +4083,10 @@ message UserDecoration {
   int32 frame = 2;
   bool pro_plan = 3;
   google.protobuf.BoolValue show_pro_badge = 4;
+  // Clan whose badge is shown next to the name in messages (0 = none). Show it only when ListClanBadges returns that clan.
+  int64 badge_clan_id = 5;
+  // Clans whose badges are shown on the short profile, in display order (at most 5).
+  repeated int64 profile_badge_clan_ids = 6;
 }
 
 // Read avatar decorations: up to 500 user_ids (clan_id 0), or the members of one clan (clan_id set, user_ids empty; the caller must be a member).
@@ -4091,7 +4095,7 @@ message ListUserDecorationsRequest {
   int64 clan_id = 2;
 }
 
-// user_ids mode: one entry per existing user (frame 0 when none is stored). clan_id mode: only members whose frame is not 0 or who have Pro; a member left out has frame 0 and no Pro.
+// user_ids mode: one entry per existing user (frame 0 when none is stored). clan_id mode: only members whose frame is not 0, who have Pro or who wear a clan badge; a member left out has none of them.
 message UserDecorationList {
   repeated UserDecoration decorations = 1;
 }
@@ -4112,4 +4116,38 @@ message ChangeThreadPrivateRequest {
   int64 thread_id = 3;
   // The current privacy of the thread (0 = public, 1 = private); the server flips it.
   int32 channel_private = 4;
+}
+
+// Badge of a clan with Pro.
+message ClanBadge {
+  int64 clan_id = 1;
+  // 2-4 characters, A-Z and 0-9. Empty = the clan has no badge.
+  string tag = 2;
+  // Icon of the client catalog (0 = none).
+  int32 icon = 3;
+}
+
+// Read the badges of up to 100 clans.
+message ListClanBadgesRequest {
+  repeated int64 clan_ids = 1;
+}
+
+// Only clans that have Pro and a badge; a clan left out has no badge to show.
+message ClanBadgeList {
+  repeated ClanBadge badges = 1;
+}
+
+// Set the badge of a clan (needs Clan Pro). An empty tag removes it.
+message UpdateClanBadgeRequest {
+  int64 clan_id = 1;
+  string tag = 2;
+  int32 icon = 3;
+}
+
+// Replace the clan badges the caller wears. Every clan must be joined by the caller, have Pro and have a badge.
+message UpdateMyClanBadgesRequest {
+  // Badge shown next to the name in messages (0 = none).
+  int64 badge_clan_id = 1;
+  // Badges shown on the short profile, in display order (at most 5).
+  repeated int64 profile_badge_clan_ids = 2;
 }
