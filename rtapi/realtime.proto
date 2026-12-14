@@ -245,8 +245,8 @@ message Envelope {
     VoiceJoinReviewedEvent voice_join_reviewed_event = 109;
     // A user's avatar decoration changed (sent to the user's clans and to their own notifications stream)
     UserDecorationUpdatedEvent user_decoration_updated_event = 110;
-    // The badge of a clan was set, changed or removed (sent to the clan)
-    api.ClanBadge clan_badge_updated_event = 111;
+    // The badges of a clan were changed (sent to the clan; the whole set)
+    api.ClanBadgeSet clan_badges_updated_event = 111;
   }
 }
 
@@ -1664,6 +1664,6 @@ message UserDecorationUpdatedEvent {
   bool pro_plan = 3;
   google.protobuf.BoolValue show_pro_badge = 4;
   // Clan badges the user wears; see api.UserDecoration
-  int64 badge_clan_id = 5;
-  repeated int64 profile_badge_clan_ids = 6;
+  api.ClanBadgeRef clan_badge = 5;
+  repeated api.ClanBadgeRef profile_clan_badges = 6;
 }

@@ -4083,10 +4083,10 @@ message UserDecoration {
   int32 frame = 2;
   bool pro_plan = 3;
   google.protobuf.BoolValue show_pro_badge = 4;
-  // Clan whose badge is shown next to the name in messages (0 = none). Show it only when ListClanBadges returns that clan.
-  int64 badge_clan_id = 5;
-  // Clans whose badges are shown on the short profile, in display order (at most 5).
-  repeated int64 profile_badge_clan_ids = 6;
+  // Clan badge shown next to the name in messages, in place of the Pro badge (unset = none). Show it only when ListClanBadges returns it.
+  ClanBadgeRef clan_badge = 5;
+  // Clan badges shown on the short profile, in display order (at most 5).
+  repeated ClanBadgeRef profile_clan_badges = 6;
 }
 
 // Read avatar decorations: up to 500 user_ids (clan_id 0), or the members of one clan (clan_id set, user_ids empty; the caller must be a member).
@@ -4118,13 +4118,29 @@ message ChangeThreadPrivateRequest {
   int32 channel_private = 4;
 }
 
-// Badge of a clan with Pro.
+// Badge of a clan.
 message ClanBadge {
-  int64 clan_id = 1;
-  // 2-4 characters, A-Z and 0-9. Empty = the clan has no badge.
-  string tag = 2;
+  // ID of the badge. 0 = a new badge (UpdateClanBadges only).
+  int64 id = 1;
+  // 2-16 characters: letters of any language, digits, single spaces and "-".
+  string name = 2;
   // Icon of the client catalog (0 = none).
   int32 icon = 3;
+  // Colour of the client catalog (0 = neutral).
+  int32 color = 4;
+}
+
+// The badges of a clan its members can choose from.
+message ClanBadgeSet {
+  int64 clan_id = 1;
+  // Default badges, for every member (at most 3). Empty = the clan has no badge to show.
+  repeated ClanBadge badges = 2;
+}
+
+// A clan badge somebody wears.
+message ClanBadgeRef {
+  int64 clan_id = 1;
+  int64 badge_id = 2;
 }
 
 // Read the badges of up to 100 clans.
@@ -4133,21 +4149,21 @@ message ListClanBadgesRequest {
 }
 
 // Only clans that have Pro and a badge; a clan left out has no badge to show.
-message ClanBadgeList {
-  repeated ClanBadge badges = 1;
+message ClanBadgeSetList {
+  repeated ClanBadgeSet sets = 1;
 }
 
-// Set the badge of a clan (needs Clan Pro). An empty tag removes it.
-message UpdateClanBadgeRequest {
+// Replace the default badges of a clan (needs Clan Pro; an empty list removes them, also without it). Answers the stored set.
+message UpdateClanBadgesRequest {
   int64 clan_id = 1;
-  string tag = 2;
-  int32 icon = 3;
+  // A badge with a known id is changed in place and stays with the members who wear it; a badge left out is removed.
+  repeated ClanBadge badges = 2;
 }
 
-// Replace the clan badges the caller wears. Every clan must be joined by the caller, have Pro and have a badge.
+// Replace the clan badges the caller wears. The caller must be a member of every clan, the clan must have Pro and own the badge.
 message UpdateMyClanBadgesRequest {
-  // Badge shown next to the name in messages (0 = none).
-  int64 badge_clan_id = 1;
+  // Badge shown next to the name in messages (unset = none).
+  ClanBadgeRef clan_badge = 1;
   // Badges shown on the short profile, in display order (at most 5).
-  repeated int64 profile_badge_clan_ids = 2;
+  repeated ClanBadgeRef profile_clan_badges = 2;
 }
