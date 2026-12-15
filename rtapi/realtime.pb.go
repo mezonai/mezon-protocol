@@ -226,6 +226,8 @@ type Envelope struct {
 	//	*Envelope_VoiceJoinWaitingEvent
 	//	*Envelope_VoiceJoinReviewedEvent
 	//	*Envelope_UserDecorationUpdatedEvent
+	//	*Envelope_ClanBadgesUpdatedEvent
+	//	*Envelope_OfflineConsumeEvent
 	Message       isEnvelope_Message `protobuf_oneof:"message"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -1238,6 +1240,24 @@ func (x *Envelope) GetUserDecorationUpdatedEvent() *UserDecorationUpdatedEvent {
 	return nil
 }
 
+func (x *Envelope) GetClanBadgesUpdatedEvent() *api.ClanBadgeSet {
+	if x != nil {
+		if x, ok := x.Message.(*Envelope_ClanBadgesUpdatedEvent); ok {
+			return x.ClanBadgesUpdatedEvent
+		}
+	}
+	return nil
+}
+
+func (x *Envelope) GetOfflineConsumeEvent() *OfflineConsumeEvent {
+	if x != nil {
+		if x, ok := x.Message.(*Envelope_OfflineConsumeEvent); ok {
+			return x.OfflineConsumeEvent
+		}
+	}
+	return nil
+}
+
 type isEnvelope_Message interface {
 	isEnvelope_Message()
 }
@@ -1776,6 +1796,16 @@ type Envelope_UserDecorationUpdatedEvent struct {
 	UserDecorationUpdatedEvent *UserDecorationUpdatedEvent `protobuf:"bytes,110,opt,name=user_decoration_updated_event,json=userDecorationUpdatedEvent,proto3,oneof"`
 }
 
+type Envelope_ClanBadgesUpdatedEvent struct {
+	// The badges of a clan were changed (sent to the clan; the whole set)
+	ClanBadgesUpdatedEvent *api.ClanBadgeSet `protobuf:"bytes,111,opt,name=clan_badges_updated_event,json=clanBadgesUpdatedEvent,proto3,oneof"`
+}
+
+type Envelope_OfflineConsumeEvent struct {
+	// Event synced across a user's device sessions and persisted in Valkey for offline platforms
+	OfflineConsumeEvent *OfflineConsumeEvent `protobuf:"bytes,112,opt,name=offline_consume_event,json=offlineConsumeEvent,proto3,oneof"`
+}
+
 func (*Envelope_Channel) isEnvelope_Message() {}
 
 func (*Envelope_ClanJoin) isEnvelope_Message() {}
@@ -1989,6 +2019,10 @@ func (*Envelope_VoiceJoinWaitingEvent) isEnvelope_Message() {}
 func (*Envelope_VoiceJoinReviewedEvent) isEnvelope_Message() {}
 
 func (*Envelope_UserDecorationUpdatedEvent) isEnvelope_Message() {}
+
+func (*Envelope_ClanBadgesUpdatedEvent) isEnvelope_Message() {}
+
+func (*Envelope_OfflineConsumeEvent) isEnvelope_Message() {}
 
 type SfuBreakoutRoomEvent struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
@@ -11274,9 +11308,13 @@ type UserDecorationUpdatedEvent struct {
 	UserId int64                  `protobuf:"varint,1,opt,name=user_id,json=userId,proto3" json:"user_id,omitempty"`
 	Frame  int32                  `protobuf:"varint,2,opt,name=frame,proto3" json:"frame,omitempty"`
 	// The user's current Pro state; also sent when Pro is unlocked or expires.
-	ProPlan       bool `protobuf:"varint,3,opt,name=pro_plan,json=proPlan,proto3" json:"pro_plan,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	ProPlan      bool                  `protobuf:"varint,3,opt,name=pro_plan,json=proPlan,proto3" json:"pro_plan,omitempty"`
+	ShowProBadge *wrapperspb.BoolValue `protobuf:"bytes,4,opt,name=show_pro_badge,json=showProBadge,proto3" json:"show_pro_badge,omitempty"`
+	// Clan badges the user wears; see api.UserDecoration
+	ClanBadge         *api.ClanBadgeRef   `protobuf:"bytes,5,opt,name=clan_badge,json=clanBadge,proto3" json:"clan_badge,omitempty"`
+	ProfileClanBadges []*api.ClanBadgeRef `protobuf:"bytes,6,rep,name=profile_clan_badges,json=profileClanBadges,proto3" json:"profile_clan_badges,omitempty"`
+	unknownFields     protoimpl.UnknownFields
+	sizeCache         protoimpl.SizeCache
 }
 
 func (x *UserDecorationUpdatedEvent) Reset() {
@@ -11330,11 +11368,92 @@ func (x *UserDecorationUpdatedEvent) GetProPlan() bool {
 	return false
 }
 
+func (x *UserDecorationUpdatedEvent) GetShowProBadge() *wrapperspb.BoolValue {
+	if x != nil {
+		return x.ShowProBadge
+	}
+	return nil
+}
+
+func (x *UserDecorationUpdatedEvent) GetClanBadge() *api.ClanBadgeRef {
+	if x != nil {
+		return x.ClanBadge
+	}
+	return nil
+}
+
+func (x *UserDecorationUpdatedEvent) GetProfileClanBadges() []*api.ClanBadgeRef {
+	if x != nil {
+		return x.ProfileClanBadges
+	}
+	return nil
+}
+
+type OfflineConsumeEvent struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	EventType     string                 `protobuf:"bytes,1,opt,name=event_type,json=eventType,proto3" json:"event_type,omitempty"`
+	Data          []byte                 `protobuf:"bytes,2,opt,name=data,proto3" json:"data,omitempty"`
+	CreatedAt     int64                  `protobuf:"varint,3,opt,name=created_at,json=createdAt,proto3" json:"created_at,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *OfflineConsumeEvent) Reset() {
+	*x = OfflineConsumeEvent{}
+	mi := &file_rtapi_realtime_proto_msgTypes[115]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *OfflineConsumeEvent) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*OfflineConsumeEvent) ProtoMessage() {}
+
+func (x *OfflineConsumeEvent) ProtoReflect() protoreflect.Message {
+	mi := &file_rtapi_realtime_proto_msgTypes[115]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use OfflineConsumeEvent.ProtoReflect.Descriptor instead.
+func (*OfflineConsumeEvent) Descriptor() ([]byte, []int) {
+	return file_rtapi_realtime_proto_rawDescGZIP(), []int{115}
+}
+
+func (x *OfflineConsumeEvent) GetEventType() string {
+	if x != nil {
+		return x.EventType
+	}
+	return ""
+}
+
+func (x *OfflineConsumeEvent) GetData() []byte {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+func (x *OfflineConsumeEvent) GetCreatedAt() int64 {
+	if x != nil {
+		return x.CreatedAt
+	}
+	return 0
+}
+
 var File_rtapi_realtime_proto protoreflect.FileDescriptor
 
 const file_rtapi_realtime_proto_rawDesc = "" +
 	"\n" +
-	"\x14rtapi/realtime.proto\x12\x0emezon.realtime\x1a\rapi/api.proto\x1a\x1egoogle/protobuf/wrappers.proto\"\x8bE\n" +
+	"\x14rtapi/realtime.proto\x12\x0emezon.realtime\x1a\rapi/api.proto\x1a\x1egoogle/protobuf/wrappers.proto\"\xbcF\n" +
 	"\bEnvelope\x12\x10\n" +
 	"\x03cid\x18\x01 \x01(\x05R\x03cid\x123\n" +
 	"\achannel\x18\x02 \x01(\v2\x17.mezon.realtime.ChannelH\x00R\achannel\x127\n" +
@@ -11449,7 +11568,9 @@ const file_rtapi_realtime_proto_rawDesc = "" +
 	"\x14friend_state_updated\x18k \x01(\v2\".mezon.realtime.FriendStateUpdatedH\x00R\x12friendStateUpdated\x12`\n" +
 	"\x18voice_join_waiting_event\x18l \x01(\v2%.mezon.realtime.VoiceJoinWaitingEventH\x00R\x15voiceJoinWaitingEvent\x12c\n" +
 	"\x19voice_join_reviewed_event\x18m \x01(\v2&.mezon.realtime.VoiceJoinReviewedEventH\x00R\x16voiceJoinReviewedEvent\x12o\n" +
-	"\x1duser_decoration_updated_event\x18n \x01(\v2*.mezon.realtime.UserDecorationUpdatedEventH\x00R\x1auserDecorationUpdatedEventB\t\n" +
+	"\x1duser_decoration_updated_event\x18n \x01(\v2*.mezon.realtime.UserDecorationUpdatedEventH\x00R\x1auserDecorationUpdatedEvent\x12T\n" +
+	"\x19clan_badges_updated_event\x18o \x01(\v2\x17.mezon.api.ClanBadgeSetH\x00R\x16clanBadgesUpdatedEvent\x12Y\n" +
+	"\x15offline_consume_event\x18p \x01(\v2#.mezon.realtime.OfflineConsumeEventH\x00R\x13offlineConsumeEventB\t\n" +
 	"\amessage\"s\n" +
 	"\x14SfuBreakoutRoomEvent\x12\x1d\n" +
 	"\n" +
@@ -12301,11 +12422,21 @@ const file_rtapi_realtime_proto_rawDesc = "" +
 	"reviewerId\x12\x1a\n" +
 	"\bapproved\x18\x05 \x01(\bR\bapproved\x12\x14\n" +
 	"\x05token\x18\x06 \x01(\tR\x05token\x12\x10\n" +
-	"\x03url\x18\a \x01(\tR\x03url\"f\n" +
+	"\x03url\x18\a \x01(\tR\x03url\"\xa9\x02\n" +
 	"\x1aUserDecorationUpdatedEvent\x12\x17\n" +
 	"\auser_id\x18\x01 \x01(\x03R\x06userId\x12\x14\n" +
 	"\x05frame\x18\x02 \x01(\x05R\x05frame\x12\x19\n" +
-	"\bpro_plan\x18\x03 \x01(\bR\aproPlanBe\n" +
+	"\bpro_plan\x18\x03 \x01(\bR\aproPlan\x12@\n" +
+	"\x0eshow_pro_badge\x18\x04 \x01(\v2\x1a.google.protobuf.BoolValueR\fshowProBadge\x126\n" +
+	"\n" +
+	"clan_badge\x18\x05 \x01(\v2\x17.mezon.api.ClanBadgeRefR\tclanBadge\x12G\n" +
+	"\x13profile_clan_badges\x18\x06 \x03(\v2\x17.mezon.api.ClanBadgeRefR\x11profileClanBadges\"g\n" +
+	"\x13OfflineConsumeEvent\x12\x1d\n" +
+	"\n" +
+	"event_type\x18\x01 \x01(\tR\teventType\x12\x12\n" +
+	"\x04data\x18\x02 \x01(\fR\x04data\x12\x1d\n" +
+	"\n" +
+	"created_at\x18\x03 \x01(\x03R\tcreatedAtBe\n" +
 	"\x15com.mezon.mezon.rtapiB\rMezonRealtimeP\x01Z*github.com/mezonai/mezon-protocol/v2/rtapi\xaa\x02\x0eMezon.Protobufb\x06proto3"
 
 var (
@@ -12321,7 +12452,7 @@ func file_rtapi_realtime_proto_rawDescGZIP() []byte {
 }
 
 var file_rtapi_realtime_proto_enumTypes = make([]protoimpl.EnumInfo, 1)
-var file_rtapi_realtime_proto_msgTypes = make([]protoimpl.MessageInfo, 117)
+var file_rtapi_realtime_proto_msgTypes = make([]protoimpl.MessageInfo, 118)
 var file_rtapi_realtime_proto_goTypes = []any{
 	(Error_Code)(0),                            // 0: mezon.realtime.Error.Code
 	(*Envelope)(nil),                           // 1: mezon.realtime.Envelope
@@ -12439,42 +12570,45 @@ var file_rtapi_realtime_proto_goTypes = []any{
 	(*VoiceJoinWaitingEvent)(nil),              // 113: mezon.realtime.VoiceJoinWaitingEvent
 	(*VoiceJoinReviewedEvent)(nil),             // 114: mezon.realtime.VoiceJoinReviewedEvent
 	(*UserDecorationUpdatedEvent)(nil),         // 115: mezon.realtime.UserDecorationUpdatedEvent
-	nil,                                        // 116: mezon.realtime.Error.ContextEntry
-	nil,                                        // 117: mezon.realtime.GotifyMessage.ExtrasEntry
-	(*api.ChannelMessage)(nil),                 // 118: mezon.api.ChannelMessage
-	(*api.Rpc)(nil),                            // 119: mezon.api.Rpc
-	(*api.MessageReaction)(nil),                // 120: mezon.api.MessageReaction
-	(*api.CreateEventRequest)(nil),             // 121: mezon.api.CreateEventRequest
-	(*api.GiveCoffeeEvent)(nil),                // 122: mezon.api.GiveCoffeeEvent
-	(*api.TokenSentEvent)(nil),                 // 123: mezon.api.TokenSentEvent
-	(*api.Webhook)(nil),                        // 124: mezon.api.Webhook
-	(*api.NotificationUserChannel)(nil),        // 125: mezon.api.NotificationUserChannel
-	(*api.Session)(nil),                        // 126: mezon.api.Session
-	(*wrapperspb.Int32Value)(nil),              // 127: google.protobuf.Int32Value
-	(*api.ChannelMessageHeader)(nil),           // 128: mezon.api.ChannelMessageHeader
-	(*wrapperspb.BoolValue)(nil),               // 129: google.protobuf.BoolValue
-	(*api.MessageMention)(nil),                 // 130: mezon.api.MessageMention
-	(*api.MessageAttachment)(nil),              // 131: mezon.api.MessageAttachment
-	(*api.MessageRef)(nil),                     // 132: mezon.api.MessageRef
-	(*api.Notification)(nil),                   // 133: mezon.api.Notification
-	(*api.Role)(nil),                           // 134: mezon.api.Role
-	(*wrapperspb.StringValue)(nil),             // 135: google.protobuf.StringValue
-	(*api.ChannelDescription)(nil),             // 136: mezon.api.ChannelDescription
-	(*api.PermissionUpdate)(nil),               // 137: mezon.api.PermissionUpdate
-	(*api.UserActivity)(nil),                   // 138: mezon.api.UserActivity
-	(*api.ListChannelBadgeCountRequest)(nil),   // 139: mezon.api.ListChannelBadgeCountRequest
-	(*api.ListChannelBadgeCountResponse)(nil),  // 140: mezon.api.ListChannelBadgeCountResponse
-	(*api.ListClanBadgeCountResponse)(nil),     // 141: mezon.api.ListClanBadgeCountResponse
-	(*api.LogedDeviceList)(nil),                // 142: mezon.api.LogedDeviceList
-	(*api.ListUserOnlineRequest)(nil),          // 143: mezon.api.ListUserOnlineRequest
-	(*api.ListUserOnlineResponse)(nil),         // 144: mezon.api.ListUserOnlineResponse
+	(*OfflineConsumeEvent)(nil),                // 116: mezon.realtime.OfflineConsumeEvent
+	nil,                                        // 117: mezon.realtime.Error.ContextEntry
+	nil,                                        // 118: mezon.realtime.GotifyMessage.ExtrasEntry
+	(*api.ChannelMessage)(nil),                 // 119: mezon.api.ChannelMessage
+	(*api.Rpc)(nil),                            // 120: mezon.api.Rpc
+	(*api.MessageReaction)(nil),                // 121: mezon.api.MessageReaction
+	(*api.CreateEventRequest)(nil),             // 122: mezon.api.CreateEventRequest
+	(*api.GiveCoffeeEvent)(nil),                // 123: mezon.api.GiveCoffeeEvent
+	(*api.TokenSentEvent)(nil),                 // 124: mezon.api.TokenSentEvent
+	(*api.Webhook)(nil),                        // 125: mezon.api.Webhook
+	(*api.NotificationUserChannel)(nil),        // 126: mezon.api.NotificationUserChannel
+	(*api.Session)(nil),                        // 127: mezon.api.Session
+	(*api.ClanBadgeSet)(nil),                   // 128: mezon.api.ClanBadgeSet
+	(*wrapperspb.Int32Value)(nil),              // 129: google.protobuf.Int32Value
+	(*api.ChannelMessageHeader)(nil),           // 130: mezon.api.ChannelMessageHeader
+	(*wrapperspb.BoolValue)(nil),               // 131: google.protobuf.BoolValue
+	(*api.MessageMention)(nil),                 // 132: mezon.api.MessageMention
+	(*api.MessageAttachment)(nil),              // 133: mezon.api.MessageAttachment
+	(*api.MessageRef)(nil),                     // 134: mezon.api.MessageRef
+	(*api.Notification)(nil),                   // 135: mezon.api.Notification
+	(*api.Role)(nil),                           // 136: mezon.api.Role
+	(*wrapperspb.StringValue)(nil),             // 137: google.protobuf.StringValue
+	(*api.ChannelDescription)(nil),             // 138: mezon.api.ChannelDescription
+	(*api.PermissionUpdate)(nil),               // 139: mezon.api.PermissionUpdate
+	(*api.UserActivity)(nil),                   // 140: mezon.api.UserActivity
+	(*api.ListChannelBadgeCountRequest)(nil),   // 141: mezon.api.ListChannelBadgeCountRequest
+	(*api.ListChannelBadgeCountResponse)(nil),  // 142: mezon.api.ListChannelBadgeCountResponse
+	(*api.ListClanBadgeCountResponse)(nil),     // 143: mezon.api.ListClanBadgeCountResponse
+	(*api.LogedDeviceList)(nil),                // 144: mezon.api.LogedDeviceList
+	(*api.ListUserOnlineRequest)(nil),          // 145: mezon.api.ListUserOnlineRequest
+	(*api.ListUserOnlineResponse)(nil),         // 146: mezon.api.ListUserOnlineResponse
+	(*api.ClanBadgeRef)(nil),                   // 147: mezon.api.ClanBadgeRef
 }
 var file_rtapi_realtime_proto_depIdxs = []int32{
 	20,  // 0: mezon.realtime.Envelope.channel:type_name -> mezon.realtime.Channel
 	21,  // 1: mezon.realtime.Envelope.clan_join:type_name -> mezon.realtime.ClanJoin
 	22,  // 2: mezon.realtime.Envelope.channel_join:type_name -> mezon.realtime.ChannelJoin
 	23,  // 3: mezon.realtime.Envelope.channel_leave:type_name -> mezon.realtime.ChannelLeave
-	118, // 4: mezon.realtime.Envelope.channel_message:type_name -> mezon.api.ChannelMessage
+	119, // 4: mezon.realtime.Envelope.channel_message:type_name -> mezon.api.ChannelMessage
 	24,  // 5: mezon.realtime.Envelope.channel_message_ack:type_name -> mezon.realtime.ChannelMessageAck
 	29,  // 6: mezon.realtime.Envelope.channel_message_send:type_name -> mezon.realtime.ChannelMessageSend
 	30,  // 7: mezon.realtime.Envelope.channel_message_update:type_name -> mezon.realtime.ChannelMessageUpdate
@@ -12482,7 +12616,7 @@ var file_rtapi_realtime_proto_depIdxs = []int32{
 	32,  // 9: mezon.realtime.Envelope.channel_presence_event:type_name -> mezon.realtime.ChannelPresenceEvent
 	33,  // 10: mezon.realtime.Envelope.error:type_name -> mezon.realtime.Error
 	34,  // 11: mezon.realtime.Envelope.notifications:type_name -> mezon.realtime.Notifications
-	119, // 12: mezon.realtime.Envelope.rpc:type_name -> mezon.api.Rpc
+	120, // 12: mezon.realtime.Envelope.rpc:type_name -> mezon.api.Rpc
 	41,  // 13: mezon.realtime.Envelope.status:type_name -> mezon.realtime.Status
 	42,  // 14: mezon.realtime.Envelope.status_follow:type_name -> mezon.realtime.StatusFollow
 	43,  // 15: mezon.realtime.Envelope.status_presence_event:type_name -> mezon.realtime.StatusPresenceEvent
@@ -12494,7 +12628,7 @@ var file_rtapi_realtime_proto_depIdxs = []int32{
 	40,  // 21: mezon.realtime.Envelope.pong:type_name -> mezon.realtime.Pong
 	46,  // 22: mezon.realtime.Envelope.message_typing_event:type_name -> mezon.realtime.MessageTypingEvent
 	45,  // 23: mezon.realtime.Envelope.last_seen_message_event:type_name -> mezon.realtime.LastSeenMessageEvent
-	120, // 24: mezon.realtime.Envelope.message_reaction_event:type_name -> mezon.api.MessageReaction
+	121, // 24: mezon.realtime.Envelope.message_reaction_event:type_name -> mezon.api.MessageReaction
 	48,  // 25: mezon.realtime.Envelope.voice_joined_event:type_name -> mezon.realtime.VoiceJoinedEvent
 	47,  // 26: mezon.realtime.Envelope.voice_leaved_event:type_name -> mezon.realtime.VoiceLeavedEvent
 	49,  // 27: mezon.realtime.Envelope.voice_started_event:type_name -> mezon.realtime.VoiceStartedEvent
@@ -12512,10 +12646,10 @@ var file_rtapi_realtime_proto_depIdxs = []int32{
 	86,  // 39: mezon.realtime.Envelope.check_name_existed_event:type_name -> mezon.realtime.CheckNameExistedEvent
 	80,  // 40: mezon.realtime.Envelope.user_profile_updated_event:type_name -> mezon.realtime.UserProfileUpdatedEvent
 	14,  // 41: mezon.realtime.Envelope.add_clan_user_event:type_name -> mezon.realtime.AddClanUserEvent
-	121, // 42: mezon.realtime.Envelope.clan_event_created:type_name -> mezon.api.CreateEventRequest
+	122, // 42: mezon.realtime.Envelope.clan_event_created:type_name -> mezon.api.CreateEventRequest
 	15,  // 43: mezon.realtime.Envelope.role_assign_event:type_name -> mezon.realtime.RoleAssignedEvent
 	61,  // 44: mezon.realtime.Envelope.clan_deleted_event:type_name -> mezon.realtime.ClanDeletedEvent
-	122, // 45: mezon.realtime.Envelope.give_coffee_event:type_name -> mezon.api.GiveCoffeeEvent
+	123, // 45: mezon.realtime.Envelope.give_coffee_event:type_name -> mezon.api.GiveCoffeeEvent
 	62,  // 46: mezon.realtime.Envelope.sticker_create_event:type_name -> mezon.realtime.StickerCreateEvent
 	63,  // 47: mezon.realtime.Envelope.sticker_update_event:type_name -> mezon.realtime.StickerUpdateEvent
 	64,  // 48: mezon.realtime.Envelope.sticker_delete_event:type_name -> mezon.realtime.StickerDeleteEvent
@@ -12527,7 +12661,7 @@ var file_rtapi_realtime_proto_depIdxs = []int32{
 	54,  // 54: mezon.realtime.Envelope.streaming_ended_event:type_name -> mezon.realtime.StreamingEndedEvent
 	89,  // 55: mezon.realtime.Envelope.permission_set_event:type_name -> mezon.realtime.PermissionSetEvent
 	90,  // 56: mezon.realtime.Envelope.permission_changed_event:type_name -> mezon.realtime.PermissionChangedEvent
-	123, // 57: mezon.realtime.Envelope.token_sent_event:type_name -> mezon.api.TokenSentEvent
+	124, // 57: mezon.realtime.Envelope.token_sent_event:type_name -> mezon.api.TokenSentEvent
 	91,  // 58: mezon.realtime.Envelope.message_button_clicked:type_name -> mezon.realtime.MessageButtonClicked
 	92,  // 59: mezon.realtime.Envelope.unmute_event:type_name -> mezon.realtime.UnmuteEvent
 	12,  // 60: mezon.realtime.Envelope.webrtc_signaling_fwd:type_name -> mezon.realtime.WebrtcSignalingFwd
@@ -12539,8 +12673,8 @@ var file_rtapi_realtime_proto_depIdxs = []int32{
 	96,  // 66: mezon.realtime.Envelope.channel_app_event:type_name -> mezon.realtime.ChannelAppEvent
 	97,  // 67: mezon.realtime.Envelope.user_status_event:type_name -> mezon.realtime.UserStatusEvent
 	36,  // 68: mezon.realtime.Envelope.remove_friend:type_name -> mezon.realtime.RemoveFriend
-	124, // 69: mezon.realtime.Envelope.webhook_event:type_name -> mezon.api.Webhook
-	125, // 70: mezon.realtime.Envelope.noti_user_channel:type_name -> mezon.api.NotificationUserChannel
+	125, // 69: mezon.realtime.Envelope.webhook_event:type_name -> mezon.api.Webhook
+	126, // 70: mezon.realtime.Envelope.noti_user_channel:type_name -> mezon.api.NotificationUserChannel
 	98,  // 71: mezon.realtime.Envelope.join_channel_app_data:type_name -> mezon.realtime.JoinChannelAppData
 	10,  // 72: mezon.realtime.Envelope.canvas_event:type_name -> mezon.realtime.ChannelCanvas
 	99,  // 73: mezon.realtime.Envelope.unpin_message_event:type_name -> mezon.realtime.UnpinMessageEvent
@@ -12564,7 +12698,7 @@ var file_rtapi_realtime_proto_depIdxs = []int32{
 	77,  // 91: mezon.realtime.Envelope.clan_created_event:type_name -> mezon.realtime.ClanCreatedEvent
 	108, // 92: mezon.realtime.Envelope.aiagent_enabled_event:type_name -> mezon.realtime.AIAgentEnabledEvent
 	9,   // 93: mezon.realtime.Envelope.list_channel_users_banned_event:type_name -> mezon.realtime.ListChannelUsersBannedEvent
-	126, // 94: mezon.realtime.Envelope.refresh_session_event:type_name -> mezon.api.Session
+	127, // 94: mezon.realtime.Envelope.refresh_session_event:type_name -> mezon.api.Session
 	66,  // 95: mezon.realtime.Envelope.channel_archive_event:type_name -> mezon.realtime.ChannelArchiveEvent
 	5,   // 96: mezon.realtime.Envelope.topic_in_message_event:type_name -> mezon.realtime.TopicInMessageEvent
 	4,   // 97: mezon.realtime.Envelope.screen_share_event:type_name -> mezon.realtime.ScreenShareEvent
@@ -12577,63 +12711,68 @@ var file_rtapi_realtime_proto_depIdxs = []int32{
 	113, // 104: mezon.realtime.Envelope.voice_join_waiting_event:type_name -> mezon.realtime.VoiceJoinWaitingEvent
 	114, // 105: mezon.realtime.Envelope.voice_join_reviewed_event:type_name -> mezon.realtime.VoiceJoinReviewedEvent
 	115, // 106: mezon.realtime.Envelope.user_decoration_updated_event:type_name -> mezon.realtime.UserDecorationUpdatedEvent
-	82,  // 107: mezon.realtime.AddClanUserEvent.user:type_name -> mezon.realtime.UserProfileRedis
-	127, // 108: mezon.realtime.ChannelDescription.type:type_name -> google.protobuf.Int32Value
-	128, // 109: mezon.realtime.ChannelDescription.last_sent_message:type_name -> mezon.api.ChannelMessageHeader
-	72,  // 110: mezon.realtime.Channel.presences:type_name -> mezon.realtime.UserPresence
-	72,  // 111: mezon.realtime.Channel.self:type_name -> mezon.realtime.UserPresence
-	129, // 112: mezon.realtime.ChannelMessageAck.persistent:type_name -> google.protobuf.BoolValue
-	29,  // 113: mezon.realtime.EphemeralMessageSend.message:type_name -> mezon.realtime.ChannelMessageSend
-	29,  // 114: mezon.realtime.QuickMenuDataEvent.message:type_name -> mezon.realtime.ChannelMessageSend
-	130, // 115: mezon.realtime.ChannelMessageSend.mentions:type_name -> mezon.api.MessageMention
-	131, // 116: mezon.realtime.ChannelMessageSend.attachments:type_name -> mezon.api.MessageAttachment
-	132, // 117: mezon.realtime.ChannelMessageSend.references:type_name -> mezon.api.MessageRef
-	130, // 118: mezon.realtime.ChannelMessageUpdate.mentions:type_name -> mezon.api.MessageMention
-	131, // 119: mezon.realtime.ChannelMessageUpdate.attachments:type_name -> mezon.api.MessageAttachment
-	72,  // 120: mezon.realtime.ChannelPresenceEvent.joins:type_name -> mezon.realtime.UserPresence
-	72,  // 121: mezon.realtime.ChannelPresenceEvent.leaves:type_name -> mezon.realtime.UserPresence
-	116, // 122: mezon.realtime.Error.context:type_name -> mezon.realtime.Error.ContextEntry
-	133, // 123: mezon.realtime.Notifications.notifications:type_name -> mezon.api.Notification
-	72,  // 124: mezon.realtime.Status.presences:type_name -> mezon.realtime.UserPresence
-	72,  // 125: mezon.realtime.StatusPresenceEvent.joins:type_name -> mezon.realtime.UserPresence
-	72,  // 126: mezon.realtime.StatusPresenceEvent.leaves:type_name -> mezon.realtime.UserPresence
-	134, // 127: mezon.realtime.RoleEvent.role:type_name -> mezon.api.Role
-	135, // 128: mezon.realtime.StatusUpdate.status:type_name -> google.protobuf.StringValue
-	69,  // 129: mezon.realtime.StreamData.stream:type_name -> mezon.realtime.Stream
-	72,  // 130: mezon.realtime.StreamData.sender:type_name -> mezon.realtime.UserPresence
-	69,  // 131: mezon.realtime.StreamPresenceEvent.stream:type_name -> mezon.realtime.Stream
-	72,  // 132: mezon.realtime.StreamPresenceEvent.joins:type_name -> mezon.realtime.UserPresence
-	72,  // 133: mezon.realtime.StreamPresenceEvent.leaves:type_name -> mezon.realtime.UserPresence
-	135, // 134: mezon.realtime.UserPresence.status:type_name -> google.protobuf.StringValue
-	136, // 135: mezon.realtime.UserChannelAdded.channel_desc:type_name -> mezon.api.ChannelDescription
-	82,  // 136: mezon.realtime.UserChannelAdded.users:type_name -> mezon.realtime.UserProfileRedis
-	82,  // 137: mezon.realtime.UserChannelAdded.caller:type_name -> mezon.realtime.UserProfileRedis
-	129, // 138: mezon.realtime.ClanUpdatedEvent.direct_voice_access:type_name -> google.protobuf.BoolValue
-	127, // 139: mezon.realtime.UserProfileUpdatedEvent.frame:type_name -> google.protobuf.Int32Value
-	83,  // 140: mezon.realtime.UserProfileRedis.fcm_tokens:type_name -> mezon.realtime.FCMTokens
-	137, // 141: mezon.realtime.PermissionSetEvent.permission_updates:type_name -> mezon.api.PermissionUpdate
-	137, // 142: mezon.realtime.PermissionChangedEvent.add_permissions:type_name -> mezon.api.PermissionUpdate
-	137, // 143: mezon.realtime.PermissionChangedEvent.remove_permissions:type_name -> mezon.api.PermissionUpdate
-	137, // 144: mezon.realtime.PermissionChangedEvent.default_permissions:type_name -> mezon.api.PermissionUpdate
-	138, // 145: mezon.realtime.ListActivity.acts:type_name -> mezon.api.UserActivity
-	128, // 146: mezon.realtime.SdTopicEvent.last_sent_message:type_name -> mezon.api.ChannelMessageHeader
-	118, // 147: mezon.realtime.SdTopicEvent.message:type_name -> mezon.api.ChannelMessage
-	139, // 148: mezon.realtime.ListDataSocket.list_channel_badge_count_req:type_name -> mezon.api.ListChannelBadgeCountRequest
-	140, // 149: mezon.realtime.ListDataSocket.channel_badge_count:type_name -> mezon.api.ListChannelBadgeCountResponse
-	141, // 150: mezon.realtime.ListDataSocket.clan_badge_count:type_name -> mezon.api.ListClanBadgeCountResponse
-	142, // 151: mezon.realtime.ListDataSocket.list_loged_device:type_name -> mezon.api.LogedDeviceList
-	143, // 152: mezon.realtime.ListDataSocket.list_user_online_req:type_name -> mezon.api.ListUserOnlineRequest
-	144, // 153: mezon.realtime.ListDataSocket.user_online_list:type_name -> mezon.api.ListUserOnlineResponse
-	118, // 154: mezon.realtime.FcmDataPayload.message:type_name -> mezon.api.ChannelMessage
-	130, // 155: mezon.realtime.FcmDataPayload.mentions:type_name -> mezon.api.MessageMention
-	132, // 156: mezon.realtime.FcmDataPayload.references:type_name -> mezon.api.MessageRef
-	131, // 157: mezon.realtime.FcmDataPayload.attachments:type_name -> mezon.api.MessageAttachment
-	117, // 158: mezon.realtime.GotifyMessage.extras:type_name -> mezon.realtime.GotifyMessage.ExtrasEntry
-	159, // [159:159] is the sub-list for method output_type
-	159, // [159:159] is the sub-list for method input_type
-	159, // [159:159] is the sub-list for extension type_name
-	159, // [159:159] is the sub-list for extension extendee
-	0,   // [0:159] is the sub-list for field type_name
+	128, // 107: mezon.realtime.Envelope.clan_badges_updated_event:type_name -> mezon.api.ClanBadgeSet
+	116, // 108: mezon.realtime.Envelope.offline_consume_event:type_name -> mezon.realtime.OfflineConsumeEvent
+	82,  // 109: mezon.realtime.AddClanUserEvent.user:type_name -> mezon.realtime.UserProfileRedis
+	129, // 110: mezon.realtime.ChannelDescription.type:type_name -> google.protobuf.Int32Value
+	130, // 111: mezon.realtime.ChannelDescription.last_sent_message:type_name -> mezon.api.ChannelMessageHeader
+	72,  // 112: mezon.realtime.Channel.presences:type_name -> mezon.realtime.UserPresence
+	72,  // 113: mezon.realtime.Channel.self:type_name -> mezon.realtime.UserPresence
+	131, // 114: mezon.realtime.ChannelMessageAck.persistent:type_name -> google.protobuf.BoolValue
+	29,  // 115: mezon.realtime.EphemeralMessageSend.message:type_name -> mezon.realtime.ChannelMessageSend
+	29,  // 116: mezon.realtime.QuickMenuDataEvent.message:type_name -> mezon.realtime.ChannelMessageSend
+	132, // 117: mezon.realtime.ChannelMessageSend.mentions:type_name -> mezon.api.MessageMention
+	133, // 118: mezon.realtime.ChannelMessageSend.attachments:type_name -> mezon.api.MessageAttachment
+	134, // 119: mezon.realtime.ChannelMessageSend.references:type_name -> mezon.api.MessageRef
+	132, // 120: mezon.realtime.ChannelMessageUpdate.mentions:type_name -> mezon.api.MessageMention
+	133, // 121: mezon.realtime.ChannelMessageUpdate.attachments:type_name -> mezon.api.MessageAttachment
+	72,  // 122: mezon.realtime.ChannelPresenceEvent.joins:type_name -> mezon.realtime.UserPresence
+	72,  // 123: mezon.realtime.ChannelPresenceEvent.leaves:type_name -> mezon.realtime.UserPresence
+	117, // 124: mezon.realtime.Error.context:type_name -> mezon.realtime.Error.ContextEntry
+	135, // 125: mezon.realtime.Notifications.notifications:type_name -> mezon.api.Notification
+	72,  // 126: mezon.realtime.Status.presences:type_name -> mezon.realtime.UserPresence
+	72,  // 127: mezon.realtime.StatusPresenceEvent.joins:type_name -> mezon.realtime.UserPresence
+	72,  // 128: mezon.realtime.StatusPresenceEvent.leaves:type_name -> mezon.realtime.UserPresence
+	136, // 129: mezon.realtime.RoleEvent.role:type_name -> mezon.api.Role
+	137, // 130: mezon.realtime.StatusUpdate.status:type_name -> google.protobuf.StringValue
+	69,  // 131: mezon.realtime.StreamData.stream:type_name -> mezon.realtime.Stream
+	72,  // 132: mezon.realtime.StreamData.sender:type_name -> mezon.realtime.UserPresence
+	69,  // 133: mezon.realtime.StreamPresenceEvent.stream:type_name -> mezon.realtime.Stream
+	72,  // 134: mezon.realtime.StreamPresenceEvent.joins:type_name -> mezon.realtime.UserPresence
+	72,  // 135: mezon.realtime.StreamPresenceEvent.leaves:type_name -> mezon.realtime.UserPresence
+	137, // 136: mezon.realtime.UserPresence.status:type_name -> google.protobuf.StringValue
+	138, // 137: mezon.realtime.UserChannelAdded.channel_desc:type_name -> mezon.api.ChannelDescription
+	82,  // 138: mezon.realtime.UserChannelAdded.users:type_name -> mezon.realtime.UserProfileRedis
+	82,  // 139: mezon.realtime.UserChannelAdded.caller:type_name -> mezon.realtime.UserProfileRedis
+	131, // 140: mezon.realtime.ClanUpdatedEvent.direct_voice_access:type_name -> google.protobuf.BoolValue
+	129, // 141: mezon.realtime.UserProfileUpdatedEvent.frame:type_name -> google.protobuf.Int32Value
+	83,  // 142: mezon.realtime.UserProfileRedis.fcm_tokens:type_name -> mezon.realtime.FCMTokens
+	139, // 143: mezon.realtime.PermissionSetEvent.permission_updates:type_name -> mezon.api.PermissionUpdate
+	139, // 144: mezon.realtime.PermissionChangedEvent.add_permissions:type_name -> mezon.api.PermissionUpdate
+	139, // 145: mezon.realtime.PermissionChangedEvent.remove_permissions:type_name -> mezon.api.PermissionUpdate
+	139, // 146: mezon.realtime.PermissionChangedEvent.default_permissions:type_name -> mezon.api.PermissionUpdate
+	140, // 147: mezon.realtime.ListActivity.acts:type_name -> mezon.api.UserActivity
+	130, // 148: mezon.realtime.SdTopicEvent.last_sent_message:type_name -> mezon.api.ChannelMessageHeader
+	119, // 149: mezon.realtime.SdTopicEvent.message:type_name -> mezon.api.ChannelMessage
+	141, // 150: mezon.realtime.ListDataSocket.list_channel_badge_count_req:type_name -> mezon.api.ListChannelBadgeCountRequest
+	142, // 151: mezon.realtime.ListDataSocket.channel_badge_count:type_name -> mezon.api.ListChannelBadgeCountResponse
+	143, // 152: mezon.realtime.ListDataSocket.clan_badge_count:type_name -> mezon.api.ListClanBadgeCountResponse
+	144, // 153: mezon.realtime.ListDataSocket.list_loged_device:type_name -> mezon.api.LogedDeviceList
+	145, // 154: mezon.realtime.ListDataSocket.list_user_online_req:type_name -> mezon.api.ListUserOnlineRequest
+	146, // 155: mezon.realtime.ListDataSocket.user_online_list:type_name -> mezon.api.ListUserOnlineResponse
+	119, // 156: mezon.realtime.FcmDataPayload.message:type_name -> mezon.api.ChannelMessage
+	132, // 157: mezon.realtime.FcmDataPayload.mentions:type_name -> mezon.api.MessageMention
+	134, // 158: mezon.realtime.FcmDataPayload.references:type_name -> mezon.api.MessageRef
+	133, // 159: mezon.realtime.FcmDataPayload.attachments:type_name -> mezon.api.MessageAttachment
+	118, // 160: mezon.realtime.GotifyMessage.extras:type_name -> mezon.realtime.GotifyMessage.ExtrasEntry
+	131, // 161: mezon.realtime.UserDecorationUpdatedEvent.show_pro_badge:type_name -> google.protobuf.BoolValue
+	147, // 162: mezon.realtime.UserDecorationUpdatedEvent.clan_badge:type_name -> mezon.api.ClanBadgeRef
+	147, // 163: mezon.realtime.UserDecorationUpdatedEvent.profile_clan_badges:type_name -> mezon.api.ClanBadgeRef
+	164, // [164:164] is the sub-list for method output_type
+	164, // [164:164] is the sub-list for method input_type
+	164, // [164:164] is the sub-list for extension type_name
+	164, // [164:164] is the sub-list for extension extendee
+	0,   // [0:164] is the sub-list for field type_name
 }
 
 func init() { file_rtapi_realtime_proto_init() }
@@ -12749,6 +12888,8 @@ func file_rtapi_realtime_proto_init() {
 		(*Envelope_VoiceJoinWaitingEvent)(nil),
 		(*Envelope_VoiceJoinReviewedEvent)(nil),
 		(*Envelope_UserDecorationUpdatedEvent)(nil),
+		(*Envelope_ClanBadgesUpdatedEvent)(nil),
+		(*Envelope_OfflineConsumeEvent)(nil),
 	}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
@@ -12756,7 +12897,7 @@ func file_rtapi_realtime_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_rtapi_realtime_proto_rawDesc), len(file_rtapi_realtime_proto_rawDesc)),
 			NumEnums:      1,
-			NumMessages:   117,
+			NumMessages:   118,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

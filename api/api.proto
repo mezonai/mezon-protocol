@@ -4082,6 +4082,11 @@ message UserDecoration {
   int64 user_id = 1;
   int32 frame = 2;
   bool pro_plan = 3;
+  google.protobuf.BoolValue show_pro_badge = 4;
+  // Clan badge shown next to the name in messages, in place of the Pro badge (unset = none). Show it only when ListClanBadges returns it.
+  ClanBadgeRef clan_badge = 5;
+  // Clan badges shown on the short profile, in display order (at most 5).
+  repeated ClanBadgeRef profile_clan_badges = 6;
 }
 
 // Read avatar decorations: up to 500 user_ids (clan_id 0), or the members of one clan (clan_id set, user_ids empty; the caller must be a member).
@@ -4090,7 +4095,7 @@ message ListUserDecorationsRequest {
   int64 clan_id = 2;
 }
 
-// user_ids mode: one entry per existing user (frame 0 when none is stored). clan_id mode: only members whose frame is not 0 or who have Pro; a member left out has frame 0 and no Pro.
+// user_ids mode: one entry per existing user (frame 0 when none is stored). clan_id mode: only members whose frame is not 0, who have Pro or who wear a clan badge; a member left out has none of them.
 message UserDecorationList {
   repeated UserDecoration decorations = 1;
 }
@@ -4098,4 +4103,67 @@ message UserDecorationList {
 // Set the caller's avatar frame (-1..1000; a value above 0 needs Pro).
 message UpdateUserDecorationRequest {
   int32 frame = 1;
+  google.protobuf.BoolValue show_pro_badge = 2;
+}
+
+// Toggle the privacy of a thread.
+message ChangeThreadPrivateRequest {
+  // The clan ID
+  int64 clan_id = 1;
+  // The ID of the parent channel of the thread.
+  int64 channel_id = 2;
+  // The ID of the thread to update.
+  int64 thread_id = 3;
+  // The current privacy of the thread (0 = public, 1 = private); the server flips it.
+  int32 channel_private = 4;
+}
+
+// Badge of a clan.
+message ClanBadge {
+  // ID of the badge. 0 = a new badge (UpdateClanBadges only).
+  int64 id = 1;
+  // 2-16 characters: letters of any language, digits, single spaces and "-".
+  string name = 2;
+  // Icon of the client catalog (0 = none).
+  int32 icon = 3;
+  // Colour of the client catalog (0 = neutral).
+  int32 color = 4;
+}
+
+// The badges of a clan its members can choose from.
+message ClanBadgeSet {
+  int64 clan_id = 1;
+  // Default badges, for every member (at most 3). Empty = the clan has no badge to show.
+  repeated ClanBadge badges = 2;
+}
+
+// A clan badge somebody wears.
+message ClanBadgeRef {
+  int64 clan_id = 1;
+  int64 badge_id = 2;
+}
+
+// Read the badges of up to 100 clans.
+message ListClanBadgesRequest {
+  repeated int64 clan_ids = 1;
+}
+
+// Only clans that have Pro and a badge; a clan left out has no badge to show.
+message ClanBadgeSetList {
+  repeated ClanBadgeSet sets = 1;
+}
+
+// Replace the default badges of a clan (needs Clan Pro; an empty list removes them, also without it). Answers the stored set.
+message UpdateClanBadgesRequest {
+  int64 clan_id = 1;
+  // A badge with a known id is changed in place and stays with the members who wear it; a badge left out is removed.
+  repeated ClanBadge badges = 2;
+}
+
+// Replace the clan badges the caller wears. The caller must be a member of every clan, the clan must have Pro and own the badge.
+message UpdateMyClanBadgesRequest {
+  // Badge shown next to the name in messages (unset = none).
+  ClanBadgeRef clan_badge = 1;
+  // Badges shown on the short profile, in display order (at most 5).
+  repeated ClanBadgeRef profile_clan_badges = 2;
 }
