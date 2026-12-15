@@ -19,7 +19,7 @@
 // versions:
 // 	protoc-gen-go v1.36.11
 // 	protoc        v3.21.12
-// source: realtime.proto
+// source: rtapi/realtime.proto
 
 package rtapi
 
@@ -97,11 +97,11 @@ func (x Error_Code) String() string {
 }
 
 func (Error_Code) Descriptor() protoreflect.EnumDescriptor {
-	return file_realtime_proto_enumTypes[0].Descriptor()
+	return file_rtapi_realtime_proto_enumTypes[0].Descriptor()
 }
 
 func (Error_Code) Type() protoreflect.EnumType {
-	return &file_realtime_proto_enumTypes[0]
+	return &file_rtapi_realtime_proto_enumTypes[0]
 }
 
 func (x Error_Code) Number() protoreflect.EnumNumber {
@@ -110,7 +110,7 @@ func (x Error_Code) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use Error_Code.Descriptor instead.
 func (Error_Code) EnumDescriptor() ([]byte, []int) {
-	return file_realtime_proto_rawDescGZIP(), []int{32, 0}
+	return file_rtapi_realtime_proto_rawDescGZIP(), []int{32, 0}
 }
 
 // An envelope for a realtime message.
@@ -235,7 +235,7 @@ type Envelope struct {
 
 func (x *Envelope) Reset() {
 	*x = Envelope{}
-	mi := &file_realtime_proto_msgTypes[0]
+	mi := &file_rtapi_realtime_proto_msgTypes[0]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -247,7 +247,7 @@ func (x *Envelope) String() string {
 func (*Envelope) ProtoMessage() {}
 
 func (x *Envelope) ProtoReflect() protoreflect.Message {
-	mi := &file_realtime_proto_msgTypes[0]
+	mi := &file_rtapi_realtime_proto_msgTypes[0]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -260,7 +260,7 @@ func (x *Envelope) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Envelope.ProtoReflect.Descriptor instead.
 func (*Envelope) Descriptor() ([]byte, []int) {
-	return file_realtime_proto_rawDescGZIP(), []int{0}
+	return file_rtapi_realtime_proto_rawDescGZIP(), []int{0}
 }
 
 func (x *Envelope) GetCid() int32 {
@@ -2035,7 +2035,7 @@ type SfuBreakoutRoomEvent struct {
 
 func (x *SfuBreakoutRoomEvent) Reset() {
 	*x = SfuBreakoutRoomEvent{}
-	mi := &file_realtime_proto_msgTypes[1]
+	mi := &file_rtapi_realtime_proto_msgTypes[1]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2047,7 +2047,7 @@ func (x *SfuBreakoutRoomEvent) String() string {
 func (*SfuBreakoutRoomEvent) ProtoMessage() {}
 
 func (x *SfuBreakoutRoomEvent) ProtoReflect() protoreflect.Message {
-	mi := &file_realtime_proto_msgTypes[1]
+	mi := &file_rtapi_realtime_proto_msgTypes[1]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2060,7 +2060,7 @@ func (x *SfuBreakoutRoomEvent) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SfuBreakoutRoomEvent.ProtoReflect.Descriptor instead.
 func (*SfuBreakoutRoomEvent) Descriptor() ([]byte, []int) {
-	return file_realtime_proto_rawDescGZIP(), []int{1}
+	return file_rtapi_realtime_proto_rawDescGZIP(), []int{1}
 }
 
 func (x *SfuBreakoutRoomEvent) GetChannelId() int64 {
@@ -2098,7 +2098,7 @@ type VoiceInteractiveEvent struct {
 
 func (x *VoiceInteractiveEvent) Reset() {
 	*x = VoiceInteractiveEvent{}
-	mi := &file_realtime_proto_msgTypes[2]
+	mi := &file_rtapi_realtime_proto_msgTypes[2]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2110,7 +2110,7 @@ func (x *VoiceInteractiveEvent) String() string {
 func (*VoiceInteractiveEvent) ProtoMessage() {}
 
 func (x *VoiceInteractiveEvent) ProtoReflect() protoreflect.Message {
-	mi := &file_realtime_proto_msgTypes[2]
+	mi := &file_rtapi_realtime_proto_msgTypes[2]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2123,7 +2123,7 @@ func (x *VoiceInteractiveEvent) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use VoiceInteractiveEvent.ProtoReflect.Descriptor instead.
 func (*VoiceInteractiveEvent) Descriptor() ([]byte, []int) {
-	return file_realtime_proto_rawDescGZIP(), []int{2}
+	return file_rtapi_realtime_proto_rawDescGZIP(), []int{2}
 }
 
 func (x *VoiceInteractiveEvent) GetClanId() int64 {
@@ -2180,7 +2180,7 @@ type ScreenShareEvent struct {
 
 func (x *ScreenShareEvent) Reset() {
 	*x = ScreenShareEvent{}
-	mi := &file_realtime_proto_msgTypes[3]
+	mi := &file_rtapi_realtime_proto_msgTypes[3]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2192,7 +2192,7 @@ func (x *ScreenShareEvent) String() string {
 func (*ScreenShareEvent) ProtoMessage() {}
 
 func (x *ScreenShareEvent) ProtoReflect() protoreflect.Message {
-	mi := &file_realtime_proto_msgTypes[3]
+	mi := &file_rtapi_realtime_proto_msgTypes[3]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2205,7 +2205,7 @@ func (x *ScreenShareEvent) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ScreenShareEvent.ProtoReflect.Descriptor instead.
 func (*ScreenShareEvent) Descriptor() ([]byte, []int) {
-	return file_realtime_proto_rawDescGZIP(), []int{3}
+	return file_rtapi_realtime_proto_rawDescGZIP(), []int{3}
 }
 
 func (x *ScreenShareEvent) GetClanId() int64 {
@@ -2248,7 +2248,7 @@ type TopicInMessageEvent struct {
 
 func (x *TopicInMessageEvent) Reset() {
 	*x = TopicInMessageEvent{}
-	mi := &file_realtime_proto_msgTypes[4]
+	mi := &file_rtapi_realtime_proto_msgTypes[4]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2260,7 +2260,7 @@ func (x *TopicInMessageEvent) String() string {
 func (*TopicInMessageEvent) ProtoMessage() {}
 
 func (x *TopicInMessageEvent) ProtoReflect() protoreflect.Message {
-	mi := &file_realtime_proto_msgTypes[4]
+	mi := &file_rtapi_realtime_proto_msgTypes[4]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2273,7 +2273,7 @@ func (x *TopicInMessageEvent) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TopicInMessageEvent.ProtoReflect.Descriptor instead.
 func (*TopicInMessageEvent) Descriptor() ([]byte, []int) {
-	return file_realtime_proto_rawDescGZIP(), []int{4}
+	return file_rtapi_realtime_proto_rawDescGZIP(), []int{4}
 }
 
 func (x *TopicInMessageEvent) GetMessageId() int64 {
@@ -2316,7 +2316,7 @@ type ApiRequestEvent struct {
 
 func (x *ApiRequestEvent) Reset() {
 	*x = ApiRequestEvent{}
-	mi := &file_realtime_proto_msgTypes[5]
+	mi := &file_rtapi_realtime_proto_msgTypes[5]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2328,7 +2328,7 @@ func (x *ApiRequestEvent) String() string {
 func (*ApiRequestEvent) ProtoMessage() {}
 
 func (x *ApiRequestEvent) ProtoReflect() protoreflect.Message {
-	mi := &file_realtime_proto_msgTypes[5]
+	mi := &file_rtapi_realtime_proto_msgTypes[5]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2341,7 +2341,7 @@ func (x *ApiRequestEvent) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ApiRequestEvent.ProtoReflect.Descriptor instead.
 func (*ApiRequestEvent) Descriptor() ([]byte, []int) {
-	return file_realtime_proto_rawDescGZIP(), []int{5}
+	return file_rtapi_realtime_proto_rawDescGZIP(), []int{5}
 }
 
 func (x *ApiRequestEvent) GetApiIndex() int32 {
@@ -2380,7 +2380,7 @@ type FollowEvent struct {
 
 func (x *FollowEvent) Reset() {
 	*x = FollowEvent{}
-	mi := &file_realtime_proto_msgTypes[6]
+	mi := &file_rtapi_realtime_proto_msgTypes[6]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2392,7 +2392,7 @@ func (x *FollowEvent) String() string {
 func (*FollowEvent) ProtoMessage() {}
 
 func (x *FollowEvent) ProtoReflect() protoreflect.Message {
-	mi := &file_realtime_proto_msgTypes[6]
+	mi := &file_rtapi_realtime_proto_msgTypes[6]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2405,7 +2405,7 @@ func (x *FollowEvent) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use FollowEvent.ProtoReflect.Descriptor instead.
 func (*FollowEvent) Descriptor() ([]byte, []int) {
-	return file_realtime_proto_rawDescGZIP(), []int{6}
+	return file_rtapi_realtime_proto_rawDescGZIP(), []int{6}
 }
 
 type BannedUserEvent struct {
@@ -2422,7 +2422,7 @@ type BannedUserEvent struct {
 
 func (x *BannedUserEvent) Reset() {
 	*x = BannedUserEvent{}
-	mi := &file_realtime_proto_msgTypes[7]
+	mi := &file_rtapi_realtime_proto_msgTypes[7]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2434,7 +2434,7 @@ func (x *BannedUserEvent) String() string {
 func (*BannedUserEvent) ProtoMessage() {}
 
 func (x *BannedUserEvent) ProtoReflect() protoreflect.Message {
-	mi := &file_realtime_proto_msgTypes[7]
+	mi := &file_rtapi_realtime_proto_msgTypes[7]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2447,7 +2447,7 @@ func (x *BannedUserEvent) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BannedUserEvent.ProtoReflect.Descriptor instead.
 func (*BannedUserEvent) Descriptor() ([]byte, []int) {
-	return file_realtime_proto_rawDescGZIP(), []int{7}
+	return file_rtapi_realtime_proto_rawDescGZIP(), []int{7}
 }
 
 func (x *BannedUserEvent) GetUserIds() []int64 {
@@ -2501,7 +2501,7 @@ type ListChannelUsersBannedEvent struct {
 
 func (x *ListChannelUsersBannedEvent) Reset() {
 	*x = ListChannelUsersBannedEvent{}
-	mi := &file_realtime_proto_msgTypes[8]
+	mi := &file_rtapi_realtime_proto_msgTypes[8]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2513,7 +2513,7 @@ func (x *ListChannelUsersBannedEvent) String() string {
 func (*ListChannelUsersBannedEvent) ProtoMessage() {}
 
 func (x *ListChannelUsersBannedEvent) ProtoReflect() protoreflect.Message {
-	mi := &file_realtime_proto_msgTypes[8]
+	mi := &file_rtapi_realtime_proto_msgTypes[8]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2526,7 +2526,7 @@ func (x *ListChannelUsersBannedEvent) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListChannelUsersBannedEvent.ProtoReflect.Descriptor instead.
 func (*ListChannelUsersBannedEvent) Descriptor() ([]byte, []int) {
-	return file_realtime_proto_rawDescGZIP(), []int{8}
+	return file_rtapi_realtime_proto_rawDescGZIP(), []int{8}
 }
 
 func (x *ListChannelUsersBannedEvent) GetBannedUserIds() []int64 {
@@ -2560,7 +2560,7 @@ type ChannelCanvas struct {
 
 func (x *ChannelCanvas) Reset() {
 	*x = ChannelCanvas{}
-	mi := &file_realtime_proto_msgTypes[9]
+	mi := &file_rtapi_realtime_proto_msgTypes[9]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2572,7 +2572,7 @@ func (x *ChannelCanvas) String() string {
 func (*ChannelCanvas) ProtoMessage() {}
 
 func (x *ChannelCanvas) ProtoReflect() protoreflect.Message {
-	mi := &file_realtime_proto_msgTypes[9]
+	mi := &file_rtapi_realtime_proto_msgTypes[9]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2585,7 +2585,7 @@ func (x *ChannelCanvas) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ChannelCanvas.ProtoReflect.Descriptor instead.
 func (*ChannelCanvas) Descriptor() ([]byte, []int) {
-	return file_realtime_proto_rawDescGZIP(), []int{9}
+	return file_rtapi_realtime_proto_rawDescGZIP(), []int{9}
 }
 
 func (x *ChannelCanvas) GetId() int64 {
@@ -2656,7 +2656,7 @@ type IncomingCallPush struct {
 
 func (x *IncomingCallPush) Reset() {
 	*x = IncomingCallPush{}
-	mi := &file_realtime_proto_msgTypes[10]
+	mi := &file_rtapi_realtime_proto_msgTypes[10]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2668,7 +2668,7 @@ func (x *IncomingCallPush) String() string {
 func (*IncomingCallPush) ProtoMessage() {}
 
 func (x *IncomingCallPush) ProtoReflect() protoreflect.Message {
-	mi := &file_realtime_proto_msgTypes[10]
+	mi := &file_rtapi_realtime_proto_msgTypes[10]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2681,7 +2681,7 @@ func (x *IncomingCallPush) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use IncomingCallPush.ProtoReflect.Descriptor instead.
 func (*IncomingCallPush) Descriptor() ([]byte, []int) {
-	return file_realtime_proto_rawDescGZIP(), []int{10}
+	return file_rtapi_realtime_proto_rawDescGZIP(), []int{10}
 }
 
 func (x *IncomingCallPush) GetReceiverId() int64 {
@@ -2725,7 +2725,7 @@ type WebrtcSignalingFwd struct {
 
 func (x *WebrtcSignalingFwd) Reset() {
 	*x = WebrtcSignalingFwd{}
-	mi := &file_realtime_proto_msgTypes[11]
+	mi := &file_rtapi_realtime_proto_msgTypes[11]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2737,7 +2737,7 @@ func (x *WebrtcSignalingFwd) String() string {
 func (*WebrtcSignalingFwd) ProtoMessage() {}
 
 func (x *WebrtcSignalingFwd) ProtoReflect() protoreflect.Message {
-	mi := &file_realtime_proto_msgTypes[11]
+	mi := &file_rtapi_realtime_proto_msgTypes[11]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2750,7 +2750,7 @@ func (x *WebrtcSignalingFwd) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use WebrtcSignalingFwd.ProtoReflect.Descriptor instead.
 func (*WebrtcSignalingFwd) Descriptor() ([]byte, []int) {
-	return file_realtime_proto_rawDescGZIP(), []int{11}
+	return file_rtapi_realtime_proto_rawDescGZIP(), []int{11}
 }
 
 func (x *WebrtcSignalingFwd) GetReceiverId() int64 {
@@ -2801,7 +2801,7 @@ type SFUSignalingFwd struct {
 
 func (x *SFUSignalingFwd) Reset() {
 	*x = SFUSignalingFwd{}
-	mi := &file_realtime_proto_msgTypes[12]
+	mi := &file_rtapi_realtime_proto_msgTypes[12]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2813,7 +2813,7 @@ func (x *SFUSignalingFwd) String() string {
 func (*SFUSignalingFwd) ProtoMessage() {}
 
 func (x *SFUSignalingFwd) ProtoReflect() protoreflect.Message {
-	mi := &file_realtime_proto_msgTypes[12]
+	mi := &file_rtapi_realtime_proto_msgTypes[12]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2826,7 +2826,7 @@ func (x *SFUSignalingFwd) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SFUSignalingFwd.ProtoReflect.Descriptor instead.
 func (*SFUSignalingFwd) Descriptor() ([]byte, []int) {
-	return file_realtime_proto_rawDescGZIP(), []int{12}
+	return file_rtapi_realtime_proto_rawDescGZIP(), []int{12}
 }
 
 func (x *SFUSignalingFwd) GetClanId() int64 {
@@ -2878,7 +2878,7 @@ type AddClanUserEvent struct {
 
 func (x *AddClanUserEvent) Reset() {
 	*x = AddClanUserEvent{}
-	mi := &file_realtime_proto_msgTypes[13]
+	mi := &file_rtapi_realtime_proto_msgTypes[13]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2890,7 +2890,7 @@ func (x *AddClanUserEvent) String() string {
 func (*AddClanUserEvent) ProtoMessage() {}
 
 func (x *AddClanUserEvent) ProtoReflect() protoreflect.Message {
-	mi := &file_realtime_proto_msgTypes[13]
+	mi := &file_rtapi_realtime_proto_msgTypes[13]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2903,7 +2903,7 @@ func (x *AddClanUserEvent) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AddClanUserEvent.ProtoReflect.Descriptor instead.
 func (*AddClanUserEvent) Descriptor() ([]byte, []int) {
-	return file_realtime_proto_rawDescGZIP(), []int{13}
+	return file_rtapi_realtime_proto_rawDescGZIP(), []int{13}
 }
 
 func (x *AddClanUserEvent) GetClanId() int64 {
@@ -2944,7 +2944,7 @@ type RoleAssignedEvent struct {
 
 func (x *RoleAssignedEvent) Reset() {
 	*x = RoleAssignedEvent{}
-	mi := &file_realtime_proto_msgTypes[14]
+	mi := &file_rtapi_realtime_proto_msgTypes[14]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2956,7 +2956,7 @@ func (x *RoleAssignedEvent) String() string {
 func (*RoleAssignedEvent) ProtoMessage() {}
 
 func (x *RoleAssignedEvent) ProtoReflect() protoreflect.Message {
-	mi := &file_realtime_proto_msgTypes[14]
+	mi := &file_rtapi_realtime_proto_msgTypes[14]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2969,7 +2969,7 @@ func (x *RoleAssignedEvent) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RoleAssignedEvent.ProtoReflect.Descriptor instead.
 func (*RoleAssignedEvent) Descriptor() ([]byte, []int) {
-	return file_realtime_proto_rawDescGZIP(), []int{14}
+	return file_rtapi_realtime_proto_rawDescGZIP(), []int{14}
 }
 
 func (x *RoleAssignedEvent) GetClanId() string {
@@ -3013,7 +3013,7 @@ type PermissionRoleChannel struct {
 
 func (x *PermissionRoleChannel) Reset() {
 	*x = PermissionRoleChannel{}
-	mi := &file_realtime_proto_msgTypes[15]
+	mi := &file_rtapi_realtime_proto_msgTypes[15]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3025,7 +3025,7 @@ func (x *PermissionRoleChannel) String() string {
 func (*PermissionRoleChannel) ProtoMessage() {}
 
 func (x *PermissionRoleChannel) ProtoReflect() protoreflect.Message {
-	mi := &file_realtime_proto_msgTypes[15]
+	mi := &file_rtapi_realtime_proto_msgTypes[15]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3038,7 +3038,7 @@ func (x *PermissionRoleChannel) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PermissionRoleChannel.ProtoReflect.Descriptor instead.
 func (*PermissionRoleChannel) Descriptor() ([]byte, []int) {
-	return file_realtime_proto_rawDescGZIP(), []int{15}
+	return file_rtapi_realtime_proto_rawDescGZIP(), []int{15}
 }
 
 func (x *PermissionRoleChannel) GetPermissionId() int64 {
@@ -3076,7 +3076,7 @@ type HashtagDm struct {
 
 func (x *HashtagDm) Reset() {
 	*x = HashtagDm{}
-	mi := &file_realtime_proto_msgTypes[16]
+	mi := &file_rtapi_realtime_proto_msgTypes[16]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3088,7 +3088,7 @@ func (x *HashtagDm) String() string {
 func (*HashtagDm) ProtoMessage() {}
 
 func (x *HashtagDm) ProtoReflect() protoreflect.Message {
-	mi := &file_realtime_proto_msgTypes[16]
+	mi := &file_rtapi_realtime_proto_msgTypes[16]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3101,7 +3101,7 @@ func (x *HashtagDm) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use HashtagDm.ProtoReflect.Descriptor instead.
 func (*HashtagDm) Descriptor() ([]byte, []int) {
-	return file_realtime_proto_rawDescGZIP(), []int{16}
+	return file_rtapi_realtime_proto_rawDescGZIP(), []int{16}
 }
 
 func (x *HashtagDm) GetChannelId() int64 {
@@ -3184,7 +3184,7 @@ type ChannelDescription struct {
 
 func (x *ChannelDescription) Reset() {
 	*x = ChannelDescription{}
-	mi := &file_realtime_proto_msgTypes[17]
+	mi := &file_rtapi_realtime_proto_msgTypes[17]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3196,7 +3196,7 @@ func (x *ChannelDescription) String() string {
 func (*ChannelDescription) ProtoMessage() {}
 
 func (x *ChannelDescription) ProtoReflect() protoreflect.Message {
-	mi := &file_realtime_proto_msgTypes[17]
+	mi := &file_rtapi_realtime_proto_msgTypes[17]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3209,7 +3209,7 @@ func (x *ChannelDescription) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ChannelDescription.ProtoReflect.Descriptor instead.
 func (*ChannelDescription) Descriptor() ([]byte, []int) {
-	return file_realtime_proto_rawDescGZIP(), []int{17}
+	return file_rtapi_realtime_proto_rawDescGZIP(), []int{17}
 }
 
 func (x *ChannelDescription) GetClanId() int64 {
@@ -3298,7 +3298,7 @@ type ClanEmoji struct {
 
 func (x *ClanEmoji) Reset() {
 	*x = ClanEmoji{}
-	mi := &file_realtime_proto_msgTypes[18]
+	mi := &file_rtapi_realtime_proto_msgTypes[18]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3310,7 +3310,7 @@ func (x *ClanEmoji) String() string {
 func (*ClanEmoji) ProtoMessage() {}
 
 func (x *ClanEmoji) ProtoReflect() protoreflect.Message {
-	mi := &file_realtime_proto_msgTypes[18]
+	mi := &file_rtapi_realtime_proto_msgTypes[18]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3323,7 +3323,7 @@ func (x *ClanEmoji) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ClanEmoji.ProtoReflect.Descriptor instead.
 func (*ClanEmoji) Descriptor() ([]byte, []int) {
-	return file_realtime_proto_rawDescGZIP(), []int{18}
+	return file_rtapi_realtime_proto_rawDescGZIP(), []int{18}
 }
 
 func (x *ClanEmoji) GetId() int64 {
@@ -3403,7 +3403,7 @@ type Channel struct {
 
 func (x *Channel) Reset() {
 	*x = Channel{}
-	mi := &file_realtime_proto_msgTypes[19]
+	mi := &file_rtapi_realtime_proto_msgTypes[19]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3415,7 +3415,7 @@ func (x *Channel) String() string {
 func (*Channel) ProtoMessage() {}
 
 func (x *Channel) ProtoReflect() protoreflect.Message {
-	mi := &file_realtime_proto_msgTypes[19]
+	mi := &file_rtapi_realtime_proto_msgTypes[19]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3428,7 +3428,7 @@ func (x *Channel) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Channel.ProtoReflect.Descriptor instead.
 func (*Channel) Descriptor() ([]byte, []int) {
-	return file_realtime_proto_rawDescGZIP(), []int{19}
+	return file_rtapi_realtime_proto_rawDescGZIP(), []int{19}
 }
 
 func (x *Channel) GetId() int64 {
@@ -3485,7 +3485,7 @@ type ClanJoin struct {
 
 func (x *ClanJoin) Reset() {
 	*x = ClanJoin{}
-	mi := &file_realtime_proto_msgTypes[20]
+	mi := &file_rtapi_realtime_proto_msgTypes[20]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3497,7 +3497,7 @@ func (x *ClanJoin) String() string {
 func (*ClanJoin) ProtoMessage() {}
 
 func (x *ClanJoin) ProtoReflect() protoreflect.Message {
-	mi := &file_realtime_proto_msgTypes[20]
+	mi := &file_rtapi_realtime_proto_msgTypes[20]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3510,7 +3510,7 @@ func (x *ClanJoin) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ClanJoin.ProtoReflect.Descriptor instead.
 func (*ClanJoin) Descriptor() ([]byte, []int) {
-	return file_realtime_proto_rawDescGZIP(), []int{20}
+	return file_rtapi_realtime_proto_rawDescGZIP(), []int{20}
 }
 
 func (x *ClanJoin) GetClanId() int64 {
@@ -3544,7 +3544,7 @@ type ChannelJoin struct {
 
 func (x *ChannelJoin) Reset() {
 	*x = ChannelJoin{}
-	mi := &file_realtime_proto_msgTypes[21]
+	mi := &file_rtapi_realtime_proto_msgTypes[21]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3556,7 +3556,7 @@ func (x *ChannelJoin) String() string {
 func (*ChannelJoin) ProtoMessage() {}
 
 func (x *ChannelJoin) ProtoReflect() protoreflect.Message {
-	mi := &file_realtime_proto_msgTypes[21]
+	mi := &file_rtapi_realtime_proto_msgTypes[21]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3569,7 +3569,7 @@ func (x *ChannelJoin) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ChannelJoin.ProtoReflect.Descriptor instead.
 func (*ChannelJoin) Descriptor() ([]byte, []int) {
-	return file_realtime_proto_rawDescGZIP(), []int{21}
+	return file_rtapi_realtime_proto_rawDescGZIP(), []int{21}
 }
 
 func (x *ChannelJoin) GetClanId() int64 {
@@ -3617,7 +3617,7 @@ type ChannelLeave struct {
 
 func (x *ChannelLeave) Reset() {
 	*x = ChannelLeave{}
-	mi := &file_realtime_proto_msgTypes[22]
+	mi := &file_rtapi_realtime_proto_msgTypes[22]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3629,7 +3629,7 @@ func (x *ChannelLeave) String() string {
 func (*ChannelLeave) ProtoMessage() {}
 
 func (x *ChannelLeave) ProtoReflect() protoreflect.Message {
-	mi := &file_realtime_proto_msgTypes[22]
+	mi := &file_rtapi_realtime_proto_msgTypes[22]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3642,7 +3642,7 @@ func (x *ChannelLeave) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ChannelLeave.ProtoReflect.Descriptor instead.
 func (*ChannelLeave) Descriptor() ([]byte, []int) {
-	return file_realtime_proto_rawDescGZIP(), []int{22}
+	return file_rtapi_realtime_proto_rawDescGZIP(), []int{22}
 }
 
 func (x *ChannelLeave) GetClanId() int64 {
@@ -3700,7 +3700,7 @@ type ChannelMessageAck struct {
 
 func (x *ChannelMessageAck) Reset() {
 	*x = ChannelMessageAck{}
-	mi := &file_realtime_proto_msgTypes[23]
+	mi := &file_rtapi_realtime_proto_msgTypes[23]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3712,7 +3712,7 @@ func (x *ChannelMessageAck) String() string {
 func (*ChannelMessageAck) ProtoMessage() {}
 
 func (x *ChannelMessageAck) ProtoReflect() protoreflect.Message {
-	mi := &file_realtime_proto_msgTypes[23]
+	mi := &file_rtapi_realtime_proto_msgTypes[23]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3725,7 +3725,7 @@ func (x *ChannelMessageAck) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ChannelMessageAck.ProtoReflect.Descriptor instead.
 func (*ChannelMessageAck) Descriptor() ([]byte, []int) {
-	return file_realtime_proto_rawDescGZIP(), []int{23}
+	return file_rtapi_realtime_proto_rawDescGZIP(), []int{23}
 }
 
 func (x *ChannelMessageAck) GetChannelId() int64 {
@@ -3801,7 +3801,7 @@ type EphemeralMessageSend struct {
 
 func (x *EphemeralMessageSend) Reset() {
 	*x = EphemeralMessageSend{}
-	mi := &file_realtime_proto_msgTypes[24]
+	mi := &file_rtapi_realtime_proto_msgTypes[24]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3813,7 +3813,7 @@ func (x *EphemeralMessageSend) String() string {
 func (*EphemeralMessageSend) ProtoMessage() {}
 
 func (x *EphemeralMessageSend) ProtoReflect() protoreflect.Message {
-	mi := &file_realtime_proto_msgTypes[24]
+	mi := &file_rtapi_realtime_proto_msgTypes[24]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3826,7 +3826,7 @@ func (x *EphemeralMessageSend) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EphemeralMessageSend.ProtoReflect.Descriptor instead.
 func (*EphemeralMessageSend) Descriptor() ([]byte, []int) {
-	return file_realtime_proto_rawDescGZIP(), []int{24}
+	return file_rtapi_realtime_proto_rawDescGZIP(), []int{24}
 }
 
 func (x *EphemeralMessageSend) GetMessage() *ChannelMessageSend {
@@ -3855,7 +3855,7 @@ type QuickMenuDataEvent struct {
 
 func (x *QuickMenuDataEvent) Reset() {
 	*x = QuickMenuDataEvent{}
-	mi := &file_realtime_proto_msgTypes[25]
+	mi := &file_rtapi_realtime_proto_msgTypes[25]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3867,7 +3867,7 @@ func (x *QuickMenuDataEvent) String() string {
 func (*QuickMenuDataEvent) ProtoMessage() {}
 
 func (x *QuickMenuDataEvent) ProtoReflect() protoreflect.Message {
-	mi := &file_realtime_proto_msgTypes[25]
+	mi := &file_rtapi_realtime_proto_msgTypes[25]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3880,7 +3880,7 @@ func (x *QuickMenuDataEvent) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use QuickMenuDataEvent.ProtoReflect.Descriptor instead.
 func (*QuickMenuDataEvent) Descriptor() ([]byte, []int) {
-	return file_realtime_proto_rawDescGZIP(), []int{25}
+	return file_rtapi_realtime_proto_rawDescGZIP(), []int{25}
 }
 
 func (x *QuickMenuDataEvent) GetMenuName() string {
@@ -3927,7 +3927,7 @@ type VoiceReactionSend struct {
 
 func (x *VoiceReactionSend) Reset() {
 	*x = VoiceReactionSend{}
-	mi := &file_realtime_proto_msgTypes[26]
+	mi := &file_rtapi_realtime_proto_msgTypes[26]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3939,7 +3939,7 @@ func (x *VoiceReactionSend) String() string {
 func (*VoiceReactionSend) ProtoMessage() {}
 
 func (x *VoiceReactionSend) ProtoReflect() protoreflect.Message {
-	mi := &file_realtime_proto_msgTypes[26]
+	mi := &file_rtapi_realtime_proto_msgTypes[26]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3952,7 +3952,7 @@ func (x *VoiceReactionSend) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use VoiceReactionSend.ProtoReflect.Descriptor instead.
 func (*VoiceReactionSend) Descriptor() ([]byte, []int) {
-	return file_realtime_proto_rawDescGZIP(), []int{26}
+	return file_rtapi_realtime_proto_rawDescGZIP(), []int{26}
 }
 
 func (x *VoiceReactionSend) GetEmojis() []string {
@@ -3997,7 +3997,7 @@ type MarkAsRead struct {
 
 func (x *MarkAsRead) Reset() {
 	*x = MarkAsRead{}
-	mi := &file_realtime_proto_msgTypes[27]
+	mi := &file_rtapi_realtime_proto_msgTypes[27]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4009,7 +4009,7 @@ func (x *MarkAsRead) String() string {
 func (*MarkAsRead) ProtoMessage() {}
 
 func (x *MarkAsRead) ProtoReflect() protoreflect.Message {
-	mi := &file_realtime_proto_msgTypes[27]
+	mi := &file_rtapi_realtime_proto_msgTypes[27]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4022,7 +4022,7 @@ func (x *MarkAsRead) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MarkAsRead.ProtoReflect.Descriptor instead.
 func (*MarkAsRead) Descriptor() ([]byte, []int) {
-	return file_realtime_proto_rawDescGZIP(), []int{27}
+	return file_rtapi_realtime_proto_rawDescGZIP(), []int{27}
 }
 
 func (x *MarkAsRead) GetChannelId() int64 {
@@ -4083,7 +4083,7 @@ type ChannelMessageSend struct {
 
 func (x *ChannelMessageSend) Reset() {
 	*x = ChannelMessageSend{}
-	mi := &file_realtime_proto_msgTypes[28]
+	mi := &file_rtapi_realtime_proto_msgTypes[28]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4095,7 +4095,7 @@ func (x *ChannelMessageSend) String() string {
 func (*ChannelMessageSend) ProtoMessage() {}
 
 func (x *ChannelMessageSend) ProtoReflect() protoreflect.Message {
-	mi := &file_realtime_proto_msgTypes[28]
+	mi := &file_rtapi_realtime_proto_msgTypes[28]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4108,7 +4108,7 @@ func (x *ChannelMessageSend) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ChannelMessageSend.ProtoReflect.Descriptor instead.
 func (*ChannelMessageSend) Descriptor() ([]byte, []int) {
-	return file_realtime_proto_rawDescGZIP(), []int{28}
+	return file_rtapi_realtime_proto_rawDescGZIP(), []int{28}
 }
 
 func (x *ChannelMessageSend) GetClanId() int64 {
@@ -4242,7 +4242,7 @@ type ChannelMessageUpdate struct {
 
 func (x *ChannelMessageUpdate) Reset() {
 	*x = ChannelMessageUpdate{}
-	mi := &file_realtime_proto_msgTypes[29]
+	mi := &file_rtapi_realtime_proto_msgTypes[29]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4254,7 +4254,7 @@ func (x *ChannelMessageUpdate) String() string {
 func (*ChannelMessageUpdate) ProtoMessage() {}
 
 func (x *ChannelMessageUpdate) ProtoReflect() protoreflect.Message {
-	mi := &file_realtime_proto_msgTypes[29]
+	mi := &file_rtapi_realtime_proto_msgTypes[29]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4267,7 +4267,7 @@ func (x *ChannelMessageUpdate) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ChannelMessageUpdate.ProtoReflect.Descriptor instead.
 func (*ChannelMessageUpdate) Descriptor() ([]byte, []int) {
-	return file_realtime_proto_rawDescGZIP(), []int{29}
+	return file_rtapi_realtime_proto_rawDescGZIP(), []int{29}
 }
 
 func (x *ChannelMessageUpdate) GetClanId() int64 {
@@ -4380,7 +4380,7 @@ type ChannelMessageRemove struct {
 
 func (x *ChannelMessageRemove) Reset() {
 	*x = ChannelMessageRemove{}
-	mi := &file_realtime_proto_msgTypes[30]
+	mi := &file_rtapi_realtime_proto_msgTypes[30]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4392,7 +4392,7 @@ func (x *ChannelMessageRemove) String() string {
 func (*ChannelMessageRemove) ProtoMessage() {}
 
 func (x *ChannelMessageRemove) ProtoReflect() protoreflect.Message {
-	mi := &file_realtime_proto_msgTypes[30]
+	mi := &file_rtapi_realtime_proto_msgTypes[30]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4405,7 +4405,7 @@ func (x *ChannelMessageRemove) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ChannelMessageRemove.ProtoReflect.Descriptor instead.
 func (*ChannelMessageRemove) Descriptor() ([]byte, []int) {
-	return file_realtime_proto_rawDescGZIP(), []int{30}
+	return file_rtapi_realtime_proto_rawDescGZIP(), []int{30}
 }
 
 func (x *ChannelMessageRemove) GetClanId() int64 {
@@ -4492,7 +4492,7 @@ type ChannelPresenceEvent struct {
 
 func (x *ChannelPresenceEvent) Reset() {
 	*x = ChannelPresenceEvent{}
-	mi := &file_realtime_proto_msgTypes[31]
+	mi := &file_rtapi_realtime_proto_msgTypes[31]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4504,7 +4504,7 @@ func (x *ChannelPresenceEvent) String() string {
 func (*ChannelPresenceEvent) ProtoMessage() {}
 
 func (x *ChannelPresenceEvent) ProtoReflect() protoreflect.Message {
-	mi := &file_realtime_proto_msgTypes[31]
+	mi := &file_rtapi_realtime_proto_msgTypes[31]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4517,7 +4517,7 @@ func (x *ChannelPresenceEvent) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ChannelPresenceEvent.ProtoReflect.Descriptor instead.
 func (*ChannelPresenceEvent) Descriptor() ([]byte, []int) {
-	return file_realtime_proto_rawDescGZIP(), []int{31}
+	return file_rtapi_realtime_proto_rawDescGZIP(), []int{31}
 }
 
 func (x *ChannelPresenceEvent) GetChannelId() int64 {
@@ -4577,7 +4577,7 @@ type Error struct {
 
 func (x *Error) Reset() {
 	*x = Error{}
-	mi := &file_realtime_proto_msgTypes[32]
+	mi := &file_rtapi_realtime_proto_msgTypes[32]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4589,7 +4589,7 @@ func (x *Error) String() string {
 func (*Error) ProtoMessage() {}
 
 func (x *Error) ProtoReflect() protoreflect.Message {
-	mi := &file_realtime_proto_msgTypes[32]
+	mi := &file_rtapi_realtime_proto_msgTypes[32]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4602,7 +4602,7 @@ func (x *Error) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Error.ProtoReflect.Descriptor instead.
 func (*Error) Descriptor() ([]byte, []int) {
-	return file_realtime_proto_rawDescGZIP(), []int{32}
+	return file_rtapi_realtime_proto_rawDescGZIP(), []int{32}
 }
 
 func (x *Error) GetCode() int32 {
@@ -4637,7 +4637,7 @@ type Notifications struct {
 
 func (x *Notifications) Reset() {
 	*x = Notifications{}
-	mi := &file_realtime_proto_msgTypes[33]
+	mi := &file_rtapi_realtime_proto_msgTypes[33]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4649,7 +4649,7 @@ func (x *Notifications) String() string {
 func (*Notifications) ProtoMessage() {}
 
 func (x *Notifications) ProtoReflect() protoreflect.Message {
-	mi := &file_realtime_proto_msgTypes[33]
+	mi := &file_rtapi_realtime_proto_msgTypes[33]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4662,7 +4662,7 @@ func (x *Notifications) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Notifications.ProtoReflect.Descriptor instead.
 func (*Notifications) Descriptor() ([]byte, []int) {
-	return file_realtime_proto_rawDescGZIP(), []int{33}
+	return file_rtapi_realtime_proto_rawDescGZIP(), []int{33}
 }
 
 func (x *Notifications) GetNotifications() []*api.Notification {
@@ -4690,7 +4690,7 @@ type AddFriend struct {
 
 func (x *AddFriend) Reset() {
 	*x = AddFriend{}
-	mi := &file_realtime_proto_msgTypes[34]
+	mi := &file_rtapi_realtime_proto_msgTypes[34]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4702,7 +4702,7 @@ func (x *AddFriend) String() string {
 func (*AddFriend) ProtoMessage() {}
 
 func (x *AddFriend) ProtoReflect() protoreflect.Message {
-	mi := &file_realtime_proto_msgTypes[34]
+	mi := &file_rtapi_realtime_proto_msgTypes[34]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4715,7 +4715,7 @@ func (x *AddFriend) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AddFriend.ProtoReflect.Descriptor instead.
 func (*AddFriend) Descriptor() ([]byte, []int) {
-	return file_realtime_proto_rawDescGZIP(), []int{34}
+	return file_rtapi_realtime_proto_rawDescGZIP(), []int{34}
 }
 
 func (x *AddFriend) GetUserId() int64 {
@@ -4762,7 +4762,7 @@ type RemoveFriend struct {
 
 func (x *RemoveFriend) Reset() {
 	*x = RemoveFriend{}
-	mi := &file_realtime_proto_msgTypes[35]
+	mi := &file_rtapi_realtime_proto_msgTypes[35]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4774,7 +4774,7 @@ func (x *RemoveFriend) String() string {
 func (*RemoveFriend) ProtoMessage() {}
 
 func (x *RemoveFriend) ProtoReflect() protoreflect.Message {
-	mi := &file_realtime_proto_msgTypes[35]
+	mi := &file_rtapi_realtime_proto_msgTypes[35]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4787,7 +4787,7 @@ func (x *RemoveFriend) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RemoveFriend.ProtoReflect.Descriptor instead.
 func (*RemoveFriend) Descriptor() ([]byte, []int) {
-	return file_realtime_proto_rawDescGZIP(), []int{35}
+	return file_rtapi_realtime_proto_rawDescGZIP(), []int{35}
 }
 
 func (x *RemoveFriend) GetUserId() int64 {
@@ -4806,7 +4806,7 @@ type BlockFriend struct {
 
 func (x *BlockFriend) Reset() {
 	*x = BlockFriend{}
-	mi := &file_realtime_proto_msgTypes[36]
+	mi := &file_rtapi_realtime_proto_msgTypes[36]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4818,7 +4818,7 @@ func (x *BlockFriend) String() string {
 func (*BlockFriend) ProtoMessage() {}
 
 func (x *BlockFriend) ProtoReflect() protoreflect.Message {
-	mi := &file_realtime_proto_msgTypes[36]
+	mi := &file_rtapi_realtime_proto_msgTypes[36]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4831,7 +4831,7 @@ func (x *BlockFriend) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BlockFriend.ProtoReflect.Descriptor instead.
 func (*BlockFriend) Descriptor() ([]byte, []int) {
-	return file_realtime_proto_rawDescGZIP(), []int{36}
+	return file_rtapi_realtime_proto_rawDescGZIP(), []int{36}
 }
 
 func (x *BlockFriend) GetUserId() int64 {
@@ -4855,7 +4855,7 @@ type UnblockFriend struct {
 
 func (x *UnblockFriend) Reset() {
 	*x = UnblockFriend{}
-	mi := &file_realtime_proto_msgTypes[37]
+	mi := &file_rtapi_realtime_proto_msgTypes[37]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4867,7 +4867,7 @@ func (x *UnblockFriend) String() string {
 func (*UnblockFriend) ProtoMessage() {}
 
 func (x *UnblockFriend) ProtoReflect() protoreflect.Message {
-	mi := &file_realtime_proto_msgTypes[37]
+	mi := &file_rtapi_realtime_proto_msgTypes[37]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4880,7 +4880,7 @@ func (x *UnblockFriend) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UnblockFriend.ProtoReflect.Descriptor instead.
 func (*UnblockFriend) Descriptor() ([]byte, []int) {
-	return file_realtime_proto_rawDescGZIP(), []int{37}
+	return file_rtapi_realtime_proto_rawDescGZIP(), []int{37}
 }
 
 func (x *UnblockFriend) GetUserId() int64 {
@@ -4934,7 +4934,7 @@ type Ping struct {
 
 func (x *Ping) Reset() {
 	*x = Ping{}
-	mi := &file_realtime_proto_msgTypes[38]
+	mi := &file_rtapi_realtime_proto_msgTypes[38]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4946,7 +4946,7 @@ func (x *Ping) String() string {
 func (*Ping) ProtoMessage() {}
 
 func (x *Ping) ProtoReflect() protoreflect.Message {
-	mi := &file_realtime_proto_msgTypes[38]
+	mi := &file_rtapi_realtime_proto_msgTypes[38]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4959,7 +4959,7 @@ func (x *Ping) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Ping.ProtoReflect.Descriptor instead.
 func (*Ping) Descriptor() ([]byte, []int) {
-	return file_realtime_proto_rawDescGZIP(), []int{38}
+	return file_rtapi_realtime_proto_rawDescGZIP(), []int{38}
 }
 
 // Application-level heartbeat and connection check response.
@@ -4971,7 +4971,7 @@ type Pong struct {
 
 func (x *Pong) Reset() {
 	*x = Pong{}
-	mi := &file_realtime_proto_msgTypes[39]
+	mi := &file_rtapi_realtime_proto_msgTypes[39]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4983,7 +4983,7 @@ func (x *Pong) String() string {
 func (*Pong) ProtoMessage() {}
 
 func (x *Pong) ProtoReflect() protoreflect.Message {
-	mi := &file_realtime_proto_msgTypes[39]
+	mi := &file_rtapi_realtime_proto_msgTypes[39]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4996,7 +4996,7 @@ func (x *Pong) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Pong.ProtoReflect.Descriptor instead.
 func (*Pong) Descriptor() ([]byte, []int) {
-	return file_realtime_proto_rawDescGZIP(), []int{39}
+	return file_rtapi_realtime_proto_rawDescGZIP(), []int{39}
 }
 
 // A snapshot of statuses for some set of users.
@@ -5010,7 +5010,7 @@ type Status struct {
 
 func (x *Status) Reset() {
 	*x = Status{}
-	mi := &file_realtime_proto_msgTypes[40]
+	mi := &file_rtapi_realtime_proto_msgTypes[40]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5022,7 +5022,7 @@ func (x *Status) String() string {
 func (*Status) ProtoMessage() {}
 
 func (x *Status) ProtoReflect() protoreflect.Message {
-	mi := &file_realtime_proto_msgTypes[40]
+	mi := &file_rtapi_realtime_proto_msgTypes[40]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5035,7 +5035,7 @@ func (x *Status) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Status.ProtoReflect.Descriptor instead.
 func (*Status) Descriptor() ([]byte, []int) {
-	return file_realtime_proto_rawDescGZIP(), []int{40}
+	return file_rtapi_realtime_proto_rawDescGZIP(), []int{40}
 }
 
 func (x *Status) GetPresences() []*UserPresence {
@@ -5058,7 +5058,7 @@ type StatusFollow struct {
 
 func (x *StatusFollow) Reset() {
 	*x = StatusFollow{}
-	mi := &file_realtime_proto_msgTypes[41]
+	mi := &file_rtapi_realtime_proto_msgTypes[41]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5070,7 +5070,7 @@ func (x *StatusFollow) String() string {
 func (*StatusFollow) ProtoMessage() {}
 
 func (x *StatusFollow) ProtoReflect() protoreflect.Message {
-	mi := &file_realtime_proto_msgTypes[41]
+	mi := &file_rtapi_realtime_proto_msgTypes[41]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5083,7 +5083,7 @@ func (x *StatusFollow) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StatusFollow.ProtoReflect.Descriptor instead.
 func (*StatusFollow) Descriptor() ([]byte, []int) {
-	return file_realtime_proto_rawDescGZIP(), []int{41}
+	return file_rtapi_realtime_proto_rawDescGZIP(), []int{41}
 }
 
 func (x *StatusFollow) GetUserIds() []int64 {
@@ -5113,7 +5113,7 @@ type StatusPresenceEvent struct {
 
 func (x *StatusPresenceEvent) Reset() {
 	*x = StatusPresenceEvent{}
-	mi := &file_realtime_proto_msgTypes[42]
+	mi := &file_rtapi_realtime_proto_msgTypes[42]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5125,7 +5125,7 @@ func (x *StatusPresenceEvent) String() string {
 func (*StatusPresenceEvent) ProtoMessage() {}
 
 func (x *StatusPresenceEvent) ProtoReflect() protoreflect.Message {
-	mi := &file_realtime_proto_msgTypes[42]
+	mi := &file_rtapi_realtime_proto_msgTypes[42]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5138,7 +5138,7 @@ func (x *StatusPresenceEvent) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StatusPresenceEvent.ProtoReflect.Descriptor instead.
 func (*StatusPresenceEvent) Descriptor() ([]byte, []int) {
-	return file_realtime_proto_rawDescGZIP(), []int{42}
+	return file_rtapi_realtime_proto_rawDescGZIP(), []int{42}
 }
 
 func (x *StatusPresenceEvent) GetJoins() []*UserPresence {
@@ -5192,7 +5192,7 @@ type LastPinMessageEvent struct {
 
 func (x *LastPinMessageEvent) Reset() {
 	*x = LastPinMessageEvent{}
-	mi := &file_realtime_proto_msgTypes[43]
+	mi := &file_rtapi_realtime_proto_msgTypes[43]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5204,7 +5204,7 @@ func (x *LastPinMessageEvent) String() string {
 func (*LastPinMessageEvent) ProtoMessage() {}
 
 func (x *LastPinMessageEvent) ProtoReflect() protoreflect.Message {
-	mi := &file_realtime_proto_msgTypes[43]
+	mi := &file_rtapi_realtime_proto_msgTypes[43]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5217,7 +5217,7 @@ func (x *LastPinMessageEvent) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use LastPinMessageEvent.ProtoReflect.Descriptor instead.
 func (*LastPinMessageEvent) Descriptor() ([]byte, []int) {
-	return file_realtime_proto_rawDescGZIP(), []int{43}
+	return file_rtapi_realtime_proto_rawDescGZIP(), []int{43}
 }
 
 func (x *LastPinMessageEvent) GetClanId() int64 {
@@ -5338,7 +5338,7 @@ type LastSeenMessageEvent struct {
 
 func (x *LastSeenMessageEvent) Reset() {
 	*x = LastSeenMessageEvent{}
-	mi := &file_realtime_proto_msgTypes[44]
+	mi := &file_rtapi_realtime_proto_msgTypes[44]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5350,7 +5350,7 @@ func (x *LastSeenMessageEvent) String() string {
 func (*LastSeenMessageEvent) ProtoMessage() {}
 
 func (x *LastSeenMessageEvent) ProtoReflect() protoreflect.Message {
-	mi := &file_realtime_proto_msgTypes[44]
+	mi := &file_rtapi_realtime_proto_msgTypes[44]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5363,7 +5363,7 @@ func (x *LastSeenMessageEvent) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use LastSeenMessageEvent.ProtoReflect.Descriptor instead.
 func (*LastSeenMessageEvent) Descriptor() ([]byte, []int) {
-	return file_realtime_proto_rawDescGZIP(), []int{44}
+	return file_rtapi_realtime_proto_rawDescGZIP(), []int{44}
 }
 
 func (x *LastSeenMessageEvent) GetClanId() int64 {
@@ -5433,7 +5433,7 @@ type MessageTypingEvent struct {
 
 func (x *MessageTypingEvent) Reset() {
 	*x = MessageTypingEvent{}
-	mi := &file_realtime_proto_msgTypes[45]
+	mi := &file_rtapi_realtime_proto_msgTypes[45]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5445,7 +5445,7 @@ func (x *MessageTypingEvent) String() string {
 func (*MessageTypingEvent) ProtoMessage() {}
 
 func (x *MessageTypingEvent) ProtoReflect() protoreflect.Message {
-	mi := &file_realtime_proto_msgTypes[45]
+	mi := &file_rtapi_realtime_proto_msgTypes[45]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5458,7 +5458,7 @@ func (x *MessageTypingEvent) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MessageTypingEvent.ProtoReflect.Descriptor instead.
 func (*MessageTypingEvent) Descriptor() ([]byte, []int) {
-	return file_realtime_proto_rawDescGZIP(), []int{45}
+	return file_rtapi_realtime_proto_rawDescGZIP(), []int{45}
 }
 
 func (x *MessageTypingEvent) GetClanId() int64 {
@@ -5536,7 +5536,7 @@ type VoiceLeavedEvent struct {
 
 func (x *VoiceLeavedEvent) Reset() {
 	*x = VoiceLeavedEvent{}
-	mi := &file_realtime_proto_msgTypes[46]
+	mi := &file_rtapi_realtime_proto_msgTypes[46]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5548,7 +5548,7 @@ func (x *VoiceLeavedEvent) String() string {
 func (*VoiceLeavedEvent) ProtoMessage() {}
 
 func (x *VoiceLeavedEvent) ProtoReflect() protoreflect.Message {
-	mi := &file_realtime_proto_msgTypes[46]
+	mi := &file_rtapi_realtime_proto_msgTypes[46]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5561,7 +5561,7 @@ func (x *VoiceLeavedEvent) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use VoiceLeavedEvent.ProtoReflect.Descriptor instead.
 func (*VoiceLeavedEvent) Descriptor() ([]byte, []int) {
-	return file_realtime_proto_rawDescGZIP(), []int{46}
+	return file_rtapi_realtime_proto_rawDescGZIP(), []int{46}
 }
 
 func (x *VoiceLeavedEvent) GetId() string {
@@ -5626,7 +5626,7 @@ type VoiceJoinedEvent struct {
 
 func (x *VoiceJoinedEvent) Reset() {
 	*x = VoiceJoinedEvent{}
-	mi := &file_realtime_proto_msgTypes[47]
+	mi := &file_rtapi_realtime_proto_msgTypes[47]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5638,7 +5638,7 @@ func (x *VoiceJoinedEvent) String() string {
 func (*VoiceJoinedEvent) ProtoMessage() {}
 
 func (x *VoiceJoinedEvent) ProtoReflect() protoreflect.Message {
-	mi := &file_realtime_proto_msgTypes[47]
+	mi := &file_rtapi_realtime_proto_msgTypes[47]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5651,7 +5651,7 @@ func (x *VoiceJoinedEvent) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use VoiceJoinedEvent.ProtoReflect.Descriptor instead.
 func (*VoiceJoinedEvent) Descriptor() ([]byte, []int) {
-	return file_realtime_proto_rawDescGZIP(), []int{47}
+	return file_rtapi_realtime_proto_rawDescGZIP(), []int{47}
 }
 
 func (x *VoiceJoinedEvent) GetClanId() int64 {
@@ -5732,7 +5732,7 @@ type VoiceStartedEvent struct {
 
 func (x *VoiceStartedEvent) Reset() {
 	*x = VoiceStartedEvent{}
-	mi := &file_realtime_proto_msgTypes[48]
+	mi := &file_rtapi_realtime_proto_msgTypes[48]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5744,7 +5744,7 @@ func (x *VoiceStartedEvent) String() string {
 func (*VoiceStartedEvent) ProtoMessage() {}
 
 func (x *VoiceStartedEvent) ProtoReflect() protoreflect.Message {
-	mi := &file_realtime_proto_msgTypes[48]
+	mi := &file_rtapi_realtime_proto_msgTypes[48]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5757,7 +5757,7 @@ func (x *VoiceStartedEvent) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use VoiceStartedEvent.ProtoReflect.Descriptor instead.
 func (*VoiceStartedEvent) Descriptor() ([]byte, []int) {
-	return file_realtime_proto_rawDescGZIP(), []int{48}
+	return file_rtapi_realtime_proto_rawDescGZIP(), []int{48}
 }
 
 func (x *VoiceStartedEvent) GetId() string {
@@ -5796,7 +5796,7 @@ type VoiceEndedEvent struct {
 
 func (x *VoiceEndedEvent) Reset() {
 	*x = VoiceEndedEvent{}
-	mi := &file_realtime_proto_msgTypes[49]
+	mi := &file_rtapi_realtime_proto_msgTypes[49]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5808,7 +5808,7 @@ func (x *VoiceEndedEvent) String() string {
 func (*VoiceEndedEvent) ProtoMessage() {}
 
 func (x *VoiceEndedEvent) ProtoReflect() protoreflect.Message {
-	mi := &file_realtime_proto_msgTypes[49]
+	mi := &file_rtapi_realtime_proto_msgTypes[49]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5821,7 +5821,7 @@ func (x *VoiceEndedEvent) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use VoiceEndedEvent.ProtoReflect.Descriptor instead.
 func (*VoiceEndedEvent) Descriptor() ([]byte, []int) {
-	return file_realtime_proto_rawDescGZIP(), []int{49}
+	return file_rtapi_realtime_proto_rawDescGZIP(), []int{49}
 }
 
 func (x *VoiceEndedEvent) GetId() int64 {
@@ -5862,7 +5862,7 @@ type StreamingLeavedEvent struct {
 
 func (x *StreamingLeavedEvent) Reset() {
 	*x = StreamingLeavedEvent{}
-	mi := &file_realtime_proto_msgTypes[50]
+	mi := &file_rtapi_realtime_proto_msgTypes[50]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5874,7 +5874,7 @@ func (x *StreamingLeavedEvent) String() string {
 func (*StreamingLeavedEvent) ProtoMessage() {}
 
 func (x *StreamingLeavedEvent) ProtoReflect() protoreflect.Message {
-	mi := &file_realtime_proto_msgTypes[50]
+	mi := &file_rtapi_realtime_proto_msgTypes[50]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5887,7 +5887,7 @@ func (x *StreamingLeavedEvent) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StreamingLeavedEvent.ProtoReflect.Descriptor instead.
 func (*StreamingLeavedEvent) Descriptor() ([]byte, []int) {
-	return file_realtime_proto_rawDescGZIP(), []int{50}
+	return file_rtapi_realtime_proto_rawDescGZIP(), []int{50}
 }
 
 func (x *StreamingLeavedEvent) GetId() int64 {
@@ -5943,7 +5943,7 @@ type StreamingJoinedEvent struct {
 
 func (x *StreamingJoinedEvent) Reset() {
 	*x = StreamingJoinedEvent{}
-	mi := &file_realtime_proto_msgTypes[51]
+	mi := &file_rtapi_realtime_proto_msgTypes[51]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5955,7 +5955,7 @@ func (x *StreamingJoinedEvent) String() string {
 func (*StreamingJoinedEvent) ProtoMessage() {}
 
 func (x *StreamingJoinedEvent) ProtoReflect() protoreflect.Message {
-	mi := &file_realtime_proto_msgTypes[51]
+	mi := &file_rtapi_realtime_proto_msgTypes[51]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5968,7 +5968,7 @@ func (x *StreamingJoinedEvent) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StreamingJoinedEvent.ProtoReflect.Descriptor instead.
 func (*StreamingJoinedEvent) Descriptor() ([]byte, []int) {
-	return file_realtime_proto_rawDescGZIP(), []int{51}
+	return file_rtapi_realtime_proto_rawDescGZIP(), []int{51}
 }
 
 func (x *StreamingJoinedEvent) GetClanId() int64 {
@@ -6044,7 +6044,7 @@ type StreamingStartedEvent struct {
 
 func (x *StreamingStartedEvent) Reset() {
 	*x = StreamingStartedEvent{}
-	mi := &file_realtime_proto_msgTypes[52]
+	mi := &file_rtapi_realtime_proto_msgTypes[52]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6056,7 +6056,7 @@ func (x *StreamingStartedEvent) String() string {
 func (*StreamingStartedEvent) ProtoMessage() {}
 
 func (x *StreamingStartedEvent) ProtoReflect() protoreflect.Message {
-	mi := &file_realtime_proto_msgTypes[52]
+	mi := &file_rtapi_realtime_proto_msgTypes[52]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6069,7 +6069,7 @@ func (x *StreamingStartedEvent) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StreamingStartedEvent.ProtoReflect.Descriptor instead.
 func (*StreamingStartedEvent) Descriptor() ([]byte, []int) {
-	return file_realtime_proto_rawDescGZIP(), []int{52}
+	return file_rtapi_realtime_proto_rawDescGZIP(), []int{52}
 }
 
 func (x *StreamingStartedEvent) GetClanId() int64 {
@@ -6113,7 +6113,7 @@ type StreamingEndedEvent struct {
 
 func (x *StreamingEndedEvent) Reset() {
 	*x = StreamingEndedEvent{}
-	mi := &file_realtime_proto_msgTypes[53]
+	mi := &file_rtapi_realtime_proto_msgTypes[53]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6125,7 +6125,7 @@ func (x *StreamingEndedEvent) String() string {
 func (*StreamingEndedEvent) ProtoMessage() {}
 
 func (x *StreamingEndedEvent) ProtoReflect() protoreflect.Message {
-	mi := &file_realtime_proto_msgTypes[53]
+	mi := &file_rtapi_realtime_proto_msgTypes[53]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6138,7 +6138,7 @@ func (x *StreamingEndedEvent) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StreamingEndedEvent.ProtoReflect.Descriptor instead.
 func (*StreamingEndedEvent) Descriptor() ([]byte, []int) {
-	return file_realtime_proto_rawDescGZIP(), []int{53}
+	return file_rtapi_realtime_proto_rawDescGZIP(), []int{53}
 }
 
 func (x *StreamingEndedEvent) GetClanId() int64 {
@@ -6170,7 +6170,7 @@ type StreamingViewerCountEvent struct {
 
 func (x *StreamingViewerCountEvent) Reset() {
 	*x = StreamingViewerCountEvent{}
-	mi := &file_realtime_proto_msgTypes[54]
+	mi := &file_rtapi_realtime_proto_msgTypes[54]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6182,7 +6182,7 @@ func (x *StreamingViewerCountEvent) String() string {
 func (*StreamingViewerCountEvent) ProtoMessage() {}
 
 func (x *StreamingViewerCountEvent) ProtoReflect() protoreflect.Message {
-	mi := &file_realtime_proto_msgTypes[54]
+	mi := &file_rtapi_realtime_proto_msgTypes[54]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6195,7 +6195,7 @@ func (x *StreamingViewerCountEvent) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StreamingViewerCountEvent.ProtoReflect.Descriptor instead.
 func (*StreamingViewerCountEvent) Descriptor() ([]byte, []int) {
-	return file_realtime_proto_rawDescGZIP(), []int{54}
+	return file_rtapi_realtime_proto_rawDescGZIP(), []int{54}
 }
 
 func (x *StreamingViewerCountEvent) GetClanId() int64 {
@@ -6232,7 +6232,7 @@ type StreamingWatch struct {
 
 func (x *StreamingWatch) Reset() {
 	*x = StreamingWatch{}
-	mi := &file_realtime_proto_msgTypes[55]
+	mi := &file_rtapi_realtime_proto_msgTypes[55]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6244,7 +6244,7 @@ func (x *StreamingWatch) String() string {
 func (*StreamingWatch) ProtoMessage() {}
 
 func (x *StreamingWatch) ProtoReflect() protoreflect.Message {
-	mi := &file_realtime_proto_msgTypes[55]
+	mi := &file_rtapi_realtime_proto_msgTypes[55]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6257,7 +6257,7 @@ func (x *StreamingWatch) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StreamingWatch.ProtoReflect.Descriptor instead.
 func (*StreamingWatch) Descriptor() ([]byte, []int) {
-	return file_realtime_proto_rawDescGZIP(), []int{55}
+	return file_rtapi_realtime_proto_rawDescGZIP(), []int{55}
 }
 
 func (x *StreamingWatch) GetChannelId() int64 {
@@ -6306,7 +6306,7 @@ type ChannelCreatedEvent struct {
 
 func (x *ChannelCreatedEvent) Reset() {
 	*x = ChannelCreatedEvent{}
-	mi := &file_realtime_proto_msgTypes[56]
+	mi := &file_rtapi_realtime_proto_msgTypes[56]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6318,7 +6318,7 @@ func (x *ChannelCreatedEvent) String() string {
 func (*ChannelCreatedEvent) ProtoMessage() {}
 
 func (x *ChannelCreatedEvent) ProtoReflect() protoreflect.Message {
-	mi := &file_realtime_proto_msgTypes[56]
+	mi := &file_rtapi_realtime_proto_msgTypes[56]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6331,7 +6331,7 @@ func (x *ChannelCreatedEvent) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ChannelCreatedEvent.ProtoReflect.Descriptor instead.
 func (*ChannelCreatedEvent) Descriptor() ([]byte, []int) {
-	return file_realtime_proto_rawDescGZIP(), []int{56}
+	return file_rtapi_realtime_proto_rawDescGZIP(), []int{56}
 }
 
 func (x *ChannelCreatedEvent) GetClanId() int64 {
@@ -6434,7 +6434,7 @@ type CategoryEvent struct {
 
 func (x *CategoryEvent) Reset() {
 	*x = CategoryEvent{}
-	mi := &file_realtime_proto_msgTypes[57]
+	mi := &file_rtapi_realtime_proto_msgTypes[57]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6446,7 +6446,7 @@ func (x *CategoryEvent) String() string {
 func (*CategoryEvent) ProtoMessage() {}
 
 func (x *CategoryEvent) ProtoReflect() protoreflect.Message {
-	mi := &file_realtime_proto_msgTypes[57]
+	mi := &file_rtapi_realtime_proto_msgTypes[57]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6459,7 +6459,7 @@ func (x *CategoryEvent) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CategoryEvent.ProtoReflect.Descriptor instead.
 func (*CategoryEvent) Descriptor() ([]byte, []int) {
-	return file_realtime_proto_rawDescGZIP(), []int{57}
+	return file_rtapi_realtime_proto_rawDescGZIP(), []int{57}
 }
 
 func (x *CategoryEvent) GetCreatorId() int64 {
@@ -6512,7 +6512,7 @@ type RoleEvent struct {
 
 func (x *RoleEvent) Reset() {
 	*x = RoleEvent{}
-	mi := &file_realtime_proto_msgTypes[58]
+	mi := &file_rtapi_realtime_proto_msgTypes[58]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6524,7 +6524,7 @@ func (x *RoleEvent) String() string {
 func (*RoleEvent) ProtoMessage() {}
 
 func (x *RoleEvent) ProtoReflect() protoreflect.Message {
-	mi := &file_realtime_proto_msgTypes[58]
+	mi := &file_rtapi_realtime_proto_msgTypes[58]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6537,7 +6537,7 @@ func (x *RoleEvent) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RoleEvent.ProtoReflect.Descriptor instead.
 func (*RoleEvent) Descriptor() ([]byte, []int) {
-	return file_realtime_proto_rawDescGZIP(), []int{58}
+	return file_rtapi_realtime_proto_rawDescGZIP(), []int{58}
 }
 
 func (x *RoleEvent) GetRole() *api.Role {
@@ -6607,7 +6607,7 @@ type ChannelDeletedEvent struct {
 
 func (x *ChannelDeletedEvent) Reset() {
 	*x = ChannelDeletedEvent{}
-	mi := &file_realtime_proto_msgTypes[59]
+	mi := &file_rtapi_realtime_proto_msgTypes[59]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6619,7 +6619,7 @@ func (x *ChannelDeletedEvent) String() string {
 func (*ChannelDeletedEvent) ProtoMessage() {}
 
 func (x *ChannelDeletedEvent) ProtoReflect() protoreflect.Message {
-	mi := &file_realtime_proto_msgTypes[59]
+	mi := &file_rtapi_realtime_proto_msgTypes[59]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6632,7 +6632,7 @@ func (x *ChannelDeletedEvent) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ChannelDeletedEvent.ProtoReflect.Descriptor instead.
 func (*ChannelDeletedEvent) Descriptor() ([]byte, []int) {
-	return file_realtime_proto_rawDescGZIP(), []int{59}
+	return file_rtapi_realtime_proto_rawDescGZIP(), []int{59}
 }
 
 func (x *ChannelDeletedEvent) GetClanId() int64 {
@@ -6682,7 +6682,7 @@ type ClanDeletedEvent struct {
 
 func (x *ClanDeletedEvent) Reset() {
 	*x = ClanDeletedEvent{}
-	mi := &file_realtime_proto_msgTypes[60]
+	mi := &file_rtapi_realtime_proto_msgTypes[60]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6694,7 +6694,7 @@ func (x *ClanDeletedEvent) String() string {
 func (*ClanDeletedEvent) ProtoMessage() {}
 
 func (x *ClanDeletedEvent) ProtoReflect() protoreflect.Message {
-	mi := &file_realtime_proto_msgTypes[60]
+	mi := &file_rtapi_realtime_proto_msgTypes[60]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6707,7 +6707,7 @@ func (x *ClanDeletedEvent) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ClanDeletedEvent.ProtoReflect.Descriptor instead.
 func (*ClanDeletedEvent) Descriptor() ([]byte, []int) {
-	return file_realtime_proto_rawDescGZIP(), []int{60}
+	return file_rtapi_realtime_proto_rawDescGZIP(), []int{60}
 }
 
 func (x *ClanDeletedEvent) GetClanId() int64 {
@@ -6748,7 +6748,7 @@ type StickerCreateEvent struct {
 
 func (x *StickerCreateEvent) Reset() {
 	*x = StickerCreateEvent{}
-	mi := &file_realtime_proto_msgTypes[61]
+	mi := &file_rtapi_realtime_proto_msgTypes[61]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6760,7 +6760,7 @@ func (x *StickerCreateEvent) String() string {
 func (*StickerCreateEvent) ProtoMessage() {}
 
 func (x *StickerCreateEvent) ProtoReflect() protoreflect.Message {
-	mi := &file_realtime_proto_msgTypes[61]
+	mi := &file_rtapi_realtime_proto_msgTypes[61]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6773,7 +6773,7 @@ func (x *StickerCreateEvent) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StickerCreateEvent.ProtoReflect.Descriptor instead.
 func (*StickerCreateEvent) Descriptor() ([]byte, []int) {
-	return file_realtime_proto_rawDescGZIP(), []int{61}
+	return file_rtapi_realtime_proto_rawDescGZIP(), []int{61}
 }
 
 func (x *StickerCreateEvent) GetClanId() int64 {
@@ -6846,7 +6846,7 @@ type StickerUpdateEvent struct {
 
 func (x *StickerUpdateEvent) Reset() {
 	*x = StickerUpdateEvent{}
-	mi := &file_realtime_proto_msgTypes[62]
+	mi := &file_rtapi_realtime_proto_msgTypes[62]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6858,7 +6858,7 @@ func (x *StickerUpdateEvent) String() string {
 func (*StickerUpdateEvent) ProtoMessage() {}
 
 func (x *StickerUpdateEvent) ProtoReflect() protoreflect.Message {
-	mi := &file_realtime_proto_msgTypes[62]
+	mi := &file_rtapi_realtime_proto_msgTypes[62]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6871,7 +6871,7 @@ func (x *StickerUpdateEvent) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StickerUpdateEvent.ProtoReflect.Descriptor instead.
 func (*StickerUpdateEvent) Descriptor() ([]byte, []int) {
-	return file_realtime_proto_rawDescGZIP(), []int{62}
+	return file_rtapi_realtime_proto_rawDescGZIP(), []int{62}
 }
 
 func (x *StickerUpdateEvent) GetShortname() string {
@@ -6907,7 +6907,7 @@ type StickerDeleteEvent struct {
 
 func (x *StickerDeleteEvent) Reset() {
 	*x = StickerDeleteEvent{}
-	mi := &file_realtime_proto_msgTypes[63]
+	mi := &file_rtapi_realtime_proto_msgTypes[63]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6919,7 +6919,7 @@ func (x *StickerDeleteEvent) String() string {
 func (*StickerDeleteEvent) ProtoMessage() {}
 
 func (x *StickerDeleteEvent) ProtoReflect() protoreflect.Message {
-	mi := &file_realtime_proto_msgTypes[63]
+	mi := &file_rtapi_realtime_proto_msgTypes[63]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6932,7 +6932,7 @@ func (x *StickerDeleteEvent) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StickerDeleteEvent.ProtoReflect.Descriptor instead.
 func (*StickerDeleteEvent) Descriptor() ([]byte, []int) {
-	return file_realtime_proto_rawDescGZIP(), []int{63}
+	return file_rtapi_realtime_proto_rawDescGZIP(), []int{63}
 }
 
 func (x *StickerDeleteEvent) GetStickerId() int64 {
@@ -6994,7 +6994,7 @@ type ChannelUpdatedEvent struct {
 
 func (x *ChannelUpdatedEvent) Reset() {
 	*x = ChannelUpdatedEvent{}
-	mi := &file_realtime_proto_msgTypes[64]
+	mi := &file_rtapi_realtime_proto_msgTypes[64]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7006,7 +7006,7 @@ func (x *ChannelUpdatedEvent) String() string {
 func (*ChannelUpdatedEvent) ProtoMessage() {}
 
 func (x *ChannelUpdatedEvent) ProtoReflect() protoreflect.Message {
-	mi := &file_realtime_proto_msgTypes[64]
+	mi := &file_rtapi_realtime_proto_msgTypes[64]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7019,7 +7019,7 @@ func (x *ChannelUpdatedEvent) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ChannelUpdatedEvent.ProtoReflect.Descriptor instead.
 func (*ChannelUpdatedEvent) Descriptor() ([]byte, []int) {
-	return file_realtime_proto_rawDescGZIP(), []int{64}
+	return file_rtapi_realtime_proto_rawDescGZIP(), []int{64}
 }
 
 func (x *ChannelUpdatedEvent) GetClanId() int64 {
@@ -7209,7 +7209,7 @@ type ChannelArchiveEvent struct {
 
 func (x *ChannelArchiveEvent) Reset() {
 	*x = ChannelArchiveEvent{}
-	mi := &file_realtime_proto_msgTypes[65]
+	mi := &file_rtapi_realtime_proto_msgTypes[65]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7221,7 +7221,7 @@ func (x *ChannelArchiveEvent) String() string {
 func (*ChannelArchiveEvent) ProtoMessage() {}
 
 func (x *ChannelArchiveEvent) ProtoReflect() protoreflect.Message {
-	mi := &file_realtime_proto_msgTypes[65]
+	mi := &file_rtapi_realtime_proto_msgTypes[65]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7234,7 +7234,7 @@ func (x *ChannelArchiveEvent) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ChannelArchiveEvent.ProtoReflect.Descriptor instead.
 func (*ChannelArchiveEvent) Descriptor() ([]byte, []int) {
-	return file_realtime_proto_rawDescGZIP(), []int{65}
+	return file_rtapi_realtime_proto_rawDescGZIP(), []int{65}
 }
 
 func (x *ChannelArchiveEvent) GetClanId() int64 {
@@ -7388,7 +7388,7 @@ type StatusUnfollow struct {
 
 func (x *StatusUnfollow) Reset() {
 	*x = StatusUnfollow{}
-	mi := &file_realtime_proto_msgTypes[66]
+	mi := &file_rtapi_realtime_proto_msgTypes[66]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7400,7 +7400,7 @@ func (x *StatusUnfollow) String() string {
 func (*StatusUnfollow) ProtoMessage() {}
 
 func (x *StatusUnfollow) ProtoReflect() protoreflect.Message {
-	mi := &file_realtime_proto_msgTypes[66]
+	mi := &file_rtapi_realtime_proto_msgTypes[66]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7413,7 +7413,7 @@ func (x *StatusUnfollow) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StatusUnfollow.ProtoReflect.Descriptor instead.
 func (*StatusUnfollow) Descriptor() ([]byte, []int) {
-	return file_realtime_proto_rawDescGZIP(), []int{66}
+	return file_rtapi_realtime_proto_rawDescGZIP(), []int{66}
 }
 
 func (x *StatusUnfollow) GetUserIds() []int64 {
@@ -7434,7 +7434,7 @@ type StatusUpdate struct {
 
 func (x *StatusUpdate) Reset() {
 	*x = StatusUpdate{}
-	mi := &file_realtime_proto_msgTypes[67]
+	mi := &file_rtapi_realtime_proto_msgTypes[67]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7446,7 +7446,7 @@ func (x *StatusUpdate) String() string {
 func (*StatusUpdate) ProtoMessage() {}
 
 func (x *StatusUpdate) ProtoReflect() protoreflect.Message {
-	mi := &file_realtime_proto_msgTypes[67]
+	mi := &file_rtapi_realtime_proto_msgTypes[67]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7459,7 +7459,7 @@ func (x *StatusUpdate) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StatusUpdate.ProtoReflect.Descriptor instead.
 func (*StatusUpdate) Descriptor() ([]byte, []int) {
-	return file_realtime_proto_rawDescGZIP(), []int{67}
+	return file_rtapi_realtime_proto_rawDescGZIP(), []int{67}
 }
 
 func (x *StatusUpdate) GetStatus() *wrapperspb.StringValue {
@@ -7486,7 +7486,7 @@ type Stream struct {
 
 func (x *Stream) Reset() {
 	*x = Stream{}
-	mi := &file_realtime_proto_msgTypes[68]
+	mi := &file_rtapi_realtime_proto_msgTypes[68]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7498,7 +7498,7 @@ func (x *Stream) String() string {
 func (*Stream) ProtoMessage() {}
 
 func (x *Stream) ProtoReflect() protoreflect.Message {
-	mi := &file_realtime_proto_msgTypes[68]
+	mi := &file_rtapi_realtime_proto_msgTypes[68]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7511,7 +7511,7 @@ func (x *Stream) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Stream.ProtoReflect.Descriptor instead.
 func (*Stream) Descriptor() ([]byte, []int) {
-	return file_realtime_proto_rawDescGZIP(), []int{68}
+	return file_rtapi_realtime_proto_rawDescGZIP(), []int{68}
 }
 
 func (x *Stream) GetMode() int32 {
@@ -7559,7 +7559,7 @@ type StreamData struct {
 
 func (x *StreamData) Reset() {
 	*x = StreamData{}
-	mi := &file_realtime_proto_msgTypes[69]
+	mi := &file_rtapi_realtime_proto_msgTypes[69]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7571,7 +7571,7 @@ func (x *StreamData) String() string {
 func (*StreamData) ProtoMessage() {}
 
 func (x *StreamData) ProtoReflect() protoreflect.Message {
-	mi := &file_realtime_proto_msgTypes[69]
+	mi := &file_rtapi_realtime_proto_msgTypes[69]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7584,7 +7584,7 @@ func (x *StreamData) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StreamData.ProtoReflect.Descriptor instead.
 func (*StreamData) Descriptor() ([]byte, []int) {
-	return file_realtime_proto_rawDescGZIP(), []int{69}
+	return file_rtapi_realtime_proto_rawDescGZIP(), []int{69}
 }
 
 func (x *StreamData) GetStream() *Stream {
@@ -7630,7 +7630,7 @@ type StreamPresenceEvent struct {
 
 func (x *StreamPresenceEvent) Reset() {
 	*x = StreamPresenceEvent{}
-	mi := &file_realtime_proto_msgTypes[70]
+	mi := &file_rtapi_realtime_proto_msgTypes[70]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7642,7 +7642,7 @@ func (x *StreamPresenceEvent) String() string {
 func (*StreamPresenceEvent) ProtoMessage() {}
 
 func (x *StreamPresenceEvent) ProtoReflect() protoreflect.Message {
-	mi := &file_realtime_proto_msgTypes[70]
+	mi := &file_rtapi_realtime_proto_msgTypes[70]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7655,7 +7655,7 @@ func (x *StreamPresenceEvent) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StreamPresenceEvent.ProtoReflect.Descriptor instead.
 func (*StreamPresenceEvent) Descriptor() ([]byte, []int) {
-	return file_realtime_proto_rawDescGZIP(), []int{70}
+	return file_rtapi_realtime_proto_rawDescGZIP(), []int{70}
 }
 
 func (x *StreamPresenceEvent) GetStream() *Stream {
@@ -7699,7 +7699,7 @@ type UserPresence struct {
 
 func (x *UserPresence) Reset() {
 	*x = UserPresence{}
-	mi := &file_realtime_proto_msgTypes[71]
+	mi := &file_rtapi_realtime_proto_msgTypes[71]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7711,7 +7711,7 @@ func (x *UserPresence) String() string {
 func (*UserPresence) ProtoMessage() {}
 
 func (x *UserPresence) ProtoReflect() protoreflect.Message {
-	mi := &file_realtime_proto_msgTypes[71]
+	mi := &file_rtapi_realtime_proto_msgTypes[71]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7724,7 +7724,7 @@ func (x *UserPresence) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UserPresence.ProtoReflect.Descriptor instead.
 func (*UserPresence) Descriptor() ([]byte, []int) {
-	return file_realtime_proto_rawDescGZIP(), []int{71}
+	return file_rtapi_realtime_proto_rawDescGZIP(), []int{71}
 }
 
 func (x *UserPresence) GetUserId() int64 {
@@ -7790,7 +7790,7 @@ type CustomStatusEvent struct {
 
 func (x *CustomStatusEvent) Reset() {
 	*x = CustomStatusEvent{}
-	mi := &file_realtime_proto_msgTypes[72]
+	mi := &file_rtapi_realtime_proto_msgTypes[72]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7802,7 +7802,7 @@ func (x *CustomStatusEvent) String() string {
 func (*CustomStatusEvent) ProtoMessage() {}
 
 func (x *CustomStatusEvent) ProtoReflect() protoreflect.Message {
-	mi := &file_realtime_proto_msgTypes[72]
+	mi := &file_rtapi_realtime_proto_msgTypes[72]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7815,7 +7815,7 @@ func (x *CustomStatusEvent) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CustomStatusEvent.ProtoReflect.Descriptor instead.
 func (*CustomStatusEvent) Descriptor() ([]byte, []int) {
-	return file_realtime_proto_rawDescGZIP(), []int{72}
+	return file_rtapi_realtime_proto_rawDescGZIP(), []int{72}
 }
 
 func (x *CustomStatusEvent) GetClanId() int64 {
@@ -7880,7 +7880,7 @@ type UserChannelAdded struct {
 
 func (x *UserChannelAdded) Reset() {
 	*x = UserChannelAdded{}
-	mi := &file_realtime_proto_msgTypes[73]
+	mi := &file_rtapi_realtime_proto_msgTypes[73]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7892,7 +7892,7 @@ func (x *UserChannelAdded) String() string {
 func (*UserChannelAdded) ProtoMessage() {}
 
 func (x *UserChannelAdded) ProtoReflect() protoreflect.Message {
-	mi := &file_realtime_proto_msgTypes[73]
+	mi := &file_rtapi_realtime_proto_msgTypes[73]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7905,7 +7905,7 @@ func (x *UserChannelAdded) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UserChannelAdded.ProtoReflect.Descriptor instead.
 func (*UserChannelAdded) Descriptor() ([]byte, []int) {
-	return file_realtime_proto_rawDescGZIP(), []int{73}
+	return file_rtapi_realtime_proto_rawDescGZIP(), []int{73}
 }
 
 func (x *UserChannelAdded) GetChannelDesc() *api.ChannelDescription {
@@ -7974,7 +7974,7 @@ type UserChannelRemoved struct {
 
 func (x *UserChannelRemoved) Reset() {
 	*x = UserChannelRemoved{}
-	mi := &file_realtime_proto_msgTypes[74]
+	mi := &file_rtapi_realtime_proto_msgTypes[74]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7986,7 +7986,7 @@ func (x *UserChannelRemoved) String() string {
 func (*UserChannelRemoved) ProtoMessage() {}
 
 func (x *UserChannelRemoved) ProtoReflect() protoreflect.Message {
-	mi := &file_realtime_proto_msgTypes[74]
+	mi := &file_rtapi_realtime_proto_msgTypes[74]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7999,7 +7999,7 @@ func (x *UserChannelRemoved) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UserChannelRemoved.ProtoReflect.Descriptor instead.
 func (*UserChannelRemoved) Descriptor() ([]byte, []int) {
-	return file_realtime_proto_rawDescGZIP(), []int{74}
+	return file_rtapi_realtime_proto_rawDescGZIP(), []int{74}
 }
 
 func (x *UserChannelRemoved) GetChannelId() int64 {
@@ -8049,7 +8049,7 @@ type UserClanRemoved struct {
 
 func (x *UserClanRemoved) Reset() {
 	*x = UserClanRemoved{}
-	mi := &file_realtime_proto_msgTypes[75]
+	mi := &file_rtapi_realtime_proto_msgTypes[75]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8061,7 +8061,7 @@ func (x *UserClanRemoved) String() string {
 func (*UserClanRemoved) ProtoMessage() {}
 
 func (x *UserClanRemoved) ProtoReflect() protoreflect.Message {
-	mi := &file_realtime_proto_msgTypes[75]
+	mi := &file_rtapi_realtime_proto_msgTypes[75]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8074,7 +8074,7 @@ func (x *UserClanRemoved) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UserClanRemoved.ProtoReflect.Descriptor instead.
 func (*UserClanRemoved) Descriptor() ([]byte, []int) {
-	return file_realtime_proto_rawDescGZIP(), []int{75}
+	return file_rtapi_realtime_proto_rawDescGZIP(), []int{75}
 }
 
 func (x *UserClanRemoved) GetClanId() int64 {
@@ -8109,7 +8109,7 @@ type ClanCreatedEvent struct {
 
 func (x *ClanCreatedEvent) Reset() {
 	*x = ClanCreatedEvent{}
-	mi := &file_realtime_proto_msgTypes[76]
+	mi := &file_rtapi_realtime_proto_msgTypes[76]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8121,7 +8121,7 @@ func (x *ClanCreatedEvent) String() string {
 func (*ClanCreatedEvent) ProtoMessage() {}
 
 func (x *ClanCreatedEvent) ProtoReflect() protoreflect.Message {
-	mi := &file_realtime_proto_msgTypes[76]
+	mi := &file_rtapi_realtime_proto_msgTypes[76]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8134,7 +8134,7 @@ func (x *ClanCreatedEvent) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ClanCreatedEvent.ProtoReflect.Descriptor instead.
 func (*ClanCreatedEvent) Descriptor() ([]byte, []int) {
-	return file_realtime_proto_rawDescGZIP(), []int{76}
+	return file_rtapi_realtime_proto_rawDescGZIP(), []int{76}
 }
 
 func (x *ClanCreatedEvent) GetClanId() int64 {
@@ -8217,7 +8217,7 @@ type ClanUpdatedEvent struct {
 
 func (x *ClanUpdatedEvent) Reset() {
 	*x = ClanUpdatedEvent{}
-	mi := &file_realtime_proto_msgTypes[77]
+	mi := &file_rtapi_realtime_proto_msgTypes[77]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8229,7 +8229,7 @@ func (x *ClanUpdatedEvent) String() string {
 func (*ClanUpdatedEvent) ProtoMessage() {}
 
 func (x *ClanUpdatedEvent) ProtoReflect() protoreflect.Message {
-	mi := &file_realtime_proto_msgTypes[77]
+	mi := &file_rtapi_realtime_proto_msgTypes[77]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8242,7 +8242,7 @@ func (x *ClanUpdatedEvent) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ClanUpdatedEvent.ProtoReflect.Descriptor instead.
 func (*ClanUpdatedEvent) Descriptor() ([]byte, []int) {
-	return file_realtime_proto_rawDescGZIP(), []int{77}
+	return file_rtapi_realtime_proto_rawDescGZIP(), []int{77}
 }
 
 func (x *ClanUpdatedEvent) GetClanId() int64 {
@@ -8395,7 +8395,7 @@ type ClanProfileUpdatedEvent struct {
 
 func (x *ClanProfileUpdatedEvent) Reset() {
 	*x = ClanProfileUpdatedEvent{}
-	mi := &file_realtime_proto_msgTypes[78]
+	mi := &file_rtapi_realtime_proto_msgTypes[78]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8407,7 +8407,7 @@ func (x *ClanProfileUpdatedEvent) String() string {
 func (*ClanProfileUpdatedEvent) ProtoMessage() {}
 
 func (x *ClanProfileUpdatedEvent) ProtoReflect() protoreflect.Message {
-	mi := &file_realtime_proto_msgTypes[78]
+	mi := &file_rtapi_realtime_proto_msgTypes[78]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8420,7 +8420,7 @@ func (x *ClanProfileUpdatedEvent) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ClanProfileUpdatedEvent.ProtoReflect.Descriptor instead.
 func (*ClanProfileUpdatedEvent) Descriptor() ([]byte, []int) {
-	return file_realtime_proto_rawDescGZIP(), []int{78}
+	return file_rtapi_realtime_proto_rawDescGZIP(), []int{78}
 }
 
 func (x *ClanProfileUpdatedEvent) GetUserId() int64 {
@@ -8479,7 +8479,7 @@ type UserProfileUpdatedEvent struct {
 
 func (x *UserProfileUpdatedEvent) Reset() {
 	*x = UserProfileUpdatedEvent{}
-	mi := &file_realtime_proto_msgTypes[79]
+	mi := &file_rtapi_realtime_proto_msgTypes[79]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8491,7 +8491,7 @@ func (x *UserProfileUpdatedEvent) String() string {
 func (*UserProfileUpdatedEvent) ProtoMessage() {}
 
 func (x *UserProfileUpdatedEvent) ProtoReflect() protoreflect.Message {
-	mi := &file_realtime_proto_msgTypes[79]
+	mi := &file_rtapi_realtime_proto_msgTypes[79]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8504,7 +8504,7 @@ func (x *UserProfileUpdatedEvent) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UserProfileUpdatedEvent.ProtoReflect.Descriptor instead.
 func (*UserProfileUpdatedEvent) Descriptor() ([]byte, []int) {
-	return file_realtime_proto_rawDescGZIP(), []int{79}
+	return file_rtapi_realtime_proto_rawDescGZIP(), []int{79}
 }
 
 func (x *UserProfileUpdatedEvent) GetUserId() int64 {
@@ -8587,7 +8587,7 @@ type ConfirmLinkMezonOTPData struct {
 
 func (x *ConfirmLinkMezonOTPData) Reset() {
 	*x = ConfirmLinkMezonOTPData{}
-	mi := &file_realtime_proto_msgTypes[80]
+	mi := &file_rtapi_realtime_proto_msgTypes[80]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8599,7 +8599,7 @@ func (x *ConfirmLinkMezonOTPData) String() string {
 func (*ConfirmLinkMezonOTPData) ProtoMessage() {}
 
 func (x *ConfirmLinkMezonOTPData) ProtoReflect() protoreflect.Message {
-	mi := &file_realtime_proto_msgTypes[80]
+	mi := &file_rtapi_realtime_proto_msgTypes[80]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8612,7 +8612,7 @@ func (x *ConfirmLinkMezonOTPData) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ConfirmLinkMezonOTPData.ProtoReflect.Descriptor instead.
 func (*ConfirmLinkMezonOTPData) Descriptor() ([]byte, []int) {
-	return file_realtime_proto_rawDescGZIP(), []int{80}
+	return file_rtapi_realtime_proto_rawDescGZIP(), []int{80}
 }
 
 func (x *ConfirmLinkMezonOTPData) GetType() int32 {
@@ -8666,7 +8666,7 @@ type UserProfileRedis struct {
 
 func (x *UserProfileRedis) Reset() {
 	*x = UserProfileRedis{}
-	mi := &file_realtime_proto_msgTypes[81]
+	mi := &file_rtapi_realtime_proto_msgTypes[81]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8678,7 +8678,7 @@ func (x *UserProfileRedis) String() string {
 func (*UserProfileRedis) ProtoMessage() {}
 
 func (x *UserProfileRedis) ProtoReflect() protoreflect.Message {
-	mi := &file_realtime_proto_msgTypes[81]
+	mi := &file_rtapi_realtime_proto_msgTypes[81]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8691,7 +8691,7 @@ func (x *UserProfileRedis) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UserProfileRedis.ProtoReflect.Descriptor instead.
 func (*UserProfileRedis) Descriptor() ([]byte, []int) {
-	return file_realtime_proto_rawDescGZIP(), []int{81}
+	return file_rtapi_realtime_proto_rawDescGZIP(), []int{81}
 }
 
 func (x *UserProfileRedis) GetUserId() int64 {
@@ -8806,7 +8806,7 @@ type FCMTokens struct {
 
 func (x *FCMTokens) Reset() {
 	*x = FCMTokens{}
-	mi := &file_realtime_proto_msgTypes[82]
+	mi := &file_rtapi_realtime_proto_msgTypes[82]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8818,7 +8818,7 @@ func (x *FCMTokens) String() string {
 func (*FCMTokens) ProtoMessage() {}
 
 func (x *FCMTokens) ProtoReflect() protoreflect.Message {
-	mi := &file_realtime_proto_msgTypes[82]
+	mi := &file_rtapi_realtime_proto_msgTypes[82]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8831,7 +8831,7 @@ func (x *FCMTokens) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use FCMTokens.ProtoReflect.Descriptor instead.
 func (*FCMTokens) Descriptor() ([]byte, []int) {
-	return file_realtime_proto_rawDescGZIP(), []int{82}
+	return file_rtapi_realtime_proto_rawDescGZIP(), []int{82}
 }
 
 func (x *FCMTokens) GetDeviceId() string {
@@ -8873,7 +8873,7 @@ type StreamingNode struct {
 
 func (x *StreamingNode) Reset() {
 	*x = StreamingNode{}
-	mi := &file_realtime_proto_msgTypes[83]
+	mi := &file_rtapi_realtime_proto_msgTypes[83]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8885,7 +8885,7 @@ func (x *StreamingNode) String() string {
 func (*StreamingNode) ProtoMessage() {}
 
 func (x *StreamingNode) ProtoReflect() protoreflect.Message {
-	mi := &file_realtime_proto_msgTypes[83]
+	mi := &file_rtapi_realtime_proto_msgTypes[83]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8898,7 +8898,7 @@ func (x *StreamingNode) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StreamingNode.ProtoReflect.Descriptor instead.
 func (*StreamingNode) Descriptor() ([]byte, []int) {
-	return file_realtime_proto_rawDescGZIP(), []int{83}
+	return file_rtapi_realtime_proto_rawDescGZIP(), []int{83}
 }
 
 func (x *StreamingNode) GetId() string {
@@ -8981,7 +8981,7 @@ type StreamingLive struct {
 
 func (x *StreamingLive) Reset() {
 	*x = StreamingLive{}
-	mi := &file_realtime_proto_msgTypes[84]
+	mi := &file_rtapi_realtime_proto_msgTypes[84]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8993,7 +8993,7 @@ func (x *StreamingLive) String() string {
 func (*StreamingLive) ProtoMessage() {}
 
 func (x *StreamingLive) ProtoReflect() protoreflect.Message {
-	mi := &file_realtime_proto_msgTypes[84]
+	mi := &file_rtapi_realtime_proto_msgTypes[84]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9006,7 +9006,7 @@ func (x *StreamingLive) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StreamingLive.ProtoReflect.Descriptor instead.
 func (*StreamingLive) Descriptor() ([]byte, []int) {
-	return file_realtime_proto_rawDescGZIP(), []int{84}
+	return file_rtapi_realtime_proto_rawDescGZIP(), []int{84}
 }
 
 func (x *StreamingLive) GetNode() string {
@@ -9041,7 +9041,7 @@ type CheckNameExistedEvent struct {
 
 func (x *CheckNameExistedEvent) Reset() {
 	*x = CheckNameExistedEvent{}
-	mi := &file_realtime_proto_msgTypes[85]
+	mi := &file_rtapi_realtime_proto_msgTypes[85]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9053,7 +9053,7 @@ func (x *CheckNameExistedEvent) String() string {
 func (*CheckNameExistedEvent) ProtoMessage() {}
 
 func (x *CheckNameExistedEvent) ProtoReflect() protoreflect.Message {
-	mi := &file_realtime_proto_msgTypes[85]
+	mi := &file_rtapi_realtime_proto_msgTypes[85]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9066,7 +9066,7 @@ func (x *CheckNameExistedEvent) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CheckNameExistedEvent.ProtoReflect.Descriptor instead.
 func (*CheckNameExistedEvent) Descriptor() ([]byte, []int) {
-	return file_realtime_proto_rawDescGZIP(), []int{85}
+	return file_rtapi_realtime_proto_rawDescGZIP(), []int{85}
 }
 
 func (x *CheckNameExistedEvent) GetName() string {
@@ -9120,7 +9120,7 @@ type NotificationChannelCategorySetting struct {
 
 func (x *NotificationChannelCategorySetting) Reset() {
 	*x = NotificationChannelCategorySetting{}
-	mi := &file_realtime_proto_msgTypes[86]
+	mi := &file_rtapi_realtime_proto_msgTypes[86]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9132,7 +9132,7 @@ func (x *NotificationChannelCategorySetting) String() string {
 func (*NotificationChannelCategorySetting) ProtoMessage() {}
 
 func (x *NotificationChannelCategorySetting) ProtoReflect() protoreflect.Message {
-	mi := &file_realtime_proto_msgTypes[86]
+	mi := &file_rtapi_realtime_proto_msgTypes[86]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9145,7 +9145,7 @@ func (x *NotificationChannelCategorySetting) ProtoReflect() protoreflect.Message
 
 // Deprecated: Use NotificationChannelCategorySetting.ProtoReflect.Descriptor instead.
 func (*NotificationChannelCategorySetting) Descriptor() ([]byte, []int) {
-	return file_realtime_proto_rawDescGZIP(), []int{86}
+	return file_rtapi_realtime_proto_rawDescGZIP(), []int{86}
 }
 
 func (x *NotificationChannelCategorySetting) GetId() int64 {
@@ -9201,7 +9201,7 @@ type EventEmoji struct {
 
 func (x *EventEmoji) Reset() {
 	*x = EventEmoji{}
-	mi := &file_realtime_proto_msgTypes[87]
+	mi := &file_rtapi_realtime_proto_msgTypes[87]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9213,7 +9213,7 @@ func (x *EventEmoji) String() string {
 func (*EventEmoji) ProtoMessage() {}
 
 func (x *EventEmoji) ProtoReflect() protoreflect.Message {
-	mi := &file_realtime_proto_msgTypes[87]
+	mi := &file_rtapi_realtime_proto_msgTypes[87]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9226,7 +9226,7 @@ func (x *EventEmoji) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EventEmoji.ProtoReflect.Descriptor instead.
 func (*EventEmoji) Descriptor() ([]byte, []int) {
-	return file_realtime_proto_rawDescGZIP(), []int{87}
+	return file_rtapi_realtime_proto_rawDescGZIP(), []int{87}
 }
 
 func (x *EventEmoji) GetId() int64 {
@@ -9312,7 +9312,7 @@ type PermissionSetEvent struct {
 
 func (x *PermissionSetEvent) Reset() {
 	*x = PermissionSetEvent{}
-	mi := &file_realtime_proto_msgTypes[88]
+	mi := &file_rtapi_realtime_proto_msgTypes[88]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9324,7 +9324,7 @@ func (x *PermissionSetEvent) String() string {
 func (*PermissionSetEvent) ProtoMessage() {}
 
 func (x *PermissionSetEvent) ProtoReflect() protoreflect.Message {
-	mi := &file_realtime_proto_msgTypes[88]
+	mi := &file_rtapi_realtime_proto_msgTypes[88]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9337,7 +9337,7 @@ func (x *PermissionSetEvent) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PermissionSetEvent.ProtoReflect.Descriptor instead.
 func (*PermissionSetEvent) Descriptor() ([]byte, []int) {
-	return file_realtime_proto_rawDescGZIP(), []int{88}
+	return file_rtapi_realtime_proto_rawDescGZIP(), []int{88}
 }
 
 func (x *PermissionSetEvent) GetCaller() string {
@@ -9388,7 +9388,7 @@ type PermissionChangedEvent struct {
 
 func (x *PermissionChangedEvent) Reset() {
 	*x = PermissionChangedEvent{}
-	mi := &file_realtime_proto_msgTypes[89]
+	mi := &file_rtapi_realtime_proto_msgTypes[89]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9400,7 +9400,7 @@ func (x *PermissionChangedEvent) String() string {
 func (*PermissionChangedEvent) ProtoMessage() {}
 
 func (x *PermissionChangedEvent) ProtoReflect() protoreflect.Message {
-	mi := &file_realtime_proto_msgTypes[89]
+	mi := &file_rtapi_realtime_proto_msgTypes[89]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9413,7 +9413,7 @@ func (x *PermissionChangedEvent) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PermissionChangedEvent.ProtoReflect.Descriptor instead.
 func (*PermissionChangedEvent) Descriptor() ([]byte, []int) {
-	return file_realtime_proto_rawDescGZIP(), []int{89}
+	return file_rtapi_realtime_proto_rawDescGZIP(), []int{89}
 }
 
 func (x *PermissionChangedEvent) GetUserId() int64 {
@@ -9465,7 +9465,7 @@ type MessageButtonClicked struct {
 
 func (x *MessageButtonClicked) Reset() {
 	*x = MessageButtonClicked{}
-	mi := &file_realtime_proto_msgTypes[90]
+	mi := &file_rtapi_realtime_proto_msgTypes[90]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9477,7 +9477,7 @@ func (x *MessageButtonClicked) String() string {
 func (*MessageButtonClicked) ProtoMessage() {}
 
 func (x *MessageButtonClicked) ProtoReflect() protoreflect.Message {
-	mi := &file_realtime_proto_msgTypes[90]
+	mi := &file_rtapi_realtime_proto_msgTypes[90]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9490,7 +9490,7 @@ func (x *MessageButtonClicked) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MessageButtonClicked.ProtoReflect.Descriptor instead.
 func (*MessageButtonClicked) Descriptor() ([]byte, []int) {
-	return file_realtime_proto_rawDescGZIP(), []int{90}
+	return file_rtapi_realtime_proto_rawDescGZIP(), []int{90}
 }
 
 func (x *MessageButtonClicked) GetMessageId() int64 {
@@ -9549,7 +9549,7 @@ type UnmuteEvent struct {
 
 func (x *UnmuteEvent) Reset() {
 	*x = UnmuteEvent{}
-	mi := &file_realtime_proto_msgTypes[91]
+	mi := &file_rtapi_realtime_proto_msgTypes[91]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9561,7 +9561,7 @@ func (x *UnmuteEvent) String() string {
 func (*UnmuteEvent) ProtoMessage() {}
 
 func (x *UnmuteEvent) ProtoReflect() protoreflect.Message {
-	mi := &file_realtime_proto_msgTypes[91]
+	mi := &file_rtapi_realtime_proto_msgTypes[91]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9574,7 +9574,7 @@ func (x *UnmuteEvent) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UnmuteEvent.ProtoReflect.Descriptor instead.
 func (*UnmuteEvent) Descriptor() ([]byte, []int) {
-	return file_realtime_proto_rawDescGZIP(), []int{91}
+	return file_rtapi_realtime_proto_rawDescGZIP(), []int{91}
 }
 
 func (x *UnmuteEvent) GetChannelId() int64 {
@@ -9607,7 +9607,7 @@ type ListActivity struct {
 
 func (x *ListActivity) Reset() {
 	*x = ListActivity{}
-	mi := &file_realtime_proto_msgTypes[92]
+	mi := &file_rtapi_realtime_proto_msgTypes[92]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9619,7 +9619,7 @@ func (x *ListActivity) String() string {
 func (*ListActivity) ProtoMessage() {}
 
 func (x *ListActivity) ProtoReflect() protoreflect.Message {
-	mi := &file_realtime_proto_msgTypes[92]
+	mi := &file_rtapi_realtime_proto_msgTypes[92]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9632,7 +9632,7 @@ func (x *ListActivity) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListActivity.ProtoReflect.Descriptor instead.
 func (*ListActivity) Descriptor() ([]byte, []int) {
-	return file_realtime_proto_rawDescGZIP(), []int{92}
+	return file_rtapi_realtime_proto_rawDescGZIP(), []int{92}
 }
 
 func (x *ListActivity) GetActs() []*api.UserActivity {
@@ -9656,7 +9656,7 @@ type DropdownBoxSelected struct {
 
 func (x *DropdownBoxSelected) Reset() {
 	*x = DropdownBoxSelected{}
-	mi := &file_realtime_proto_msgTypes[93]
+	mi := &file_rtapi_realtime_proto_msgTypes[93]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9668,7 +9668,7 @@ func (x *DropdownBoxSelected) String() string {
 func (*DropdownBoxSelected) ProtoMessage() {}
 
 func (x *DropdownBoxSelected) ProtoReflect() protoreflect.Message {
-	mi := &file_realtime_proto_msgTypes[93]
+	mi := &file_rtapi_realtime_proto_msgTypes[93]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9681,7 +9681,7 @@ func (x *DropdownBoxSelected) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DropdownBoxSelected.ProtoReflect.Descriptor instead.
 func (*DropdownBoxSelected) Descriptor() ([]byte, []int) {
-	return file_realtime_proto_rawDescGZIP(), []int{93}
+	return file_rtapi_realtime_proto_rawDescGZIP(), []int{93}
 }
 
 func (x *DropdownBoxSelected) GetMessageId() int64 {
@@ -9741,7 +9741,7 @@ type SdTopicEvent struct {
 
 func (x *SdTopicEvent) Reset() {
 	*x = SdTopicEvent{}
-	mi := &file_realtime_proto_msgTypes[94]
+	mi := &file_rtapi_realtime_proto_msgTypes[94]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9753,7 +9753,7 @@ func (x *SdTopicEvent) String() string {
 func (*SdTopicEvent) ProtoMessage() {}
 
 func (x *SdTopicEvent) ProtoReflect() protoreflect.Message {
-	mi := &file_realtime_proto_msgTypes[94]
+	mi := &file_rtapi_realtime_proto_msgTypes[94]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9766,7 +9766,7 @@ func (x *SdTopicEvent) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SdTopicEvent.ProtoReflect.Descriptor instead.
 func (*SdTopicEvent) Descriptor() ([]byte, []int) {
-	return file_realtime_proto_rawDescGZIP(), []int{94}
+	return file_rtapi_realtime_proto_rawDescGZIP(), []int{94}
 }
 
 func (x *SdTopicEvent) GetId() int64 {
@@ -9831,7 +9831,7 @@ type ChannelAppEvent struct {
 
 func (x *ChannelAppEvent) Reset() {
 	*x = ChannelAppEvent{}
-	mi := &file_realtime_proto_msgTypes[95]
+	mi := &file_rtapi_realtime_proto_msgTypes[95]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9843,7 +9843,7 @@ func (x *ChannelAppEvent) String() string {
 func (*ChannelAppEvent) ProtoMessage() {}
 
 func (x *ChannelAppEvent) ProtoReflect() protoreflect.Message {
-	mi := &file_realtime_proto_msgTypes[95]
+	mi := &file_rtapi_realtime_proto_msgTypes[95]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9856,7 +9856,7 @@ func (x *ChannelAppEvent) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ChannelAppEvent.ProtoReflect.Descriptor instead.
 func (*ChannelAppEvent) Descriptor() ([]byte, []int) {
-	return file_realtime_proto_rawDescGZIP(), []int{95}
+	return file_rtapi_realtime_proto_rawDescGZIP(), []int{95}
 }
 
 func (x *ChannelAppEvent) GetUserId() int64 {
@@ -9904,7 +9904,7 @@ type UserStatusEvent struct {
 
 func (x *UserStatusEvent) Reset() {
 	*x = UserStatusEvent{}
-	mi := &file_realtime_proto_msgTypes[96]
+	mi := &file_rtapi_realtime_proto_msgTypes[96]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9916,7 +9916,7 @@ func (x *UserStatusEvent) String() string {
 func (*UserStatusEvent) ProtoMessage() {}
 
 func (x *UserStatusEvent) ProtoReflect() protoreflect.Message {
-	mi := &file_realtime_proto_msgTypes[96]
+	mi := &file_rtapi_realtime_proto_msgTypes[96]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9929,7 +9929,7 @@ func (x *UserStatusEvent) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UserStatusEvent.ProtoReflect.Descriptor instead.
 func (*UserStatusEvent) Descriptor() ([]byte, []int) {
-	return file_realtime_proto_rawDescGZIP(), []int{96}
+	return file_rtapi_realtime_proto_rawDescGZIP(), []int{96}
 }
 
 func (x *UserStatusEvent) GetUserId() int64 {
@@ -9957,7 +9957,7 @@ type JoinChannelAppData struct {
 
 func (x *JoinChannelAppData) Reset() {
 	*x = JoinChannelAppData{}
-	mi := &file_realtime_proto_msgTypes[97]
+	mi := &file_rtapi_realtime_proto_msgTypes[97]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9969,7 +9969,7 @@ func (x *JoinChannelAppData) String() string {
 func (*JoinChannelAppData) ProtoMessage() {}
 
 func (x *JoinChannelAppData) ProtoReflect() protoreflect.Message {
-	mi := &file_realtime_proto_msgTypes[97]
+	mi := &file_rtapi_realtime_proto_msgTypes[97]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9982,7 +9982,7 @@ func (x *JoinChannelAppData) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use JoinChannelAppData.ProtoReflect.Descriptor instead.
 func (*JoinChannelAppData) Descriptor() ([]byte, []int) {
-	return file_realtime_proto_rawDescGZIP(), []int{97}
+	return file_rtapi_realtime_proto_rawDescGZIP(), []int{97}
 }
 
 func (x *JoinChannelAppData) GetUserId() int64 {
@@ -10018,7 +10018,7 @@ type UnpinMessageEvent struct {
 
 func (x *UnpinMessageEvent) Reset() {
 	*x = UnpinMessageEvent{}
-	mi := &file_realtime_proto_msgTypes[98]
+	mi := &file_rtapi_realtime_proto_msgTypes[98]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10030,7 +10030,7 @@ func (x *UnpinMessageEvent) String() string {
 func (*UnpinMessageEvent) ProtoMessage() {}
 
 func (x *UnpinMessageEvent) ProtoReflect() protoreflect.Message {
-	mi := &file_realtime_proto_msgTypes[98]
+	mi := &file_rtapi_realtime_proto_msgTypes[98]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10043,7 +10043,7 @@ func (x *UnpinMessageEvent) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UnpinMessageEvent.ProtoReflect.Descriptor instead.
 func (*UnpinMessageEvent) Descriptor() ([]byte, []int) {
-	return file_realtime_proto_rawDescGZIP(), []int{98}
+	return file_rtapi_realtime_proto_rawDescGZIP(), []int{98}
 }
 
 func (x *UnpinMessageEvent) GetId() int64 {
@@ -10092,7 +10092,7 @@ type HandleParticipantMeetStateEvent struct {
 
 func (x *HandleParticipantMeetStateEvent) Reset() {
 	*x = HandleParticipantMeetStateEvent{}
-	mi := &file_realtime_proto_msgTypes[99]
+	mi := &file_rtapi_realtime_proto_msgTypes[99]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10104,7 +10104,7 @@ func (x *HandleParticipantMeetStateEvent) String() string {
 func (*HandleParticipantMeetStateEvent) ProtoMessage() {}
 
 func (x *HandleParticipantMeetStateEvent) ProtoReflect() protoreflect.Message {
-	mi := &file_realtime_proto_msgTypes[99]
+	mi := &file_rtapi_realtime_proto_msgTypes[99]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10117,7 +10117,7 @@ func (x *HandleParticipantMeetStateEvent) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use HandleParticipantMeetStateEvent.ProtoReflect.Descriptor instead.
 func (*HandleParticipantMeetStateEvent) Descriptor() ([]byte, []int) {
-	return file_realtime_proto_rawDescGZIP(), []int{99}
+	return file_rtapi_realtime_proto_rawDescGZIP(), []int{99}
 }
 
 func (x *HandleParticipantMeetStateEvent) GetClanId() int64 {
@@ -10165,7 +10165,7 @@ type DeleteAccountEvent struct {
 
 func (x *DeleteAccountEvent) Reset() {
 	*x = DeleteAccountEvent{}
-	mi := &file_realtime_proto_msgTypes[100]
+	mi := &file_rtapi_realtime_proto_msgTypes[100]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10177,7 +10177,7 @@ func (x *DeleteAccountEvent) String() string {
 func (*DeleteAccountEvent) ProtoMessage() {}
 
 func (x *DeleteAccountEvent) ProtoReflect() protoreflect.Message {
-	mi := &file_realtime_proto_msgTypes[100]
+	mi := &file_rtapi_realtime_proto_msgTypes[100]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10190,7 +10190,7 @@ func (x *DeleteAccountEvent) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteAccountEvent.ProtoReflect.Descriptor instead.
 func (*DeleteAccountEvent) Descriptor() ([]byte, []int) {
-	return file_realtime_proto_rawDescGZIP(), []int{100}
+	return file_rtapi_realtime_proto_rawDescGZIP(), []int{100}
 }
 
 func (x *DeleteAccountEvent) GetUserId() int64 {
@@ -10215,7 +10215,7 @@ type ListDataSocket struct {
 
 func (x *ListDataSocket) Reset() {
 	*x = ListDataSocket{}
-	mi := &file_realtime_proto_msgTypes[101]
+	mi := &file_rtapi_realtime_proto_msgTypes[101]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10227,7 +10227,7 @@ func (x *ListDataSocket) String() string {
 func (*ListDataSocket) ProtoMessage() {}
 
 func (x *ListDataSocket) ProtoReflect() protoreflect.Message {
-	mi := &file_realtime_proto_msgTypes[101]
+	mi := &file_rtapi_realtime_proto_msgTypes[101]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10240,7 +10240,7 @@ func (x *ListDataSocket) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListDataSocket.ProtoReflect.Descriptor instead.
 func (*ListDataSocket) Descriptor() ([]byte, []int) {
-	return file_realtime_proto_rawDescGZIP(), []int{101}
+	return file_rtapi_realtime_proto_rawDescGZIP(), []int{101}
 }
 
 func (x *ListDataSocket) GetApiName() string {
@@ -10304,7 +10304,7 @@ type MeetParticipantEvent struct {
 
 func (x *MeetParticipantEvent) Reset() {
 	*x = MeetParticipantEvent{}
-	mi := &file_realtime_proto_msgTypes[102]
+	mi := &file_rtapi_realtime_proto_msgTypes[102]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10316,7 +10316,7 @@ func (x *MeetParticipantEvent) String() string {
 func (*MeetParticipantEvent) ProtoMessage() {}
 
 func (x *MeetParticipantEvent) ProtoReflect() protoreflect.Message {
-	mi := &file_realtime_proto_msgTypes[102]
+	mi := &file_rtapi_realtime_proto_msgTypes[102]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10329,7 +10329,7 @@ func (x *MeetParticipantEvent) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MeetParticipantEvent.ProtoReflect.Descriptor instead.
 func (*MeetParticipantEvent) Descriptor() ([]byte, []int) {
-	return file_realtime_proto_rawDescGZIP(), []int{102}
+	return file_rtapi_realtime_proto_rawDescGZIP(), []int{102}
 }
 
 func (x *MeetParticipantEvent) GetUserId() int64 {
@@ -10371,7 +10371,7 @@ type TransferOwnershipEvent struct {
 
 func (x *TransferOwnershipEvent) Reset() {
 	*x = TransferOwnershipEvent{}
-	mi := &file_realtime_proto_msgTypes[103]
+	mi := &file_rtapi_realtime_proto_msgTypes[103]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10383,7 +10383,7 @@ func (x *TransferOwnershipEvent) String() string {
 func (*TransferOwnershipEvent) ProtoMessage() {}
 
 func (x *TransferOwnershipEvent) ProtoReflect() protoreflect.Message {
-	mi := &file_realtime_proto_msgTypes[103]
+	mi := &file_rtapi_realtime_proto_msgTypes[103]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10396,7 +10396,7 @@ func (x *TransferOwnershipEvent) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TransferOwnershipEvent.ProtoReflect.Descriptor instead.
 func (*TransferOwnershipEvent) Descriptor() ([]byte, []int) {
-	return file_realtime_proto_rawDescGZIP(), []int{103}
+	return file_rtapi_realtime_proto_rawDescGZIP(), []int{103}
 }
 
 func (x *TransferOwnershipEvent) GetClanId() int64 {
@@ -10430,7 +10430,7 @@ type ActiveArchivedThread struct {
 
 func (x *ActiveArchivedThread) Reset() {
 	*x = ActiveArchivedThread{}
-	mi := &file_realtime_proto_msgTypes[104]
+	mi := &file_rtapi_realtime_proto_msgTypes[104]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10442,7 +10442,7 @@ func (x *ActiveArchivedThread) String() string {
 func (*ActiveArchivedThread) ProtoMessage() {}
 
 func (x *ActiveArchivedThread) ProtoReflect() protoreflect.Message {
-	mi := &file_realtime_proto_msgTypes[104]
+	mi := &file_rtapi_realtime_proto_msgTypes[104]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10455,7 +10455,7 @@ func (x *ActiveArchivedThread) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ActiveArchivedThread.ProtoReflect.Descriptor instead.
 func (*ActiveArchivedThread) Descriptor() ([]byte, []int) {
-	return file_realtime_proto_rawDescGZIP(), []int{104}
+	return file_rtapi_realtime_proto_rawDescGZIP(), []int{104}
 }
 
 func (x *ActiveArchivedThread) GetClanId() int64 {
@@ -10482,7 +10482,7 @@ type AllowAnonymousEvent struct {
 
 func (x *AllowAnonymousEvent) Reset() {
 	*x = AllowAnonymousEvent{}
-	mi := &file_realtime_proto_msgTypes[105]
+	mi := &file_rtapi_realtime_proto_msgTypes[105]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10494,7 +10494,7 @@ func (x *AllowAnonymousEvent) String() string {
 func (*AllowAnonymousEvent) ProtoMessage() {}
 
 func (x *AllowAnonymousEvent) ProtoReflect() protoreflect.Message {
-	mi := &file_realtime_proto_msgTypes[105]
+	mi := &file_rtapi_realtime_proto_msgTypes[105]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10507,7 +10507,7 @@ func (x *AllowAnonymousEvent) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AllowAnonymousEvent.ProtoReflect.Descriptor instead.
 func (*AllowAnonymousEvent) Descriptor() ([]byte, []int) {
-	return file_realtime_proto_rawDescGZIP(), []int{105}
+	return file_rtapi_realtime_proto_rawDescGZIP(), []int{105}
 }
 
 func (x *AllowAnonymousEvent) GetClanId() int64 {
@@ -10546,7 +10546,7 @@ type FcmDataPayload struct {
 
 func (x *FcmDataPayload) Reset() {
 	*x = FcmDataPayload{}
-	mi := &file_realtime_proto_msgTypes[106]
+	mi := &file_rtapi_realtime_proto_msgTypes[106]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10558,7 +10558,7 @@ func (x *FcmDataPayload) String() string {
 func (*FcmDataPayload) ProtoMessage() {}
 
 func (x *FcmDataPayload) ProtoReflect() protoreflect.Message {
-	mi := &file_realtime_proto_msgTypes[106]
+	mi := &file_rtapi_realtime_proto_msgTypes[106]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10571,7 +10571,7 @@ func (x *FcmDataPayload) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use FcmDataPayload.ProtoReflect.Descriptor instead.
 func (*FcmDataPayload) Descriptor() ([]byte, []int) {
-	return file_realtime_proto_rawDescGZIP(), []int{106}
+	return file_rtapi_realtime_proto_rawDescGZIP(), []int{106}
 }
 
 func (x *FcmDataPayload) GetCommandType() int32 {
@@ -10684,7 +10684,7 @@ type AIAgentEnabledEvent struct {
 
 func (x *AIAgentEnabledEvent) Reset() {
 	*x = AIAgentEnabledEvent{}
-	mi := &file_realtime_proto_msgTypes[107]
+	mi := &file_rtapi_realtime_proto_msgTypes[107]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10696,7 +10696,7 @@ func (x *AIAgentEnabledEvent) String() string {
 func (*AIAgentEnabledEvent) ProtoMessage() {}
 
 func (x *AIAgentEnabledEvent) ProtoReflect() protoreflect.Message {
-	mi := &file_realtime_proto_msgTypes[107]
+	mi := &file_rtapi_realtime_proto_msgTypes[107]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10709,7 +10709,7 @@ func (x *AIAgentEnabledEvent) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AIAgentEnabledEvent.ProtoReflect.Descriptor instead.
 func (*AIAgentEnabledEvent) Descriptor() ([]byte, []int) {
-	return file_realtime_proto_rawDescGZIP(), []int{107}
+	return file_rtapi_realtime_proto_rawDescGZIP(), []int{107}
 }
 
 func (x *AIAgentEnabledEvent) GetClanId() int64 {
@@ -10758,7 +10758,7 @@ type GotifyMessage struct {
 
 func (x *GotifyMessage) Reset() {
 	*x = GotifyMessage{}
-	mi := &file_realtime_proto_msgTypes[108]
+	mi := &file_rtapi_realtime_proto_msgTypes[108]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10770,7 +10770,7 @@ func (x *GotifyMessage) String() string {
 func (*GotifyMessage) ProtoMessage() {}
 
 func (x *GotifyMessage) ProtoReflect() protoreflect.Message {
-	mi := &file_realtime_proto_msgTypes[108]
+	mi := &file_rtapi_realtime_proto_msgTypes[108]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10783,7 +10783,7 @@ func (x *GotifyMessage) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GotifyMessage.ProtoReflect.Descriptor instead.
 func (*GotifyMessage) Descriptor() ([]byte, []int) {
-	return file_realtime_proto_rawDescGZIP(), []int{108}
+	return file_rtapi_realtime_proto_rawDescGZIP(), []int{108}
 }
 
 func (x *GotifyMessage) GetId() uint32 {
@@ -10871,7 +10871,7 @@ type BreakoutSession struct {
 
 func (x *BreakoutSession) Reset() {
 	*x = BreakoutSession{}
-	mi := &file_realtime_proto_msgTypes[109]
+	mi := &file_rtapi_realtime_proto_msgTypes[109]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10883,7 +10883,7 @@ func (x *BreakoutSession) String() string {
 func (*BreakoutSession) ProtoMessage() {}
 
 func (x *BreakoutSession) ProtoReflect() protoreflect.Message {
-	mi := &file_realtime_proto_msgTypes[109]
+	mi := &file_rtapi_realtime_proto_msgTypes[109]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10896,7 +10896,7 @@ func (x *BreakoutSession) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BreakoutSession.ProtoReflect.Descriptor instead.
 func (*BreakoutSession) Descriptor() ([]byte, []int) {
-	return file_realtime_proto_rawDescGZIP(), []int{109}
+	return file_rtapi_realtime_proto_rawDescGZIP(), []int{109}
 }
 
 func (x *BreakoutSession) GetBreakoutId() int64 {
@@ -10961,7 +10961,7 @@ type MetricMessageEvent struct {
 
 func (x *MetricMessageEvent) Reset() {
 	*x = MetricMessageEvent{}
-	mi := &file_realtime_proto_msgTypes[110]
+	mi := &file_rtapi_realtime_proto_msgTypes[110]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10973,7 +10973,7 @@ func (x *MetricMessageEvent) String() string {
 func (*MetricMessageEvent) ProtoMessage() {}
 
 func (x *MetricMessageEvent) ProtoReflect() protoreflect.Message {
-	mi := &file_realtime_proto_msgTypes[110]
+	mi := &file_rtapi_realtime_proto_msgTypes[110]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10986,7 +10986,7 @@ func (x *MetricMessageEvent) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MetricMessageEvent.ProtoReflect.Descriptor instead.
 func (*MetricMessageEvent) Descriptor() ([]byte, []int) {
-	return file_realtime_proto_rawDescGZIP(), []int{110}
+	return file_rtapi_realtime_proto_rawDescGZIP(), []int{110}
 }
 
 func (x *MetricMessageEvent) GetRequestId() string {
@@ -11044,7 +11044,7 @@ type FriendStateUpdated struct {
 
 func (x *FriendStateUpdated) Reset() {
 	*x = FriendStateUpdated{}
-	mi := &file_realtime_proto_msgTypes[111]
+	mi := &file_rtapi_realtime_proto_msgTypes[111]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11056,7 +11056,7 @@ func (x *FriendStateUpdated) String() string {
 func (*FriendStateUpdated) ProtoMessage() {}
 
 func (x *FriendStateUpdated) ProtoReflect() protoreflect.Message {
-	mi := &file_realtime_proto_msgTypes[111]
+	mi := &file_rtapi_realtime_proto_msgTypes[111]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11069,7 +11069,7 @@ func (x *FriendStateUpdated) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use FriendStateUpdated.ProtoReflect.Descriptor instead.
 func (*FriendStateUpdated) Descriptor() ([]byte, []int) {
-	return file_realtime_proto_rawDescGZIP(), []int{111}
+	return file_rtapi_realtime_proto_rawDescGZIP(), []int{111}
 }
 
 func (x *FriendStateUpdated) GetUserId() int64 {
@@ -11124,7 +11124,7 @@ type VoiceJoinWaitingEvent struct {
 
 func (x *VoiceJoinWaitingEvent) Reset() {
 	*x = VoiceJoinWaitingEvent{}
-	mi := &file_realtime_proto_msgTypes[112]
+	mi := &file_rtapi_realtime_proto_msgTypes[112]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11136,7 +11136,7 @@ func (x *VoiceJoinWaitingEvent) String() string {
 func (*VoiceJoinWaitingEvent) ProtoMessage() {}
 
 func (x *VoiceJoinWaitingEvent) ProtoReflect() protoreflect.Message {
-	mi := &file_realtime_proto_msgTypes[112]
+	mi := &file_rtapi_realtime_proto_msgTypes[112]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11149,7 +11149,7 @@ func (x *VoiceJoinWaitingEvent) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use VoiceJoinWaitingEvent.ProtoReflect.Descriptor instead.
 func (*VoiceJoinWaitingEvent) Descriptor() ([]byte, []int) {
-	return file_realtime_proto_rawDescGZIP(), []int{112}
+	return file_rtapi_realtime_proto_rawDescGZIP(), []int{112}
 }
 
 func (x *VoiceJoinWaitingEvent) GetClanId() int64 {
@@ -11225,7 +11225,7 @@ type VoiceJoinReviewedEvent struct {
 
 func (x *VoiceJoinReviewedEvent) Reset() {
 	*x = VoiceJoinReviewedEvent{}
-	mi := &file_realtime_proto_msgTypes[113]
+	mi := &file_rtapi_realtime_proto_msgTypes[113]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11237,7 +11237,7 @@ func (x *VoiceJoinReviewedEvent) String() string {
 func (*VoiceJoinReviewedEvent) ProtoMessage() {}
 
 func (x *VoiceJoinReviewedEvent) ProtoReflect() protoreflect.Message {
-	mi := &file_realtime_proto_msgTypes[113]
+	mi := &file_rtapi_realtime_proto_msgTypes[113]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11250,7 +11250,7 @@ func (x *VoiceJoinReviewedEvent) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use VoiceJoinReviewedEvent.ProtoReflect.Descriptor instead.
 func (*VoiceJoinReviewedEvent) Descriptor() ([]byte, []int) {
-	return file_realtime_proto_rawDescGZIP(), []int{113}
+	return file_rtapi_realtime_proto_rawDescGZIP(), []int{113}
 }
 
 func (x *VoiceJoinReviewedEvent) GetClanId() int64 {
@@ -11319,7 +11319,7 @@ type UserDecorationUpdatedEvent struct {
 
 func (x *UserDecorationUpdatedEvent) Reset() {
 	*x = UserDecorationUpdatedEvent{}
-	mi := &file_realtime_proto_msgTypes[114]
+	mi := &file_rtapi_realtime_proto_msgTypes[114]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11331,7 +11331,7 @@ func (x *UserDecorationUpdatedEvent) String() string {
 func (*UserDecorationUpdatedEvent) ProtoMessage() {}
 
 func (x *UserDecorationUpdatedEvent) ProtoReflect() protoreflect.Message {
-	mi := &file_realtime_proto_msgTypes[114]
+	mi := &file_rtapi_realtime_proto_msgTypes[114]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11344,7 +11344,7 @@ func (x *UserDecorationUpdatedEvent) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UserDecorationUpdatedEvent.ProtoReflect.Descriptor instead.
 func (*UserDecorationUpdatedEvent) Descriptor() ([]byte, []int) {
-	return file_realtime_proto_rawDescGZIP(), []int{114}
+	return file_rtapi_realtime_proto_rawDescGZIP(), []int{114}
 }
 
 func (x *UserDecorationUpdatedEvent) GetUserId() int64 {
@@ -11400,7 +11400,7 @@ type OfflineConsumeEvent struct {
 
 func (x *OfflineConsumeEvent) Reset() {
 	*x = OfflineConsumeEvent{}
-	mi := &file_realtime_proto_msgTypes[115]
+	mi := &file_rtapi_realtime_proto_msgTypes[115]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11412,7 +11412,7 @@ func (x *OfflineConsumeEvent) String() string {
 func (*OfflineConsumeEvent) ProtoMessage() {}
 
 func (x *OfflineConsumeEvent) ProtoReflect() protoreflect.Message {
-	mi := &file_realtime_proto_msgTypes[115]
+	mi := &file_rtapi_realtime_proto_msgTypes[115]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11425,7 +11425,7 @@ func (x *OfflineConsumeEvent) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OfflineConsumeEvent.ProtoReflect.Descriptor instead.
 func (*OfflineConsumeEvent) Descriptor() ([]byte, []int) {
-	return file_realtime_proto_rawDescGZIP(), []int{115}
+	return file_rtapi_realtime_proto_rawDescGZIP(), []int{115}
 }
 
 func (x *OfflineConsumeEvent) GetEventType() string {
@@ -11449,11 +11449,11 @@ func (x *OfflineConsumeEvent) GetCreatedAt() int64 {
 	return 0
 }
 
-var File_realtime_proto protoreflect.FileDescriptor
+var File_rtapi_realtime_proto protoreflect.FileDescriptor
 
-const file_realtime_proto_rawDesc = "" +
+const file_rtapi_realtime_proto_rawDesc = "" +
 	"\n" +
-	"\x0erealtime.proto\x12\x0emezon.realtime\x1a\rapi/api.proto\x1a\x1egoogle/protobuf/wrappers.proto\"\xbcF\n" +
+	"\x14rtapi/realtime.proto\x12\x0emezon.realtime\x1a\rapi/api.proto\x1a\x1egoogle/protobuf/wrappers.proto\"\xbcF\n" +
 	"\bEnvelope\x12\x10\n" +
 	"\x03cid\x18\x01 \x01(\x05R\x03cid\x123\n" +
 	"\achannel\x18\x02 \x01(\v2\x17.mezon.realtime.ChannelH\x00R\achannel\x127\n" +
@@ -12440,20 +12440,20 @@ const file_realtime_proto_rawDesc = "" +
 	"\x15com.mezon.mezon.rtapiB\rMezonRealtimeP\x01Z*github.com/mezonai/mezon-protocol/v2/rtapi\xaa\x02\x0eMezon.Protobufb\x06proto3"
 
 var (
-	file_realtime_proto_rawDescOnce sync.Once
-	file_realtime_proto_rawDescData []byte
+	file_rtapi_realtime_proto_rawDescOnce sync.Once
+	file_rtapi_realtime_proto_rawDescData []byte
 )
 
-func file_realtime_proto_rawDescGZIP() []byte {
-	file_realtime_proto_rawDescOnce.Do(func() {
-		file_realtime_proto_rawDescData = protoimpl.X.CompressGZIP(unsafe.Slice(unsafe.StringData(file_realtime_proto_rawDesc), len(file_realtime_proto_rawDesc)))
+func file_rtapi_realtime_proto_rawDescGZIP() []byte {
+	file_rtapi_realtime_proto_rawDescOnce.Do(func() {
+		file_rtapi_realtime_proto_rawDescData = protoimpl.X.CompressGZIP(unsafe.Slice(unsafe.StringData(file_rtapi_realtime_proto_rawDesc), len(file_rtapi_realtime_proto_rawDesc)))
 	})
-	return file_realtime_proto_rawDescData
+	return file_rtapi_realtime_proto_rawDescData
 }
 
-var file_realtime_proto_enumTypes = make([]protoimpl.EnumInfo, 1)
-var file_realtime_proto_msgTypes = make([]protoimpl.MessageInfo, 118)
-var file_realtime_proto_goTypes = []any{
+var file_rtapi_realtime_proto_enumTypes = make([]protoimpl.EnumInfo, 1)
+var file_rtapi_realtime_proto_msgTypes = make([]protoimpl.MessageInfo, 118)
+var file_rtapi_realtime_proto_goTypes = []any{
 	(Error_Code)(0),                            // 0: mezon.realtime.Error.Code
 	(*Envelope)(nil),                           // 1: mezon.realtime.Envelope
 	(*SfuBreakoutRoomEvent)(nil),               // 2: mezon.realtime.SfuBreakoutRoomEvent
@@ -12603,7 +12603,7 @@ var file_realtime_proto_goTypes = []any{
 	(*api.ListUserOnlineResponse)(nil),         // 146: mezon.api.ListUserOnlineResponse
 	(*api.ClanBadgeRef)(nil),                   // 147: mezon.api.ClanBadgeRef
 }
-var file_realtime_proto_depIdxs = []int32{
+var file_rtapi_realtime_proto_depIdxs = []int32{
 	20,  // 0: mezon.realtime.Envelope.channel:type_name -> mezon.realtime.Channel
 	21,  // 1: mezon.realtime.Envelope.clan_join:type_name -> mezon.realtime.ClanJoin
 	22,  // 2: mezon.realtime.Envelope.channel_join:type_name -> mezon.realtime.ChannelJoin
@@ -12775,12 +12775,12 @@ var file_realtime_proto_depIdxs = []int32{
 	0,   // [0:164] is the sub-list for field type_name
 }
 
-func init() { file_realtime_proto_init() }
-func file_realtime_proto_init() {
-	if File_realtime_proto != nil {
+func init() { file_rtapi_realtime_proto_init() }
+func file_rtapi_realtime_proto_init() {
+	if File_rtapi_realtime_proto != nil {
 		return
 	}
-	file_realtime_proto_msgTypes[0].OneofWrappers = []any{
+	file_rtapi_realtime_proto_msgTypes[0].OneofWrappers = []any{
 		(*Envelope_Channel)(nil),
 		(*Envelope_ClanJoin)(nil),
 		(*Envelope_ChannelJoin)(nil),
@@ -12895,18 +12895,18 @@ func file_realtime_proto_init() {
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
-			RawDescriptor: unsafe.Slice(unsafe.StringData(file_realtime_proto_rawDesc), len(file_realtime_proto_rawDesc)),
+			RawDescriptor: unsafe.Slice(unsafe.StringData(file_rtapi_realtime_proto_rawDesc), len(file_rtapi_realtime_proto_rawDesc)),
 			NumEnums:      1,
 			NumMessages:   118,
 			NumExtensions: 0,
 			NumServices:   0,
 		},
-		GoTypes:           file_realtime_proto_goTypes,
-		DependencyIndexes: file_realtime_proto_depIdxs,
-		EnumInfos:         file_realtime_proto_enumTypes,
-		MessageInfos:      file_realtime_proto_msgTypes,
+		GoTypes:           file_rtapi_realtime_proto_goTypes,
+		DependencyIndexes: file_rtapi_realtime_proto_depIdxs,
+		EnumInfos:         file_rtapi_realtime_proto_enumTypes,
+		MessageInfos:      file_rtapi_realtime_proto_msgTypes,
 	}.Build()
-	File_realtime_proto = out.File
-	file_realtime_proto_goTypes = nil
-	file_realtime_proto_depIdxs = nil
+	File_rtapi_realtime_proto = out.File
+	file_rtapi_realtime_proto_goTypes = nil
+	file_rtapi_realtime_proto_depIdxs = nil
 }

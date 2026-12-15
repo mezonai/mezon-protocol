@@ -3441,6 +3441,8 @@ message LinkAccountConfirmRequest {
   int32 status = 2;
   // The confirm code
   string otp_code = 3;
+  // The OTP delivery channel ("email" or "sms")
+  string otp_type = 4;
 }
 
 message QuickMenuAccess {
