@@ -23114,7 +23114,9 @@ type LinkAccountConfirmRequest struct {
 	// The confirm code
 	OtpCode string `protobuf:"bytes,3,opt,name=otp_code,json=otpCode,proto3" json:"otp_code,omitempty"`
 	// The OTP delivery channel ("email" or "sms")
-	OtpType       string `protobuf:"bytes,4,opt,name=otp_type,json=otpType,proto3" json:"otp_type,omitempty"`
+	OtpType string `protobuf:"bytes,4,opt,name=otp_type,json=otpType,proto3" json:"otp_type,omitempty"`
+	// Masked email address when OTP is delivered via email
+	MaskEmail     string `protobuf:"bytes,5,opt,name=mask_email,json=maskEmail,proto3" json:"mask_email,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -23173,6 +23175,13 @@ func (x *LinkAccountConfirmRequest) GetOtpCode() string {
 func (x *LinkAccountConfirmRequest) GetOtpType() string {
 	if x != nil {
 		return x.OtpType
+	}
+	return ""
+}
+
+func (x *LinkAccountConfirmRequest) GetMaskEmail() string {
+	if x != nil {
+		return x.MaskEmail
 	}
 	return ""
 }
@@ -31711,12 +31720,14 @@ const file_api_proto_rawDesc = "" +
 	"\x04vars\x18\x02 \x03(\v2!.mezon.api.AccountMezon.VarsEntryR\x04vars\x1a7\n" +
 	"\tVarsEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
-	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\"\x80\x01\n" +
+	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\"\x9f\x01\n" +
 	"\x19LinkAccountConfirmRequest\x12\x15\n" +
 	"\x06req_id\x18\x01 \x01(\tR\x05reqId\x12\x16\n" +
 	"\x06status\x18\x02 \x01(\x05R\x06status\x12\x19\n" +
 	"\botp_code\x18\x03 \x01(\tR\aotpCode\x12\x19\n" +
-	"\botp_type\x18\x04 \x01(\tR\aotpType\"\xe9\x01\n" +
+	"\botp_type\x18\x04 \x01(\tR\aotpType\x12\x1d\n" +
+	"\n" +
+	"mask_email\x18\x05 \x01(\tR\tmaskEmail\"\xe9\x01\n" +
 	"\x0fQuickMenuAccess\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\x03R\x02id\x12\x15\n" +
 	"\x06bot_id\x18\x02 \x01(\x03R\x05botId\x12\x17\n" +

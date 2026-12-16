@@ -3443,6 +3443,8 @@ message LinkAccountConfirmRequest {
   string otp_code = 3;
   // The OTP delivery channel ("email" or "sms")
   string otp_type = 4;
+  // Masked email address when OTP is delivered via email
+  string mask_email = 5;
 }
 
 message QuickMenuAccess {
