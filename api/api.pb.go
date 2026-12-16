@@ -3075,7 +3075,9 @@ type ChannelAttachment struct {
 	// width
 	Width int32 `protobuf:"varint,9,opt,name=width,proto3" json:"width,omitempty"`
 	// height
-	Height        int32 `protobuf:"varint,10,opt,name=height,proto3" json:"height,omitempty"`
+	Height int32 `protobuf:"varint,10,opt,name=height,proto3" json:"height,omitempty"`
+	// thumbnail url
+	Thumbnail     string `protobuf:"bytes,11,opt,name=thumbnail,proto3" json:"thumbnail,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -3178,6 +3180,13 @@ func (x *ChannelAttachment) GetHeight() int32 {
 		return x.Height
 	}
 	return 0
+}
+
+func (x *ChannelAttachment) GetThumbnail() string {
+	if x != nil {
+		return x.Thumbnail
+	}
+	return ""
 }
 
 // channel attachment list
@@ -30057,7 +30066,7 @@ const file_api_proto_rawDesc = "" +
 	"\x10share_screen_ids\x18\x04 \x03(\tR\x0eshareScreenIds\x12\x19\n" +
 	"\bpeer_ids\x18\x05 \x03(\x05R\apeerIds\"c\n" +
 	"\x14VoiceChannelUserList\x12K\n" +
-	"\x13voice_channel_users\x18\x01 \x03(\v2\x1b.mezon.api.VoiceChannelUserR\x11voiceChannelUsers\"\xa2\x02\n" +
+	"\x13voice_channel_users\x18\x01 \x03(\v2\x1b.mezon.api.VoiceChannelUserR\x11voiceChannelUsers\"\xc0\x02\n" +
 	"\x11ChannelAttachment\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\x03R\x02id\x12\x1a\n" +
 	"\bfilename\x18\x02 \x01(\tR\bfilename\x12\x1a\n" +
@@ -30070,7 +30079,8 @@ const file_api_proto_rawDesc = "" +
 	"message_id\x18\b \x01(\x03R\tmessageId\x12\x14\n" +
 	"\x05width\x18\t \x01(\x05R\x05width\x12\x16\n" +
 	"\x06height\x18\n" +
-	" \x01(\x05R\x06height\"W\n" +
+	" \x01(\x05R\x06height\x12\x1c\n" +
+	"\tthumbnail\x18\v \x01(\tR\tthumbnail\"W\n" +
 	"\x15ChannelAttachmentList\x12>\n" +
 	"\vattachments\x18\x01 \x03(\v2\x1c.mezon.api.ChannelAttachmentR\vattachments\"\xa2\x02\n" +
 	"\fClanUserList\x12?\n" +
