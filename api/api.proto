@@ -4171,3 +4171,13 @@ message UpdateMyClanBadgesRequest {
   // Badges shown on the short profile, in display order (at most 5).
   repeated ClanBadgeRef profile_clan_badges = 2;
 }
+
+// The caller's quick reaction preference: body of Get/UpdateQuickReactionSetting and of the realtime sync event.
+message QuickReactionSetting {
+  // Required in an update. Unset in a read when the user has never saved a preference; clients then treat it as on.
+  google.protobuf.BoolValue enabled = 1;
+  // Zero for the default heart.
+  int64 emoji_id = 2;
+  // Empty for the default heart.
+  string emoji_shortname = 3;
+}
