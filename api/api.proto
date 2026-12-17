@@ -1169,6 +1169,7 @@ message LinkInviteUser {
   // expiry time
   uint32 expiry_time_seconds = 6;
   int64 id = 7;
+  string short_url = 8;
 }
 
 // Get clan profile.

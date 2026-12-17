@@ -6903,6 +6903,7 @@ type LinkInviteUser struct {
 	// expiry time
 	ExpiryTimeSeconds uint32 `protobuf:"varint,6,opt,name=expiry_time_seconds,json=expiryTimeSeconds,proto3" json:"expiry_time_seconds,omitempty"`
 	Id                int64  `protobuf:"varint,7,opt,name=id,proto3" json:"id,omitempty"`
+	ShortUrl          string `protobuf:"bytes,8,opt,name=short_url,json=shortUrl,proto3" json:"short_url,omitempty"`
 	unknownFields     protoimpl.UnknownFields
 	sizeCache         protoimpl.SizeCache
 }
@@ -6984,6 +6985,13 @@ func (x *LinkInviteUser) GetId() int64 {
 		return x.Id
 	}
 	return 0
+}
+
+func (x *LinkInviteUser) GetShortUrl() string {
+	if x != nil {
+		return x.ShortUrl
+	}
+	return ""
 }
 
 // Get clan profile.
@@ -30427,7 +30435,7 @@ const file_api_proto_rawDesc = "" +
 	"\x16JoinClanChannelRequest\x12\x17\n" +
 	"\aclan_id\x18\x01 \x01(\x03R\x06clanId\x12\x1d\n" +
 	"\n" +
-	"channel_id\x18\x02 \x01(\x03R\tchannelId\"\xf8\x01\n" +
+	"channel_id\x18\x02 \x01(\x03R\tchannelId\"\x95\x02\n" +
 	"\x0eLinkInviteUser\x12\x17\n" +
 	"\aclan_id\x18\x01 \x01(\x03R\x06clanId\x12\x1d\n" +
 	"\n" +
@@ -30438,7 +30446,8 @@ const file_api_proto_rawDesc = "" +
 	"inviteLink\x12.\n" +
 	"\x13create_time_seconds\x18\x05 \x01(\rR\x11createTimeSeconds\x12.\n" +
 	"\x13expiry_time_seconds\x18\x06 \x01(\rR\x11expiryTimeSeconds\x12\x0e\n" +
-	"\x02id\x18\a \x01(\x03R\x02id\"\x8a\x01\n" +
+	"\x02id\x18\a \x01(\x03R\x02id\x12\x1b\n" +
+	"\tshort_url\x18\b \x01(\tR\bshortUrl\"\x8a\x01\n" +
 	"\vClanProfile\x12\x17\n" +
 	"\auser_id\x18\x01 \x01(\x03R\x06userId\x12\x1b\n" +
 	"\tnick_name\x18\x02 \x01(\tR\bnickName\x12\x16\n" +
