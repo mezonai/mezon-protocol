@@ -4091,7 +4091,7 @@ message UserDecoration {
   int32 frame = 2;
   bool pro_plan = 3;
   google.protobuf.BoolValue show_pro_badge = 4;
-  // Clan badge shown next to the name in messages, in place of the Pro badge (unset = none). Show it only when ListClanBadges returns it.
+  // Clan badge shown next to the name (unset = none). Never set together with show_pro_badge. Show it only when ListClanBadges returns it, and nothing in its place otherwise.
   ClanBadgeRef clan_badge = 5;
   // Clan badges shown on the short profile, in display order (at most 5).
   repeated ClanBadgeRef profile_clan_badges = 6;
@@ -4108,10 +4108,16 @@ message UserDecorationList {
   repeated UserDecoration decorations = 1;
 }
 
-// Set the caller's avatar frame (-1..1000; a value above 0 needs Pro).
+// Set the caller's avatar frame and the badges the caller wears: everything in the request is saved, or nothing. The caller must be a member of every clan named here, and that clan must have Pro and own the badge.
 message UpdateUserDecorationRequest {
+  // -1..1000; a value above 0 needs Pro, unless it is the stored one.
   int32 frame = 1;
+  // Pro badge next to the name (unset = keep). True takes the clan badge off and is refused together with one.
   google.protobuf.BoolValue show_pro_badge = 2;
+  // Clan badge next to the name (unset = keep, zero ids = take it off). Choosing one turns show_pro_badge off.
+  ClanBadgeRef clan_badge = 3;
+  // Clan badges shown on the short profile, in display order (unset = keep, at most 5).
+  ClanBadgeRefList profile_clan_badges = 4;
 }
 
 // Toggle the privacy of a thread.
@@ -4168,10 +4174,17 @@ message UpdateClanBadgesRequest {
   repeated ClanBadge badges = 2;
 }
 
-// Replace the clan badges the caller wears. The caller must be a member of every clan, the clan must have Pro and own the badge.
-message UpdateMyClanBadgesRequest {
-  // Badge shown next to the name in messages (unset = none).
-  ClanBadgeRef clan_badge = 1;
-  // Badges shown on the short profile, in display order (at most 5).
-  repeated ClanBadgeRef profile_clan_badges = 2;
+// A list of worn clan badges that can be left out of a request: unset keeps the stored list, empty removes it.
+message ClanBadgeRefList {
+  repeated ClanBadgeRef refs = 1;
+}
+
+// The caller's quick reaction preference: body of Get/UpdateQuickReactionSetting and of the realtime sync event.
+message QuickReactionSetting {
+  // Required in an update. Unset in a read when the user has never saved a preference; clients then treat it as on.
+  google.protobuf.BoolValue enabled = 1;
+  // Zero for the default heart.
+  int64 emoji_id = 2;
+  // Empty for the default heart.
+  string emoji_shortname = 3;
 }

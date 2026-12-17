@@ -249,6 +249,8 @@ message Envelope {
     api.ClanBadgeSet clan_badges_updated_event = 111;
     // Event synced across a user's device sessions and persisted in Valkey for offline platforms
     OfflineConsumeEvent offline_consume_event = 112;
+    // The user's quick reaction preference changed (sent to the user's own sessions)
+    api.QuickReactionSetting quick_reaction_setting_event = 113;
   }
 }
 
