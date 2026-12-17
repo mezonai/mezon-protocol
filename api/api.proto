@@ -1142,6 +1142,7 @@ message InviteUserRes {
   bool is_community = 11;
   // True when clan join_mode requires owner approval and the request was added to join_pending.
   bool join_pending = 12;
+  string short_url = 13;
 }
 
 // Add link invite users to.
@@ -3321,6 +3322,7 @@ message GenerateMezonMeetResponse {
   string external_link = 3;
   int64 creator_id = 4;
   int64 event_id = 5;
+  string short_url = 6;
 }
 
 message CreateRoomChannelApps {
