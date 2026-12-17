@@ -501,6 +501,8 @@ message ChannelAttachment {
   int32 width = 9;
   // height
   int32 height = 10;
+  // thumbnail url
+  string thumbnail = 11;
 }
 
 // channel attachment list
