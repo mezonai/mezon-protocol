@@ -28659,7 +28659,7 @@ type UserDecoration struct {
 	Frame        int32                  `protobuf:"varint,2,opt,name=frame,proto3" json:"frame,omitempty"`
 	ProPlan      bool                   `protobuf:"varint,3,opt,name=pro_plan,json=proPlan,proto3" json:"pro_plan,omitempty"`
 	ShowProBadge *wrapperspb.BoolValue  `protobuf:"bytes,4,opt,name=show_pro_badge,json=showProBadge,proto3" json:"show_pro_badge,omitempty"`
-	// Clan badge shown next to the name in messages, in place of the Pro badge (unset = none). Show it only when ListClanBadges returns it.
+	// Clan badge shown next to the name (unset = none). Never set together with show_pro_badge. Show it only when ListClanBadges returns it, and nothing in its place otherwise.
 	ClanBadge *ClanBadgeRef `protobuf:"bytes,5,opt,name=clan_badge,json=clanBadge,proto3" json:"clan_badge,omitempty"`
 	// Clan badges shown on the short profile, in display order (at most 5).
 	ProfileClanBadges []*ClanBadgeRef `protobuf:"bytes,6,rep,name=profile_clan_badges,json=profileClanBadges,proto3" json:"profile_clan_badges,omitempty"`
@@ -28837,13 +28837,19 @@ func (x *UserDecorationList) GetDecorations() []*UserDecoration {
 	return nil
 }
 
-// Set the caller's avatar frame (-1..1000; a value above 0 needs Pro).
+// Set the caller's avatar frame and the badges the caller wears: everything in the request is saved, or nothing. The caller must be a member of every clan named here, and that clan must have Pro and own the badge.
 type UpdateUserDecorationRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Frame         int32                  `protobuf:"varint,1,opt,name=frame,proto3" json:"frame,omitempty"`
-	ShowProBadge  *wrapperspb.BoolValue  `protobuf:"bytes,2,opt,name=show_pro_badge,json=showProBadge,proto3" json:"show_pro_badge,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// -1..1000; a value above 0 needs Pro, unless it is the stored one.
+	Frame int32 `protobuf:"varint,1,opt,name=frame,proto3" json:"frame,omitempty"`
+	// Pro badge next to the name (unset = keep). True takes the clan badge off and is refused together with one.
+	ShowProBadge *wrapperspb.BoolValue `protobuf:"bytes,2,opt,name=show_pro_badge,json=showProBadge,proto3" json:"show_pro_badge,omitempty"`
+	// Clan badge next to the name (unset = keep, zero ids = take it off). Choosing one turns show_pro_badge off.
+	ClanBadge *ClanBadgeRef `protobuf:"bytes,3,opt,name=clan_badge,json=clanBadge,proto3" json:"clan_badge,omitempty"`
+	// Clan badges shown on the short profile, in display order (unset = keep, at most 5).
+	ProfileClanBadges *ClanBadgeRefList `protobuf:"bytes,4,opt,name=profile_clan_badges,json=profileClanBadges,proto3" json:"profile_clan_badges,omitempty"`
+	unknownFields     protoimpl.UnknownFields
+	sizeCache         protoimpl.SizeCache
 }
 
 func (x *UpdateUserDecorationRequest) Reset() {
@@ -28886,6 +28892,20 @@ func (x *UpdateUserDecorationRequest) GetFrame() int32 {
 func (x *UpdateUserDecorationRequest) GetShowProBadge() *wrapperspb.BoolValue {
 	if x != nil {
 		return x.ShowProBadge
+	}
+	return nil
+}
+
+func (x *UpdateUserDecorationRequest) GetClanBadge() *ClanBadgeRef {
+	if x != nil {
+		return x.ClanBadge
+	}
+	return nil
+}
+
+func (x *UpdateUserDecorationRequest) GetProfileClanBadges() *ClanBadgeRefList {
+	if x != nil {
+		return x.ProfileClanBadges
 	}
 	return nil
 }
@@ -29287,31 +29307,28 @@ func (x *UpdateClanBadgesRequest) GetBadges() []*ClanBadge {
 	return nil
 }
 
-// Replace the clan badges the caller wears. The caller must be a member of every clan, the clan must have Pro and own the badge.
-type UpdateMyClanBadgesRequest struct {
-	state protoimpl.MessageState `protogen:"open.v1"`
-	// Badge shown next to the name in messages (unset = none).
-	ClanBadge *ClanBadgeRef `protobuf:"bytes,1,opt,name=clan_badge,json=clanBadge,proto3" json:"clan_badge,omitempty"`
-	// Badges shown on the short profile, in display order (at most 5).
-	ProfileClanBadges []*ClanBadgeRef `protobuf:"bytes,2,rep,name=profile_clan_badges,json=profileClanBadges,proto3" json:"profile_clan_badges,omitempty"`
-	unknownFields     protoimpl.UnknownFields
-	sizeCache         protoimpl.SizeCache
+// A list of worn clan badges that can be left out of a request: unset keeps the stored list, empty removes it.
+type ClanBadgeRefList struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Refs          []*ClanBadgeRef        `protobuf:"bytes,1,rep,name=refs,proto3" json:"refs,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
-func (x *UpdateMyClanBadgesRequest) Reset() {
-	*x = UpdateMyClanBadgesRequest{}
+func (x *ClanBadgeRefList) Reset() {
+	*x = ClanBadgeRefList{}
 	mi := &file_api_proto_msgTypes[400]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
 
-func (x *UpdateMyClanBadgesRequest) String() string {
+func (x *ClanBadgeRefList) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*UpdateMyClanBadgesRequest) ProtoMessage() {}
+func (*ClanBadgeRefList) ProtoMessage() {}
 
-func (x *UpdateMyClanBadgesRequest) ProtoReflect() protoreflect.Message {
+func (x *ClanBadgeRefList) ProtoReflect() protoreflect.Message {
 	mi := &file_api_proto_msgTypes[400]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
@@ -29323,21 +29340,14 @@ func (x *UpdateMyClanBadgesRequest) ProtoReflect() protoreflect.Message {
 	return mi.MessageOf(x)
 }
 
-// Deprecated: Use UpdateMyClanBadgesRequest.ProtoReflect.Descriptor instead.
-func (*UpdateMyClanBadgesRequest) Descriptor() ([]byte, []int) {
+// Deprecated: Use ClanBadgeRefList.ProtoReflect.Descriptor instead.
+func (*ClanBadgeRefList) Descriptor() ([]byte, []int) {
 	return file_api_proto_rawDescGZIP(), []int{400}
 }
 
-func (x *UpdateMyClanBadgesRequest) GetClanBadge() *ClanBadgeRef {
+func (x *ClanBadgeRefList) GetRefs() []*ClanBadgeRef {
 	if x != nil {
-		return x.ClanBadge
-	}
-	return nil
-}
-
-func (x *UpdateMyClanBadgesRequest) GetProfileClanBadges() []*ClanBadgeRef {
-	if x != nil {
-		return x.ProfileClanBadges
+		return x.Refs
 	}
 	return nil
 }
@@ -32290,10 +32300,13 @@ const file_api_proto_rawDesc = "" +
 	"\buser_ids\x18\x01 \x03(\x03R\auserIds\x12\x17\n" +
 	"\aclan_id\x18\x02 \x01(\x03R\x06clanId\"Q\n" +
 	"\x12UserDecorationList\x12;\n" +
-	"\vdecorations\x18\x01 \x03(\v2\x19.mezon.api.UserDecorationR\vdecorations\"u\n" +
+	"\vdecorations\x18\x01 \x03(\v2\x19.mezon.api.UserDecorationR\vdecorations\"\xfa\x01\n" +
 	"\x1bUpdateUserDecorationRequest\x12\x14\n" +
 	"\x05frame\x18\x01 \x01(\x05R\x05frame\x12@\n" +
-	"\x0eshow_pro_badge\x18\x02 \x01(\v2\x1a.google.protobuf.BoolValueR\fshowProBadge\"\x9a\x01\n" +
+	"\x0eshow_pro_badge\x18\x02 \x01(\v2\x1a.google.protobuf.BoolValueR\fshowProBadge\x126\n" +
+	"\n" +
+	"clan_badge\x18\x03 \x01(\v2\x17.mezon.api.ClanBadgeRefR\tclanBadge\x12K\n" +
+	"\x13profile_clan_badges\x18\x04 \x01(\v2\x1b.mezon.api.ClanBadgeRefListR\x11profileClanBadges\"\x9a\x01\n" +
 	"\x1aChangeThreadPrivateRequest\x12\x17\n" +
 	"\aclan_id\x18\x01 \x01(\x03R\x06clanId\x12\x1d\n" +
 	"\n" +
@@ -32317,11 +32330,9 @@ const file_api_proto_rawDesc = "" +
 	"\x04sets\x18\x01 \x03(\v2\x17.mezon.api.ClanBadgeSetR\x04sets\"`\n" +
 	"\x17UpdateClanBadgesRequest\x12\x17\n" +
 	"\aclan_id\x18\x01 \x01(\x03R\x06clanId\x12,\n" +
-	"\x06badges\x18\x02 \x03(\v2\x14.mezon.api.ClanBadgeR\x06badges\"\x9c\x01\n" +
-	"\x19UpdateMyClanBadgesRequest\x126\n" +
-	"\n" +
-	"clan_badge\x18\x01 \x01(\v2\x17.mezon.api.ClanBadgeRefR\tclanBadge\x12G\n" +
-	"\x13profile_clan_badges\x18\x02 \x03(\v2\x17.mezon.api.ClanBadgeRefR\x11profileClanBadges\"\x90\x01\n" +
+	"\x06badges\x18\x02 \x03(\v2\x14.mezon.api.ClanBadgeR\x06badges\"?\n" +
+	"\x10ClanBadgeRefList\x12+\n" +
+	"\x04refs\x18\x01 \x03(\v2\x17.mezon.api.ClanBadgeRefR\x04refs\"\x90\x01\n" +
 	"\x14QuickReactionSetting\x124\n" +
 	"\aenabled\x18\x01 \x01(\v2\x1a.google.protobuf.BoolValueR\aenabled\x12\x19\n" +
 	"\bemoji_id\x18\x02 \x01(\x03R\aemojiId\x12'\n" +
@@ -32781,7 +32792,7 @@ var file_api_proto_goTypes = []any{
 	(*ListClanBadgesRequest)(nil),                  // 407: mezon.api.ListClanBadgesRequest
 	(*ClanBadgeSetList)(nil),                       // 408: mezon.api.ClanBadgeSetList
 	(*UpdateClanBadgesRequest)(nil),                // 409: mezon.api.UpdateClanBadgesRequest
-	(*UpdateMyClanBadgesRequest)(nil),              // 410: mezon.api.UpdateMyClanBadgesRequest
+	(*ClanBadgeRefList)(nil),                       // 410: mezon.api.ClanBadgeRefList
 	(*QuickReactionSetting)(nil),                   // 411: mezon.api.QuickReactionSetting
 	nil,                                            // 412: mezon.api.AccountRefresh.VarsEntry
 	nil,                                            // 413: mezon.api.SessionRefreshRequest.VarsEntry
@@ -32969,20 +32980,21 @@ var file_api_proto_depIdxs = []int32{
 	406, // 166: mezon.api.UserDecoration.profile_clan_badges:type_name -> mezon.api.ClanBadgeRef
 	399, // 167: mezon.api.UserDecorationList.decorations:type_name -> mezon.api.UserDecoration
 	425, // 168: mezon.api.UpdateUserDecorationRequest.show_pro_badge:type_name -> google.protobuf.BoolValue
-	404, // 169: mezon.api.ClanBadgeSet.badges:type_name -> mezon.api.ClanBadge
-	405, // 170: mezon.api.ClanBadgeSetList.sets:type_name -> mezon.api.ClanBadgeSet
-	404, // 171: mezon.api.UpdateClanBadgesRequest.badges:type_name -> mezon.api.ClanBadge
-	406, // 172: mezon.api.UpdateMyClanBadgesRequest.clan_badge:type_name -> mezon.api.ClanBadgeRef
-	406, // 173: mezon.api.UpdateMyClanBadgesRequest.profile_clan_badges:type_name -> mezon.api.ClanBadgeRef
-	425, // 174: mezon.api.QuickReactionSetting.enabled:type_name -> google.protobuf.BoolValue
-	69,  // 175: mezon.api.ClanUserList.ClanUser.user:type_name -> mezon.api.User
-	258, // 176: mezon.api.GetPubKeysResponse.UserPubKey.PK:type_name -> mezon.api.PubKey
-	60,  // 177: mezon.api.NotificationBatchRequest.NotificationsEntry.value:type_name -> mezon.api.NotificationList
-	178, // [178:178] is the sub-list for method output_type
-	178, // [178:178] is the sub-list for method input_type
-	178, // [178:178] is the sub-list for extension type_name
-	178, // [178:178] is the sub-list for extension extendee
-	0,   // [0:178] is the sub-list for field type_name
+	406, // 169: mezon.api.UpdateUserDecorationRequest.clan_badge:type_name -> mezon.api.ClanBadgeRef
+	410, // 170: mezon.api.UpdateUserDecorationRequest.profile_clan_badges:type_name -> mezon.api.ClanBadgeRefList
+	404, // 171: mezon.api.ClanBadgeSet.badges:type_name -> mezon.api.ClanBadge
+	405, // 172: mezon.api.ClanBadgeSetList.sets:type_name -> mezon.api.ClanBadgeSet
+	404, // 173: mezon.api.UpdateClanBadgesRequest.badges:type_name -> mezon.api.ClanBadge
+	406, // 174: mezon.api.ClanBadgeRefList.refs:type_name -> mezon.api.ClanBadgeRef
+	425, // 175: mezon.api.QuickReactionSetting.enabled:type_name -> google.protobuf.BoolValue
+	69,  // 176: mezon.api.ClanUserList.ClanUser.user:type_name -> mezon.api.User
+	258, // 177: mezon.api.GetPubKeysResponse.UserPubKey.PK:type_name -> mezon.api.PubKey
+	60,  // 178: mezon.api.NotificationBatchRequest.NotificationsEntry.value:type_name -> mezon.api.NotificationList
+	179, // [179:179] is the sub-list for method output_type
+	179, // [179:179] is the sub-list for method input_type
+	179, // [179:179] is the sub-list for extension type_name
+	179, // [179:179] is the sub-list for extension extendee
+	0,   // [0:179] is the sub-list for field type_name
 }
 
 func init() { file_api_proto_init() }
