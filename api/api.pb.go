@@ -615,6 +615,7 @@ type Account struct {
 	// Profile banner url
 	Banner        string `protobuf:"bytes,10,opt,name=banner,proto3" json:"banner,omitempty"`
 	ProPlan       bool   `protobuf:"varint,11,opt,name=pro_plan,json=proPlan,proto3" json:"pro_plan,omitempty"`
+	ShortUrl      string `protobuf:"bytes,12,opt,name=short_url,json=shortUrl,proto3" json:"short_url,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -724,6 +725,13 @@ func (x *Account) GetProPlan() bool {
 		return x.ProPlan
 	}
 	return false
+}
+
+func (x *Account) GetShortUrl() string {
+	if x != nil {
+		return x.ShortUrl
+	}
+	return ""
 }
 
 // Obtain a new authentication token using a refresh token.
@@ -29848,7 +29856,7 @@ var File_api_proto protoreflect.FileDescriptor
 
 const file_api_proto_rawDesc = "" +
 	"\n" +
-	"\tapi.proto\x12\tmezon.api\x1a\x1egoogle/protobuf/wrappers.proto\"\x84\x03\n" +
+	"\tapi.proto\x12\tmezon.api\x1a\x1egoogle/protobuf/wrappers.proto\"\xa1\x03\n" +
 	"\aAccount\x12#\n" +
 	"\x04user\x18\x01 \x01(\v2\x0f.mezon.api.UserR\x04user\x12\x14\n" +
 	"\x05email\x18\x02 \x01(\tR\x05email\x12\x17\n" +
@@ -29861,7 +29869,8 @@ const file_api_proto_rawDesc = "" +
 	"\x0fpassword_setted\x18\t \x01(\bR\x0epasswordSetted\x12\x16\n" +
 	"\x06banner\x18\n" +
 	" \x01(\tR\x06banner\x12\x19\n" +
-	"\bpro_plan\x18\v \x01(\bR\aproPlan\"\x98\x01\n" +
+	"\bpro_plan\x18\v \x01(\bR\aproPlan\x12\x1b\n" +
+	"\tshort_url\x18\f \x01(\tR\bshortUrl\"\x98\x01\n" +
 	"\x0eAccountRefresh\x12\x14\n" +
 	"\x05token\x18\x01 \x01(\tR\x05token\x127\n" +
 	"\x04vars\x18\x02 \x03(\v2#.mezon.api.AccountRefresh.VarsEntryR\x04vars\x1a7\n" +
