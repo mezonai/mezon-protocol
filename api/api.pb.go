@@ -6697,7 +6697,8 @@ type InviteUserRes struct {
 	CommunityBanner   string `protobuf:"bytes,10,opt,name=community_banner,json=communityBanner,proto3" json:"community_banner,omitempty"`
 	IsCommunity       bool   `protobuf:"varint,11,opt,name=is_community,json=isCommunity,proto3" json:"is_community,omitempty"`
 	// True when clan join_mode requires owner approval and the request was added to join_pending.
-	JoinPending   bool `protobuf:"varint,12,opt,name=join_pending,json=joinPending,proto3" json:"join_pending,omitempty"`
+	JoinPending   bool   `protobuf:"varint,12,opt,name=join_pending,json=joinPending,proto3" json:"join_pending,omitempty"`
+	ShortUrl      string `protobuf:"bytes,13,opt,name=short_url,json=shortUrl,proto3" json:"short_url,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -6814,6 +6815,13 @@ func (x *InviteUserRes) GetJoinPending() bool {
 		return x.JoinPending
 	}
 	return false
+}
+
+func (x *InviteUserRes) GetShortUrl() string {
+	if x != nil {
+		return x.ShortUrl
+	}
+	return ""
 }
 
 // Add link invite users to.
@@ -22084,6 +22092,7 @@ type GenerateMezonMeetResponse struct {
 	ExternalLink  string                 `protobuf:"bytes,3,opt,name=external_link,json=externalLink,proto3" json:"external_link,omitempty"`
 	CreatorId     int64                  `protobuf:"varint,4,opt,name=creator_id,json=creatorId,proto3" json:"creator_id,omitempty"`
 	EventId       int64                  `protobuf:"varint,5,opt,name=event_id,json=eventId,proto3" json:"event_id,omitempty"`
+	ShortUrl      string                 `protobuf:"bytes,6,opt,name=short_url,json=shortUrl,proto3" json:"short_url,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -22151,6 +22160,13 @@ func (x *GenerateMezonMeetResponse) GetEventId() int64 {
 		return x.EventId
 	}
 	return 0
+}
+
+func (x *GenerateMezonMeetResponse) GetShortUrl() string {
+	if x != nil {
+		return x.ShortUrl
+	}
+	return ""
 }
 
 type CreateRoomChannelApps struct {
@@ -30307,7 +30323,7 @@ const file_api_proto_rawDesc = "" +
 	"\vexpiry_time\x18\x03 \x01(\x05R\n" +
 	"expiryTime\"0\n" +
 	"\x11InviteUserRequest\x12\x1b\n" +
-	"\tinvite_id\x18\x01 \x01(\x03R\binviteId\"\xa3\x03\n" +
+	"\tinvite_id\x18\x01 \x01(\x03R\binviteId\"\xc0\x03\n" +
 	"\rInviteUserRes\x12\x17\n" +
 	"\aclan_id\x18\x01 \x01(\x03R\x06clanId\x12\x1d\n" +
 	"\n" +
@@ -30323,7 +30339,8 @@ const file_api_proto_rawDesc = "" +
 	"\x10community_banner\x18\n" +
 	" \x01(\tR\x0fcommunityBanner\x12!\n" +
 	"\fis_community\x18\v \x01(\bR\visCommunity\x12!\n" +
-	"\fjoin_pending\x18\f \x01(\bR\vjoinPending\"P\n" +
+	"\fjoin_pending\x18\f \x01(\bR\vjoinPending\x12\x1b\n" +
+	"\tshort_url\x18\r \x01(\tR\bshortUrl\"P\n" +
 	"\x16JoinClanChannelRequest\x12\x17\n" +
 	"\aclan_id\x18\x01 \x01(\x03R\x06clanId\x12\x1d\n" +
 	"\n" +
@@ -31609,14 +31626,15 @@ const file_api_proto_rawDesc = "" +
 	"\aclan_id\x18\x03 \x01(\x03R\x06clanId\"C\n" +
 	"\x19GenerateMeetTokenResponse\x12\x14\n" +
 	"\x05token\x18\x01 \x01(\tR\x05token\x12\x10\n" +
-	"\x03url\x18\x02 \x01(\tR\x03url\"\xb0\x01\n" +
+	"\x03url\x18\x02 \x01(\tR\x03url\"\xcd\x01\n" +
 	"\x19GenerateMezonMeetResponse\x12\x17\n" +
 	"\ameet_id\x18\x01 \x01(\x03R\x06meetId\x12\x1b\n" +
 	"\troom_name\x18\x02 \x01(\tR\broomName\x12#\n" +
 	"\rexternal_link\x18\x03 \x01(\tR\fexternalLink\x12\x1d\n" +
 	"\n" +
 	"creator_id\x18\x04 \x01(\x03R\tcreatorId\x12\x19\n" +
-	"\bevent_id\x18\x05 \x01(\x03R\aeventId\"S\n" +
+	"\bevent_id\x18\x05 \x01(\x03R\aeventId\x12\x1b\n" +
+	"\tshort_url\x18\x06 \x01(\tR\bshortUrl\"S\n" +
 	"\x15CreateRoomChannelApps\x12\x1d\n" +
 	"\n" +
 	"channel_id\x18\x01 \x01(\x03R\tchannelId\x12\x1b\n" +
