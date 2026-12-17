@@ -50,6 +50,7 @@ message Account {
   // Profile banner url
   string banner = 10;
   bool pro_plan = 11;
+  string short_url = 12;
 }
 
 // Obtain a new authentication token using a refresh token.
