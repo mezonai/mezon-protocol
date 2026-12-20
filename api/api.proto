@@ -3606,6 +3606,8 @@ message ListClanDiscover {
   int32 page_count = 3;
 }
 
+// An empty token with a non-zero guest_user_id means the guest waits for the event creator or co-host;
+// poll GetMeetJoinStatus with that guest_user_id.
 message GenerateMeetTokenExternalResponse {
   string token = 1;
   int64 guest_user_id = 2;
@@ -4059,17 +4061,21 @@ message VoiceJoinWaitingUser {
 }
 
 // Request to list users currently waiting to join a voice channel (active voice participants only).
+// For an external meet: channel_id = meet id, callable by the event creator and co-host only.
 message ListVoiceJoinWaitingRequest {
   int64 channel_id = 1;
 }
 
 // Response containing users currently waiting to join a voice channel.
+// For an external meet, VoiceJoinWaitingUser.user_id carries the guest_user_id.
 message ListVoiceJoinWaitingResponse {
   int64 channel_id = 1;
   repeated VoiceJoinWaitingUser users = 2;
 }
 
 // Request for an active voice participant to admit or reject a waiting user.
+// For an external meet: channel_id = meet id, user_id = guest_user_id, callable by the event creator and co-host only;
+// the guest reads its SFU token through GetMeetJoinStatus instead of VoiceJoinReviewedEvent.
 message ReviewVoiceJoinRequest {
   int64 channel_id = 1;
   int64 user_id = 2;
@@ -4082,6 +4088,21 @@ message ReviewVoiceJoinResponse {
   int64 channel_id = 1;
   int64 user_id = 2;
   bool approved = 3;
+}
+
+// Request from a guest of an external meet to read the state of its waiting entry.
+// token is the external meet link code; guest_user_id is the id returned by GenerateMeetTokenExternal with an empty token.
+message GetMeetJoinStatusRequest {
+  string token = 1;
+  int64 guest_user_id = 2;
+}
+
+// Status of the waiting entry: 0 = waiting, 1 = approved, 2 = declined, 3 = expired (or unknown).
+// token and url are set only with status 1, on the first read after approval.
+message GetMeetJoinStatusResponse {
+  int32 status = 1;
+  string token = 2;
+  string url = 3;
 }
 
 // A user's avatar decoration. frame: -1 hidden, 0 automatic (derived from the user id), n = frame n of the client catalog.
