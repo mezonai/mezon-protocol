@@ -28740,7 +28740,7 @@ func (x *GetMeetJoinStatusRequest) GetGuestUserId() int64 {
 }
 
 // Status of the waiting entry: 0 = waiting, 1 = approved, 2 = declined, 3 = expired (or unknown).
-// token and url are set only with status 1, on the first read after approval.
+// token and url are set only with status 1; an approved guest calls again to rejoin.
 type GetMeetJoinStatusResponse struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Status        int32                  `protobuf:"varint,1,opt,name=status,proto3" json:"status,omitempty"`

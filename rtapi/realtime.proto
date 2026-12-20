@@ -1649,14 +1649,6 @@ message VoiceJoinWaitingEvent {
   int32 action = 8;
 }
 
-// Internal: published by the gateway when a guest starts or stops waiting to join an external meet.
-// The realtime server delivers event to each of recipient_ids (the event creator and co-host).
-// For an external meet, event.channel_id is the meet id and event.user_id the guest_user_id.
-message MeetJoinWaitingNotify {
-  VoiceJoinWaitingEvent event = 1;
-  repeated int64 recipient_ids = 2;
-}
-
 // Sent to a waiting user (with token/url when approved) and to active voice participants (with empty token/url)
 // when a voice join waiting request is admitted or rejected.
 // For an external meet it goes to the event creator and co-host only, with channel_id = meet id and user_id = guest_user_id.
