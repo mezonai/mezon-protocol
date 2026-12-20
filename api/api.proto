@@ -4061,21 +4061,19 @@ message VoiceJoinWaitingUser {
 }
 
 // Request to list users currently waiting to join a voice channel (active voice participants only).
-// For an external meet: channel_id = meet id, callable by the event creator and co-host only.
+// For an external meet: channel_id = meet id.
 message ListVoiceJoinWaitingRequest {
   int64 channel_id = 1;
 }
 
 // Response containing users currently waiting to join a voice channel.
-// For an external meet, VoiceJoinWaitingUser.user_id carries the guest_user_id.
 message ListVoiceJoinWaitingResponse {
   int64 channel_id = 1;
   repeated VoiceJoinWaitingUser users = 2;
 }
 
 // Request for an active voice participant to admit or reject a waiting user.
-// For an external meet: channel_id = meet id, user_id = guest_user_id, callable by the event creator and co-host only;
-// the guest reads its SFU token through GetMeetJoinStatus instead of VoiceJoinReviewedEvent.
+// For an external meet: channel_id = meet id, user_id = guest_user_id.
 message ReviewVoiceJoinRequest {
   int64 channel_id = 1;
   int64 user_id = 2;
@@ -4090,8 +4088,6 @@ message ReviewVoiceJoinResponse {
   bool approved = 3;
 }
 
-// Request from a guest of an external meet to read the state of its waiting entry.
-// token is the external meet link code; guest_user_id is the id returned by GenerateMeetTokenExternal with an empty token.
 message GetMeetJoinStatusRequest {
   string token = 1;
   int64 guest_user_id = 2;

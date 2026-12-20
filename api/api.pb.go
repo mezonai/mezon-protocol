@@ -28465,7 +28465,7 @@ func (x *VoiceJoinWaitingUser) GetCreateTimeSeconds() int64 {
 }
 
 // Request to list users currently waiting to join a voice channel (active voice participants only).
-// For an external meet: channel_id = meet id, callable by the event creator and co-host only.
+// For an external meet: channel_id = meet id.
 type ListVoiceJoinWaitingRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	ChannelId     int64                  `protobuf:"varint,1,opt,name=channel_id,json=channelId,proto3" json:"channel_id,omitempty"`
@@ -28511,7 +28511,6 @@ func (x *ListVoiceJoinWaitingRequest) GetChannelId() int64 {
 }
 
 // Response containing users currently waiting to join a voice channel.
-// For an external meet, VoiceJoinWaitingUser.user_id carries the guest_user_id.
 type ListVoiceJoinWaitingResponse struct {
 	state         protoimpl.MessageState  `protogen:"open.v1"`
 	ChannelId     int64                   `protobuf:"varint,1,opt,name=channel_id,json=channelId,proto3" json:"channel_id,omitempty"`
@@ -28565,8 +28564,7 @@ func (x *ListVoiceJoinWaitingResponse) GetUsers() []*VoiceJoinWaitingUser {
 }
 
 // Request for an active voice participant to admit or reject a waiting user.
-// For an external meet: channel_id = meet id, user_id = guest_user_id, callable by the event creator and co-host only;
-// the guest reads its SFU token through GetMeetJoinStatus instead of VoiceJoinReviewedEvent.
+// For an external meet: channel_id = meet id, user_id = guest_user_id.
 type ReviewVoiceJoinRequest struct {
 	state     protoimpl.MessageState `protogen:"open.v1"`
 	ChannelId int64                  `protobuf:"varint,1,opt,name=channel_id,json=channelId,proto3" json:"channel_id,omitempty"`
@@ -28689,8 +28687,6 @@ func (x *ReviewVoiceJoinResponse) GetApproved() bool {
 	return false
 }
 
-// Request from a guest of an external meet to read the state of its waiting entry.
-// token is the external meet link code; guest_user_id is the id returned by GenerateMeetTokenExternal with an empty token.
 type GetMeetJoinStatusRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Token         string                 `protobuf:"bytes,1,opt,name=token,proto3" json:"token,omitempty"`
