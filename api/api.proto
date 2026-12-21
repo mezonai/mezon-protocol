@@ -4084,6 +4084,17 @@ message ReviewVoiceJoinResponse {
   bool approved = 3;
 }
 
+message GetMeetJoinStatusRequest {
+  string token = 1;
+  int64 guest_user_id = 2;
+}
+
+message GetMeetJoinStatusResponse {
+  int32 status = 1;
+  string token = 2;
+  string url = 3;
+}
+
 // A user's avatar decoration. frame: -1 hidden, 0 automatic (derived from the user id), n = frame n of the client catalog.
 // pro_plan: the user currently has Pro; clients draw the frame and the Pro badge only when it is set.
 message UserDecoration {
