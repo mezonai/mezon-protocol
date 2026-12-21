@@ -3995,10 +3995,13 @@ message SfuBreakoutMergeRequest {
 
 message DMSetting {
   bool only_friends_dm = 1;
+  bool allow_friend_search = 2;
 }
 
 message UpdateDMSettingRequest {
   bool only_friends_dm = 1;
+  // When set, only this setting is saved and only_friends_dm is ignored; old clients never send it.
+  google.protobuf.BoolValue allow_friend_search = 2;
 }
 
 // Success body is NoParams. Failures use status codes.

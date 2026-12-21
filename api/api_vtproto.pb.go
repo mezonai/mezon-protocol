@@ -24240,6 +24240,16 @@ func (m *DMSetting) MarshalToSizedBufferVT(dAtA []byte) (int, error) {
 		i -= len(m.unknownFields)
 		copy(dAtA[i:], m.unknownFields)
 	}
+	if m.AllowFriendSearch {
+		i--
+		if m.AllowFriendSearch {
+			dAtA[i] = 1
+		} else {
+			dAtA[i] = 0
+		}
+		i--
+		dAtA[i] = 0x10
+	}
 	if m.OnlyFriendsDm {
 		i--
 		if m.OnlyFriendsDm {
@@ -24282,6 +24292,16 @@ func (m *UpdateDMSettingRequest) MarshalToSizedBufferVT(dAtA []byte) (int, error
 	if m.unknownFields != nil {
 		i -= len(m.unknownFields)
 		copy(dAtA[i:], m.unknownFields)
+	}
+	if m.AllowFriendSearch != nil {
+		size, err := (*wrapperspb.BoolValue)(m.AllowFriendSearch).MarshalToSizedBufferVT(dAtA[:i])
+		if err != nil {
+			return 0, err
+		}
+		i -= size
+		i = protohelpers.EncodeVarint(dAtA, i, uint64(size))
+		i--
+		dAtA[i] = 0x12
 	}
 	if m.OnlyFriendsDm {
 		i--
@@ -35508,6 +35528,9 @@ func (m *DMSetting) SizeVT() (n int) {
 	if m.OnlyFriendsDm {
 		n += 2
 	}
+	if m.AllowFriendSearch {
+		n += 2
+	}
 	n += len(m.unknownFields)
 	return n
 }
@@ -35520,6 +35543,10 @@ func (m *UpdateDMSettingRequest) SizeVT() (n int) {
 	_ = l
 	if m.OnlyFriendsDm {
 		n += 2
+	}
+	if m.AllowFriendSearch != nil {
+		l = (*wrapperspb.BoolValue)(m.AllowFriendSearch).SizeVT()
+		n += 1 + l + protohelpers.SizeOfVarint(uint64(l))
 	}
 	n += len(m.unknownFields)
 	return n
@@ -99403,6 +99430,26 @@ func (m *DMSetting) UnmarshalVT(dAtA []byte) error {
 				}
 			}
 			m.OnlyFriendsDm = bool(v != 0)
+		case 2:
+			if wireType != 0 {
+				return fmt.Errorf("proto: wrong wireType = %d for field AllowFriendSearch", wireType)
+			}
+			var v int
+			for shift := uint(0); ; shift += 7 {
+				if shift >= 64 {
+					return protohelpers.ErrIntOverflow
+				}
+				if iNdEx >= l {
+					return io.ErrUnexpectedEOF
+				}
+				b := dAtA[iNdEx]
+				iNdEx++
+				v |= int(b&0x7F) << shift
+				if b < 0x80 {
+					break
+				}
+			}
+			m.AllowFriendSearch = bool(v != 0)
 		default:
 			iNdEx = preIndex
 			skippy, err := protohelpers.Skip(dAtA[iNdEx:])
@@ -99474,6 +99521,42 @@ func (m *UpdateDMSettingRequest) UnmarshalVT(dAtA []byte) error {
 				}
 			}
 			m.OnlyFriendsDm = bool(v != 0)
+		case 2:
+			if wireType != 2 {
+				return fmt.Errorf("proto: wrong wireType = %d for field AllowFriendSearch", wireType)
+			}
+			var msglen int
+			for shift := uint(0); ; shift += 7 {
+				if shift >= 64 {
+					return protohelpers.ErrIntOverflow
+				}
+				if iNdEx >= l {
+					return io.ErrUnexpectedEOF
+				}
+				b := dAtA[iNdEx]
+				iNdEx++
+				msglen |= int(b&0x7F) << shift
+				if b < 0x80 {
+					break
+				}
+			}
+			if msglen < 0 {
+				return protohelpers.ErrInvalidLength
+			}
+			postIndex := iNdEx + msglen
+			if postIndex < 0 {
+				return protohelpers.ErrInvalidLength
+			}
+			if postIndex > l {
+				return io.ErrUnexpectedEOF
+			}
+			if m.AllowFriendSearch == nil {
+				m.AllowFriendSearch = &wrapperspb1.BoolValue{}
+			}
+			if err := (*wrapperspb.BoolValue)(m.AllowFriendSearch).UnmarshalVT(dAtA[iNdEx:postIndex]); err != nil {
+				return err
+			}
+			iNdEx = postIndex
 		default:
 			iNdEx = preIndex
 			skippy, err := protohelpers.Skip(dAtA[iNdEx:])
