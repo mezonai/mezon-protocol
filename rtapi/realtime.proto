@@ -1637,7 +1637,6 @@ message FriendStateUpdated {
 }
 
 // Action for VoiceJoinWaitingEvent: 0 = waiting (added/refreshed), 1 = cancelled/removed
-// For an external meet: channel_id = meet id, user_id = guest_user_id, sent to the event creator and co-host.
 message VoiceJoinWaitingEvent {
   int64 clan_id = 1;
   int64 channel_id = 2;
@@ -1651,7 +1650,6 @@ message VoiceJoinWaitingEvent {
 
 // Sent to a waiting user (with token/url when approved) and to active voice participants (with empty token/url)
 // when a voice join waiting request is admitted or rejected.
-// For an external meet it goes to the event creator and co-host only, with channel_id = meet id and user_id = guest_user_id.
 message VoiceJoinReviewedEvent {
   int64 clan_id = 1;
   int64 channel_id = 2;

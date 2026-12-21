@@ -3606,8 +3606,6 @@ message ListClanDiscover {
   int32 page_count = 3;
 }
 
-// An empty token with a non-zero guest_user_id means the guest waits for the event creator or co-host;
-// poll GetMeetJoinStatus with that guest_user_id.
 message GenerateMeetTokenExternalResponse {
   string token = 1;
   int64 guest_user_id = 2;
@@ -4061,7 +4059,6 @@ message VoiceJoinWaitingUser {
 }
 
 // Request to list users currently waiting to join a voice channel (active voice participants only).
-// For an external meet: channel_id = meet id.
 message ListVoiceJoinWaitingRequest {
   int64 channel_id = 1;
 }
@@ -4073,7 +4070,6 @@ message ListVoiceJoinWaitingResponse {
 }
 
 // Request for an active voice participant to admit or reject a waiting user.
-// For an external meet: channel_id = meet id, user_id = guest_user_id.
 message ReviewVoiceJoinRequest {
   int64 channel_id = 1;
   int64 user_id = 2;
@@ -4093,8 +4089,6 @@ message GetMeetJoinStatusRequest {
   int64 guest_user_id = 2;
 }
 
-// Status of the waiting entry: 0 = waiting, 1 = approved, 2 = declined, 3 = expired (or unknown).
-// token and url are set only with status 1; an approved guest calls again to rejoin.
 message GetMeetJoinStatusResponse {
   int32 status = 1;
   string token = 2;
