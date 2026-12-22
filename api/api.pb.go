@@ -27953,8 +27953,7 @@ func (x *DMSetting) GetAllowFindMe() bool {
 type UpdateDMSettingRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	OnlyFriendsDm bool                   `protobuf:"varint,1,opt,name=only_friends_dm,json=onlyFriendsDm,proto3" json:"only_friends_dm,omitempty"`
-	// When set, only this setting is saved and only_friends_dm is ignored; old clients never send it.
-	AllowFindMe   *wrapperspb.BoolValue `protobuf:"bytes,2,opt,name=allow_find_me,json=allowFindMe,proto3" json:"allow_find_me,omitempty"`
+	AllowFindMe   *wrapperspb.BoolValue  `protobuf:"bytes,2,opt,name=allow_find_me,json=allowFindMe,proto3" json:"allow_find_me,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }

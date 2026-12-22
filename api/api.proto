@@ -4000,7 +4000,6 @@ message DMSetting {
 
 message UpdateDMSettingRequest {
   bool only_friends_dm = 1;
-  // When set, only this setting is saved and only_friends_dm is ignored; old clients never send it.
   google.protobuf.BoolValue allow_find_me = 2;
 }
 
