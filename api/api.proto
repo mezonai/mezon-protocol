@@ -1794,13 +1794,11 @@ message ListPermissionsRequest {
   int64 role_id = 1;
 }
 
-// List (and optionally filter) role-users.
 message ListRoleUsersRequest {
   int64 role_id = 1;
-  // Max number of records to return. Between 1 and 100.
   int32 limit = 2;
-  // An optional next page cursor.
-  string cursor = 3;
+  string cursor = 3 [deprecated = true];
+  int32 page = 4;
 }
 
 // List Permission Of User In The Clan.

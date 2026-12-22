@@ -11203,14 +11203,13 @@ func (x *ListPermissionsRequest) GetRoleId() int64 {
 	return 0
 }
 
-// List (and optionally filter) role-users.
 type ListRoleUsersRequest struct {
 	state  protoimpl.MessageState `protogen:"open.v1"`
 	RoleId int64                  `protobuf:"varint,1,opt,name=role_id,json=roleId,proto3" json:"role_id,omitempty"`
-	// Max number of records to return. Between 1 and 100.
-	Limit int32 `protobuf:"varint,2,opt,name=limit,proto3" json:"limit,omitempty"`
-	// An optional next page cursor.
+	Limit  int32                  `protobuf:"varint,2,opt,name=limit,proto3" json:"limit,omitempty"`
+	// Deprecated: Marked as deprecated in api.proto.
 	Cursor        string `protobuf:"bytes,3,opt,name=cursor,proto3" json:"cursor,omitempty"`
+	Page          int32  `protobuf:"varint,4,opt,name=page,proto3" json:"page,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -11259,11 +11258,19 @@ func (x *ListRoleUsersRequest) GetLimit() int32 {
 	return 0
 }
 
+// Deprecated: Marked as deprecated in api.proto.
 func (x *ListRoleUsersRequest) GetCursor() string {
 	if x != nil {
 		return x.Cursor
 	}
 	return ""
+}
+
+func (x *ListRoleUsersRequest) GetPage() int32 {
+	if x != nil {
+		return x.Page
+	}
+	return 0
 }
 
 // List Permission Of User In The Clan.
@@ -30911,11 +30918,12 @@ const file_api_proto_rawDesc = "" +
 	"\vpermissions\x18\x01 \x03(\v2\x15.mezon.api.PermissionR\vpermissions\x120\n" +
 	"\x14max_level_permission\x18\x02 \x01(\x05R\x12maxLevelPermission\"1\n" +
 	"\x16ListPermissionsRequest\x12\x17\n" +
-	"\arole_id\x18\x01 \x01(\x03R\x06roleId\"]\n" +
+	"\arole_id\x18\x01 \x01(\x03R\x06roleId\"u\n" +
 	"\x14ListRoleUsersRequest\x12\x17\n" +
 	"\arole_id\x18\x01 \x01(\x03R\x06roleId\x12\x14\n" +
-	"\x05limit\x18\x02 \x01(\x05R\x05limit\x12\x16\n" +
-	"\x06cursor\x18\x03 \x01(\tR\x06cursor\"V\n" +
+	"\x05limit\x18\x02 \x01(\x05R\x05limit\x12\x1a\n" +
+	"\x06cursor\x18\x03 \x01(\tB\x02\x18\x01R\x06cursor\x12\x12\n" +
+	"\x04page\x18\x04 \x01(\x05R\x04page\"V\n" +
 	"\x1cListPermissionOfUsersRequest\x12\x17\n" +
 	"\aclan_id\x18\x01 \x01(\x03R\x06clanId\x12\x1d\n" +
 	"\n" +
