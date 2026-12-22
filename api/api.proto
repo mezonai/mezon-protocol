@@ -3995,10 +3995,12 @@ message SfuBreakoutMergeRequest {
 
 message DMSetting {
   bool only_friends_dm = 1;
+  bool allow_find_me = 2;
 }
 
 message UpdateDMSettingRequest {
   bool only_friends_dm = 1;
+  google.protobuf.BoolValue allow_find_me = 2;
 }
 
 // Success body is NoParams. Failures use status codes.

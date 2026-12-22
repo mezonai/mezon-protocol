@@ -27901,6 +27901,7 @@ func (x *SfuBreakoutMergeRequest) GetTargetId() int64 {
 type DMSetting struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	OnlyFriendsDm bool                   `protobuf:"varint,1,opt,name=only_friends_dm,json=onlyFriendsDm,proto3" json:"only_friends_dm,omitempty"`
+	AllowFindMe   bool                   `protobuf:"varint,2,opt,name=allow_find_me,json=allowFindMe,proto3" json:"allow_find_me,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -27942,9 +27943,17 @@ func (x *DMSetting) GetOnlyFriendsDm() bool {
 	return false
 }
 
+func (x *DMSetting) GetAllowFindMe() bool {
+	if x != nil {
+		return x.AllowFindMe
+	}
+	return false
+}
+
 type UpdateDMSettingRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	OnlyFriendsDm bool                   `protobuf:"varint,1,opt,name=only_friends_dm,json=onlyFriendsDm,proto3" json:"only_friends_dm,omitempty"`
+	AllowFindMe   *wrapperspb.BoolValue  `protobuf:"bytes,2,opt,name=allow_find_me,json=allowFindMe,proto3" json:"allow_find_me,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -27984,6 +27993,13 @@ func (x *UpdateDMSettingRequest) GetOnlyFriendsDm() bool {
 		return x.OnlyFriendsDm
 	}
 	return false
+}
+
+func (x *UpdateDMSettingRequest) GetAllowFindMe() *wrapperspb.BoolValue {
+	if x != nil {
+		return x.AllowFindMe
+	}
+	return nil
 }
 
 // Success body is NoParams. Failures use status codes.
@@ -32379,11 +32395,13 @@ const file_api_proto_rawDesc = "" +
 	"\x0fbreak_rule_type\x18\x03 \x01(\x05R\rbreakRuleType\x12(\n" +
 	"\x10list_child_rooms\x18\x04 \x03(\x03R\x0elistChildRooms\"6\n" +
 	"\x17SfuBreakoutMergeRequest\x12\x1b\n" +
-	"\ttarget_id\x18\x01 \x01(\x03R\btargetId\"3\n" +
+	"\ttarget_id\x18\x01 \x01(\x03R\btargetId\"W\n" +
 	"\tDMSetting\x12&\n" +
-	"\x0fonly_friends_dm\x18\x01 \x01(\bR\ronlyFriendsDm\"@\n" +
+	"\x0fonly_friends_dm\x18\x01 \x01(\bR\ronlyFriendsDm\x12\"\n" +
+	"\rallow_find_me\x18\x02 \x01(\bR\vallowFindMe\"\x80\x01\n" +
 	"\x16UpdateDMSettingRequest\x12&\n" +
-	"\x0fonly_friends_dm\x18\x01 \x01(\bR\ronlyFriendsDm\"I\n" +
+	"\x0fonly_friends_dm\x18\x01 \x01(\bR\ronlyFriendsDm\x12>\n" +
+	"\rallow_find_me\x18\x02 \x01(\v2\x1a.google.protobuf.BoolValueR\vallowFindMe\"I\n" +
 	"\x1aRedeemProPlanCouponRequest\x12\x12\n" +
 	"\x04code\x18\x01 \x01(\tR\x04code\x12\x17\n" +
 	"\aclan_id\x18\x02 \x01(\x03R\x06clanId\"_\n" +
@@ -33131,28 +33149,29 @@ var file_api_proto_depIdxs = []int32{
 	371, // 159: mezon.api.SearchMentionUsersResponse.users:type_name -> mezon.api.MentionUser
 	5,   // 160: mezon.api.SetOverrideEveryoneChannelRequest.exclude_type:type_name -> mezon.api.EveryoneChannelExcludeType
 	382, // 161: mezon.api.SfuBreakoutRoomRequest.list_participants:type_name -> mezon.api.SfuBreakoutParticipant
-	390, // 162: mezon.api.ListJoinPendingResponse.items:type_name -> mezon.api.JoinPendingItem
-	394, // 163: mezon.api.ListVoiceJoinWaitingResponse.users:type_name -> mezon.api.VoiceJoinWaitingUser
-	427, // 164: mezon.api.UserDecoration.show_pro_badge:type_name -> google.protobuf.BoolValue
-	408, // 165: mezon.api.UserDecoration.clan_badge:type_name -> mezon.api.ClanBadgeRef
-	408, // 166: mezon.api.UserDecoration.profile_clan_badges:type_name -> mezon.api.ClanBadgeRef
-	401, // 167: mezon.api.UserDecorationList.decorations:type_name -> mezon.api.UserDecoration
-	427, // 168: mezon.api.UpdateUserDecorationRequest.show_pro_badge:type_name -> google.protobuf.BoolValue
-	408, // 169: mezon.api.UpdateUserDecorationRequest.clan_badge:type_name -> mezon.api.ClanBadgeRef
-	412, // 170: mezon.api.UpdateUserDecorationRequest.profile_clan_badges:type_name -> mezon.api.ClanBadgeRefList
-	406, // 171: mezon.api.ClanBadgeSet.badges:type_name -> mezon.api.ClanBadge
-	407, // 172: mezon.api.ClanBadgeSetList.sets:type_name -> mezon.api.ClanBadgeSet
-	406, // 173: mezon.api.UpdateClanBadgesRequest.badges:type_name -> mezon.api.ClanBadge
-	408, // 174: mezon.api.ClanBadgeRefList.refs:type_name -> mezon.api.ClanBadgeRef
-	427, // 175: mezon.api.QuickReactionSetting.enabled:type_name -> google.protobuf.BoolValue
-	69,  // 176: mezon.api.ClanUserList.ClanUser.user:type_name -> mezon.api.User
-	258, // 177: mezon.api.GetPubKeysResponse.UserPubKey.PK:type_name -> mezon.api.PubKey
-	60,  // 178: mezon.api.NotificationBatchRequest.NotificationsEntry.value:type_name -> mezon.api.NotificationList
-	179, // [179:179] is the sub-list for method output_type
-	179, // [179:179] is the sub-list for method input_type
-	179, // [179:179] is the sub-list for extension type_name
-	179, // [179:179] is the sub-list for extension extendee
-	0,   // [0:179] is the sub-list for field type_name
+	427, // 162: mezon.api.UpdateDMSettingRequest.allow_find_me:type_name -> google.protobuf.BoolValue
+	390, // 163: mezon.api.ListJoinPendingResponse.items:type_name -> mezon.api.JoinPendingItem
+	394, // 164: mezon.api.ListVoiceJoinWaitingResponse.users:type_name -> mezon.api.VoiceJoinWaitingUser
+	427, // 165: mezon.api.UserDecoration.show_pro_badge:type_name -> google.protobuf.BoolValue
+	408, // 166: mezon.api.UserDecoration.clan_badge:type_name -> mezon.api.ClanBadgeRef
+	408, // 167: mezon.api.UserDecoration.profile_clan_badges:type_name -> mezon.api.ClanBadgeRef
+	401, // 168: mezon.api.UserDecorationList.decorations:type_name -> mezon.api.UserDecoration
+	427, // 169: mezon.api.UpdateUserDecorationRequest.show_pro_badge:type_name -> google.protobuf.BoolValue
+	408, // 170: mezon.api.UpdateUserDecorationRequest.clan_badge:type_name -> mezon.api.ClanBadgeRef
+	412, // 171: mezon.api.UpdateUserDecorationRequest.profile_clan_badges:type_name -> mezon.api.ClanBadgeRefList
+	406, // 172: mezon.api.ClanBadgeSet.badges:type_name -> mezon.api.ClanBadge
+	407, // 173: mezon.api.ClanBadgeSetList.sets:type_name -> mezon.api.ClanBadgeSet
+	406, // 174: mezon.api.UpdateClanBadgesRequest.badges:type_name -> mezon.api.ClanBadge
+	408, // 175: mezon.api.ClanBadgeRefList.refs:type_name -> mezon.api.ClanBadgeRef
+	427, // 176: mezon.api.QuickReactionSetting.enabled:type_name -> google.protobuf.BoolValue
+	69,  // 177: mezon.api.ClanUserList.ClanUser.user:type_name -> mezon.api.User
+	258, // 178: mezon.api.GetPubKeysResponse.UserPubKey.PK:type_name -> mezon.api.PubKey
+	60,  // 179: mezon.api.NotificationBatchRequest.NotificationsEntry.value:type_name -> mezon.api.NotificationList
+	180, // [180:180] is the sub-list for method output_type
+	180, // [180:180] is the sub-list for method input_type
+	180, // [180:180] is the sub-list for extension type_name
+	180, // [180:180] is the sub-list for extension extendee
+	0,   // [0:180] is the sub-list for field type_name
 }
 
 func init() { file_api_proto_init() }
