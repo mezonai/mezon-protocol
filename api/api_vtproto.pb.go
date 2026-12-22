@@ -24240,9 +24240,9 @@ func (m *DMSetting) MarshalToSizedBufferVT(dAtA []byte) (int, error) {
 		i -= len(m.unknownFields)
 		copy(dAtA[i:], m.unknownFields)
 	}
-	if m.AllowFriendSearch {
+	if m.AllowFindMe {
 		i--
-		if m.AllowFriendSearch {
+		if m.AllowFindMe {
 			dAtA[i] = 1
 		} else {
 			dAtA[i] = 0
@@ -24293,8 +24293,8 @@ func (m *UpdateDMSettingRequest) MarshalToSizedBufferVT(dAtA []byte) (int, error
 		i -= len(m.unknownFields)
 		copy(dAtA[i:], m.unknownFields)
 	}
-	if m.AllowFriendSearch != nil {
-		size, err := (*wrapperspb.BoolValue)(m.AllowFriendSearch).MarshalToSizedBufferVT(dAtA[:i])
+	if m.AllowFindMe != nil {
+		size, err := (*wrapperspb.BoolValue)(m.AllowFindMe).MarshalToSizedBufferVT(dAtA[:i])
 		if err != nil {
 			return 0, err
 		}
@@ -35528,7 +35528,7 @@ func (m *DMSetting) SizeVT() (n int) {
 	if m.OnlyFriendsDm {
 		n += 2
 	}
-	if m.AllowFriendSearch {
+	if m.AllowFindMe {
 		n += 2
 	}
 	n += len(m.unknownFields)
@@ -35544,8 +35544,8 @@ func (m *UpdateDMSettingRequest) SizeVT() (n int) {
 	if m.OnlyFriendsDm {
 		n += 2
 	}
-	if m.AllowFriendSearch != nil {
-		l = (*wrapperspb.BoolValue)(m.AllowFriendSearch).SizeVT()
+	if m.AllowFindMe != nil {
+		l = (*wrapperspb.BoolValue)(m.AllowFindMe).SizeVT()
 		n += 1 + l + protohelpers.SizeOfVarint(uint64(l))
 	}
 	n += len(m.unknownFields)
@@ -99432,7 +99432,7 @@ func (m *DMSetting) UnmarshalVT(dAtA []byte) error {
 			m.OnlyFriendsDm = bool(v != 0)
 		case 2:
 			if wireType != 0 {
-				return fmt.Errorf("proto: wrong wireType = %d for field AllowFriendSearch", wireType)
+				return fmt.Errorf("proto: wrong wireType = %d for field AllowFindMe", wireType)
 			}
 			var v int
 			for shift := uint(0); ; shift += 7 {
@@ -99449,7 +99449,7 @@ func (m *DMSetting) UnmarshalVT(dAtA []byte) error {
 					break
 				}
 			}
-			m.AllowFriendSearch = bool(v != 0)
+			m.AllowFindMe = bool(v != 0)
 		default:
 			iNdEx = preIndex
 			skippy, err := protohelpers.Skip(dAtA[iNdEx:])
@@ -99523,7 +99523,7 @@ func (m *UpdateDMSettingRequest) UnmarshalVT(dAtA []byte) error {
 			m.OnlyFriendsDm = bool(v != 0)
 		case 2:
 			if wireType != 2 {
-				return fmt.Errorf("proto: wrong wireType = %d for field AllowFriendSearch", wireType)
+				return fmt.Errorf("proto: wrong wireType = %d for field AllowFindMe", wireType)
 			}
 			var msglen int
 			for shift := uint(0); ; shift += 7 {
@@ -99550,10 +99550,10 @@ func (m *UpdateDMSettingRequest) UnmarshalVT(dAtA []byte) error {
 			if postIndex > l {
 				return io.ErrUnexpectedEOF
 			}
-			if m.AllowFriendSearch == nil {
-				m.AllowFriendSearch = &wrapperspb1.BoolValue{}
+			if m.AllowFindMe == nil {
+				m.AllowFindMe = &wrapperspb1.BoolValue{}
 			}
-			if err := (*wrapperspb.BoolValue)(m.AllowFriendSearch).UnmarshalVT(dAtA[iNdEx:postIndex]); err != nil {
+			if err := (*wrapperspb.BoolValue)(m.AllowFindMe).UnmarshalVT(dAtA[iNdEx:postIndex]); err != nil {
 				return err
 			}
 			iNdEx = postIndex

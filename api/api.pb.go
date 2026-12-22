@@ -27899,11 +27899,11 @@ func (x *SfuBreakoutMergeRequest) GetTargetId() int64 {
 }
 
 type DMSetting struct {
-	state             protoimpl.MessageState `protogen:"open.v1"`
-	OnlyFriendsDm     bool                   `protobuf:"varint,1,opt,name=only_friends_dm,json=onlyFriendsDm,proto3" json:"only_friends_dm,omitempty"`
-	AllowFriendSearch bool                   `protobuf:"varint,2,opt,name=allow_friend_search,json=allowFriendSearch,proto3" json:"allow_friend_search,omitempty"`
-	unknownFields     protoimpl.UnknownFields
-	sizeCache         protoimpl.SizeCache
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	OnlyFriendsDm bool                   `protobuf:"varint,1,opt,name=only_friends_dm,json=onlyFriendsDm,proto3" json:"only_friends_dm,omitempty"`
+	AllowFindMe   bool                   `protobuf:"varint,2,opt,name=allow_find_me,json=allowFindMe,proto3" json:"allow_find_me,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *DMSetting) Reset() {
@@ -27943,9 +27943,9 @@ func (x *DMSetting) GetOnlyFriendsDm() bool {
 	return false
 }
 
-func (x *DMSetting) GetAllowFriendSearch() bool {
+func (x *DMSetting) GetAllowFindMe() bool {
 	if x != nil {
-		return x.AllowFriendSearch
+		return x.AllowFindMe
 	}
 	return false
 }
@@ -27954,9 +27954,9 @@ type UpdateDMSettingRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	OnlyFriendsDm bool                   `protobuf:"varint,1,opt,name=only_friends_dm,json=onlyFriendsDm,proto3" json:"only_friends_dm,omitempty"`
 	// When set, only this setting is saved and only_friends_dm is ignored; old clients never send it.
-	AllowFriendSearch *wrapperspb.BoolValue `protobuf:"bytes,2,opt,name=allow_friend_search,json=allowFriendSearch,proto3" json:"allow_friend_search,omitempty"`
-	unknownFields     protoimpl.UnknownFields
-	sizeCache         protoimpl.SizeCache
+	AllowFindMe   *wrapperspb.BoolValue `protobuf:"bytes,2,opt,name=allow_find_me,json=allowFindMe,proto3" json:"allow_find_me,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *UpdateDMSettingRequest) Reset() {
@@ -27996,9 +27996,9 @@ func (x *UpdateDMSettingRequest) GetOnlyFriendsDm() bool {
 	return false
 }
 
-func (x *UpdateDMSettingRequest) GetAllowFriendSearch() *wrapperspb.BoolValue {
+func (x *UpdateDMSettingRequest) GetAllowFindMe() *wrapperspb.BoolValue {
 	if x != nil {
-		return x.AllowFriendSearch
+		return x.AllowFindMe
 	}
 	return nil
 }
@@ -32396,13 +32396,13 @@ const file_api_proto_rawDesc = "" +
 	"\x0fbreak_rule_type\x18\x03 \x01(\x05R\rbreakRuleType\x12(\n" +
 	"\x10list_child_rooms\x18\x04 \x03(\x03R\x0elistChildRooms\"6\n" +
 	"\x17SfuBreakoutMergeRequest\x12\x1b\n" +
-	"\ttarget_id\x18\x01 \x01(\x03R\btargetId\"c\n" +
+	"\ttarget_id\x18\x01 \x01(\x03R\btargetId\"W\n" +
 	"\tDMSetting\x12&\n" +
-	"\x0fonly_friends_dm\x18\x01 \x01(\bR\ronlyFriendsDm\x12.\n" +
-	"\x13allow_friend_search\x18\x02 \x01(\bR\x11allowFriendSearch\"\x8c\x01\n" +
+	"\x0fonly_friends_dm\x18\x01 \x01(\bR\ronlyFriendsDm\x12\"\n" +
+	"\rallow_find_me\x18\x02 \x01(\bR\vallowFindMe\"\x80\x01\n" +
 	"\x16UpdateDMSettingRequest\x12&\n" +
-	"\x0fonly_friends_dm\x18\x01 \x01(\bR\ronlyFriendsDm\x12J\n" +
-	"\x13allow_friend_search\x18\x02 \x01(\v2\x1a.google.protobuf.BoolValueR\x11allowFriendSearch\"I\n" +
+	"\x0fonly_friends_dm\x18\x01 \x01(\bR\ronlyFriendsDm\x12>\n" +
+	"\rallow_find_me\x18\x02 \x01(\v2\x1a.google.protobuf.BoolValueR\vallowFindMe\"I\n" +
 	"\x1aRedeemProPlanCouponRequest\x12\x12\n" +
 	"\x04code\x18\x01 \x01(\tR\x04code\x12\x17\n" +
 	"\aclan_id\x18\x02 \x01(\x03R\x06clanId\"_\n" +
@@ -33150,7 +33150,7 @@ var file_api_proto_depIdxs = []int32{
 	371, // 159: mezon.api.SearchMentionUsersResponse.users:type_name -> mezon.api.MentionUser
 	5,   // 160: mezon.api.SetOverrideEveryoneChannelRequest.exclude_type:type_name -> mezon.api.EveryoneChannelExcludeType
 	382, // 161: mezon.api.SfuBreakoutRoomRequest.list_participants:type_name -> mezon.api.SfuBreakoutParticipant
-	427, // 162: mezon.api.UpdateDMSettingRequest.allow_friend_search:type_name -> google.protobuf.BoolValue
+	427, // 162: mezon.api.UpdateDMSettingRequest.allow_find_me:type_name -> google.protobuf.BoolValue
 	390, // 163: mezon.api.ListJoinPendingResponse.items:type_name -> mezon.api.JoinPendingItem
 	394, // 164: mezon.api.ListVoiceJoinWaitingResponse.users:type_name -> mezon.api.VoiceJoinWaitingUser
 	427, // 165: mezon.api.UserDecoration.show_pro_badge:type_name -> google.protobuf.BoolValue
