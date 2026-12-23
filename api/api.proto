@@ -652,6 +652,8 @@ message ListChannelAttachmentRequest {
 message ListClanUsersRequest {
   // The clan ID to list from.
   int64 clan_id = 1;
+  int32 page = 2;
+  int32 limit = 3;
 }
 
 // List clan members' custom status strings (user_status) by clan.
