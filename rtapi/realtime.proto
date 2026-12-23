@@ -1363,6 +1363,8 @@ message UserProfileRedis {
   bool is_bot = 13;
   // for call DM iOS
   string voip_token = 14;
+  reserved 15 to 17;
+  google.protobuf.BoolValue allow_find_me = 18;
 }
 
 message FCMTokens {
