@@ -8286,17 +8286,17 @@ func (m *UserProfileRedis) MarshalToSizedBufferVT(dAtA []byte) (int, error) {
 		i -= len(m.unknownFields)
 		copy(dAtA[i:], m.unknownFields)
 	}
-	if m.AllowFindMe != nil {
-		size, err := (*wrapperspb.BoolValue)(m.AllowFindMe).MarshalToSizedBufferVT(dAtA[:i])
-		if err != nil {
-			return 0, err
+	if m.PreventShowFr {
+		i--
+		if m.PreventShowFr {
+			dAtA[i] = 1
+		} else {
+			dAtA[i] = 0
 		}
-		i -= size
-		i = protohelpers.EncodeVarint(dAtA, i, uint64(size))
 		i--
 		dAtA[i] = 0x1
 		i--
-		dAtA[i] = 0x92
+		dAtA[i] = 0x90
 	}
 	if len(m.VoipToken) > 0 {
 		i -= len(m.VoipToken)
@@ -14814,9 +14814,8 @@ func (m *UserProfileRedis) SizeVT() (n int) {
 	if l > 0 {
 		n += 1 + l + protohelpers.SizeOfVarint(uint64(l))
 	}
-	if m.AllowFindMe != nil {
-		l = (*wrapperspb.BoolValue)(m.AllowFindMe).SizeVT()
-		n += 2 + l + protohelpers.SizeOfVarint(uint64(l))
+	if m.PreventShowFr {
+		n += 3
 	}
 	n += len(m.unknownFields)
 	return n
@@ -36487,10 +36486,10 @@ func (m *UserProfileRedis) UnmarshalVT(dAtA []byte) error {
 			m.VoipToken = string(dAtA[iNdEx:postIndex])
 			iNdEx = postIndex
 		case 18:
-			if wireType != 2 {
-				return fmt.Errorf("proto: wrong wireType = %d for field AllowFindMe", wireType)
+			if wireType != 0 {
+				return fmt.Errorf("proto: wrong wireType = %d for field PreventShowFr", wireType)
 			}
-			var msglen int
+			var v int
 			for shift := uint(0); ; shift += 7 {
 				if shift >= 64 {
 					return protohelpers.ErrIntOverflow
@@ -36500,28 +36499,12 @@ func (m *UserProfileRedis) UnmarshalVT(dAtA []byte) error {
 				}
 				b := dAtA[iNdEx]
 				iNdEx++
-				msglen |= int(b&0x7F) << shift
+				v |= int(b&0x7F) << shift
 				if b < 0x80 {
 					break
 				}
 			}
-			if msglen < 0 {
-				return protohelpers.ErrInvalidLength
-			}
-			postIndex := iNdEx + msglen
-			if postIndex < 0 {
-				return protohelpers.ErrInvalidLength
-			}
-			if postIndex > l {
-				return io.ErrUnexpectedEOF
-			}
-			if m.AllowFindMe == nil {
-				m.AllowFindMe = &wrapperspb1.BoolValue{}
-			}
-			if err := (*wrapperspb.BoolValue)(m.AllowFindMe).UnmarshalVT(dAtA[iNdEx:postIndex]); err != nil {
-				return err
-			}
-			iNdEx = postIndex
+			m.PreventShowFr = bool(v != 0)
 		default:
 			iNdEx = preIndex
 			skippy, err := protohelpers.Skip(dAtA[iNdEx:])
