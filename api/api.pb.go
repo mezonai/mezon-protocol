@@ -3971,6 +3971,8 @@ type ListClanUsersRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// The clan ID to list from.
 	ClanId        int64 `protobuf:"varint,1,opt,name=clan_id,json=clanId,proto3" json:"clan_id,omitempty"`
+	Page          int32 `protobuf:"varint,2,opt,name=page,proto3" json:"page,omitempty"`
+	Limit         int32 `protobuf:"varint,3,opt,name=limit,proto3" json:"limit,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -4008,6 +4010,20 @@ func (*ListClanUsersRequest) Descriptor() ([]byte, []int) {
 func (x *ListClanUsersRequest) GetClanId() int64 {
 	if x != nil {
 		return x.ClanId
+	}
+	return 0
+}
+
+func (x *ListClanUsersRequest) GetPage() int32 {
+	if x != nil {
+		return x.Page
+	}
+	return 0
+}
+
+func (x *ListClanUsersRequest) GetLimit() int32 {
+	if x != nil {
+		return x.Limit
 	}
 	return 0
 }
@@ -30308,9 +30324,11 @@ const file_api_proto_rawDesc = "" +
 	"\x05state\x18\x05 \x01(\x05R\x05state\x12\x16\n" +
 	"\x06before\x18\x06 \x01(\rR\x06before\x12\x14\n" +
 	"\x05after\x18\a \x01(\rR\x05after\x12\x16\n" +
-	"\x06around\x18\b \x01(\rR\x06around\"/\n" +
+	"\x06around\x18\b \x01(\rR\x06around\"Y\n" +
 	"\x14ListClanUsersRequest\x12\x17\n" +
-	"\aclan_id\x18\x01 \x01(\x03R\x06clanId\"5\n" +
+	"\aclan_id\x18\x01 \x01(\x03R\x06clanId\x12\x12\n" +
+	"\x04page\x18\x02 \x01(\x05R\x04page\x12\x14\n" +
+	"\x05limit\x18\x03 \x01(\x05R\x05limit\"5\n" +
 	"\x1aListClanUsersStatusRequest\x12\x17\n" +
 	"\aclan_id\x18\x01 \x01(\x03R\x06clanId\"O\n" +
 	"\x13ClanUserStatusEntry\x12\x17\n" +
