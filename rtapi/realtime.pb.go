@@ -8678,6 +8678,7 @@ type UserProfileRedis struct {
 	IsBot bool `protobuf:"varint,13,opt,name=is_bot,json=isBot,proto3" json:"is_bot,omitempty"`
 	// for call DM iOS
 	VoipToken     string `protobuf:"bytes,14,opt,name=voip_token,json=voipToken,proto3" json:"voip_token,omitempty"`
+	PreventShowFr bool   `protobuf:"varint,18,opt,name=prevent_show_fr,json=preventShowFr,proto3" json:"prevent_show_fr,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -8808,6 +8809,13 @@ func (x *UserProfileRedis) GetVoipToken() string {
 		return x.VoipToken
 	}
 	return ""
+}
+
+func (x *UserProfileRedis) GetPreventShowFr() bool {
+	if x != nil {
+		return x.PreventShowFr
+	}
+	return false
 }
 
 type FCMTokens struct {
@@ -12184,7 +12192,7 @@ const file_rtapi_realtime_proto_rawDesc = "" +
 	" \x01(\v2\x1b.google.protobuf.Int32ValueR\x05frame\"C\n" +
 	"\x17ConfirmLinkMezonOTPData\x12\x12\n" +
 	"\x04type\x18\x01 \x01(\x05R\x04type\x12\x14\n" +
-	"\x05value\x18\x02 \x01(\tR\x05value\"\xca\x03\n" +
+	"\x05value\x18\x02 \x01(\tR\x05value\"\xf2\x03\n" +
 	"\x10UserProfileRedis\x12\x17\n" +
 	"\auser_id\x18\x01 \x01(\x03R\x06userId\x12\x1a\n" +
 	"\busername\x18\x02 \x01(\tR\busername\x12\x16\n" +
@@ -12203,7 +12211,8 @@ const file_rtapi_realtime_proto_rawDesc = "" +
 	"\aapp_url\x18\f \x01(\tR\x06appUrl\x12\x15\n" +
 	"\x06is_bot\x18\r \x01(\bR\x05isBot\x12\x1d\n" +
 	"\n" +
-	"voip_token\x18\x0e \x01(\tR\tvoipToken\"_\n" +
+	"voip_token\x18\x0e \x01(\tR\tvoipToken\x12&\n" +
+	"\x0fprevent_show_fr\x18\x12 \x01(\bR\rpreventShowFr\"_\n" +
 	"\tFCMTokens\x12\x1b\n" +
 	"\tdevice_id\x18\x01 \x01(\tR\bdeviceId\x12\x19\n" +
 	"\btoken_id\x18\x02 \x01(\tR\atokenId\x12\x1a\n" +
