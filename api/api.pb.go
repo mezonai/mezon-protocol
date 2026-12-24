@@ -3985,11 +3985,9 @@ func (x *ListChannelAttachmentRequest) GetAround() uint32 {
 type ListClanUsersRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// The clan ID to list from.
-	ClanId        int64   `protobuf:"varint,1,opt,name=clan_id,json=clanId,proto3" json:"clan_id,omitempty"`
-	Page          int32   `protobuf:"varint,2,opt,name=page,proto3" json:"page,omitempty"`
-	Limit         int32   `protobuf:"varint,3,opt,name=limit,proto3" json:"limit,omitempty"`
-	Cursor        string  `protobuf:"bytes,4,opt,name=cursor,proto3" json:"cursor,omitempty"`
-	UserIds       []int64 `protobuf:"varint,5,rep,packed,name=user_ids,json=userIds,proto3" json:"user_ids,omitempty"`
+	ClanId        int64 `protobuf:"varint,1,opt,name=clan_id,json=clanId,proto3" json:"clan_id,omitempty"`
+	Page          int32 `protobuf:"varint,2,opt,name=page,proto3" json:"page,omitempty"`
+	Limit         int32 `protobuf:"varint,3,opt,name=limit,proto3" json:"limit,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -4045,26 +4043,11 @@ func (x *ListClanUsersRequest) GetLimit() int32 {
 	return 0
 }
 
-func (x *ListClanUsersRequest) GetCursor() string {
-	if x != nil {
-		return x.Cursor
-	}
-	return ""
-}
-
-func (x *ListClanUsersRequest) GetUserIds() []int64 {
-	if x != nil {
-		return x.UserIds
-	}
-	return nil
-}
-
 // List clan members' custom status strings (user_status) by clan.
 type ListClanUsersStatusRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// The clan ID to list from.
-	ClanId        int64   `protobuf:"varint,1,opt,name=clan_id,json=clanId,proto3" json:"clan_id,omitempty"`
-	UserIds       []int64 `protobuf:"varint,2,rep,packed,name=user_ids,json=userIds,proto3" json:"user_ids,omitempty"`
+	ClanId        int64 `protobuf:"varint,1,opt,name=clan_id,json=clanId,proto3" json:"clan_id,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -4104,13 +4087,6 @@ func (x *ListClanUsersStatusRequest) GetClanId() int64 {
 		return x.ClanId
 	}
 	return 0
-}
-
-func (x *ListClanUsersStatusRequest) GetUserIds() []int64 {
-	if x != nil {
-		return x.UserIds
-	}
-	return nil
 }
 
 type ClanUserStatusEntry struct {
@@ -8190,8 +8166,6 @@ type ChannelDescList struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// A list of channel.
 	Channeldesc   []*ChannelDescription `protobuf:"bytes,1,rep,name=channeldesc,proto3" json:"channeldesc,omitempty"`
-	TotalCount    int32                 `protobuf:"varint,2,opt,name=total_count,json=totalCount,proto3" json:"total_count,omitempty"`
-	HasMore       bool                  `protobuf:"varint,3,opt,name=has_more,json=hasMore,proto3" json:"has_more,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -8231,20 +8205,6 @@ func (x *ChannelDescList) GetChanneldesc() []*ChannelDescription {
 		return x.Channeldesc
 	}
 	return nil
-}
-
-func (x *ChannelDescList) GetTotalCount() int32 {
-	if x != nil {
-		return x.TotalCount
-	}
-	return 0
-}
-
-func (x *ChannelDescList) GetHasMore() bool {
-	if x != nil {
-		return x.HasMore
-	}
-	return false
 }
 
 // A list of channel description, usually a result of a list operation.
@@ -24404,7 +24364,6 @@ type ListChannelBadgeCountRequest struct {
 	ClanId        int64                  `protobuf:"varint,1,opt,name=clan_id,json=clanId,proto3" json:"clan_id,omitempty"`
 	Limit         int32                  `protobuf:"varint,2,opt,name=limit,proto3" json:"limit,omitempty"`
 	Page          int32                  `protobuf:"varint,3,opt,name=page,proto3" json:"page,omitempty"`
-	ChannelIds    []int64                `protobuf:"varint,4,rep,packed,name=channel_ids,json=channelIds,proto3" json:"channel_ids,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -24458,13 +24417,6 @@ func (x *ListChannelBadgeCountRequest) GetPage() int32 {
 		return x.Page
 	}
 	return 0
-}
-
-func (x *ListChannelBadgeCountRequest) GetChannelIds() []int64 {
-	if x != nil {
-		return x.ChannelIds
-	}
-	return nil
 }
 
 type ListChannelBadgeCountResponse struct {
@@ -26822,12 +26774,12 @@ func (x *GetPollResponse) GetVoterDetails() []*PollVoterDetail {
 	return nil
 }
 
+// Deprecated: kept for backwards compatibility with ListDataSocket.
 type ListUserOnlineRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	ClanId        int64                  `protobuf:"varint,1,opt,name=clan_id,json=clanId,proto3" json:"clan_id,omitempty"`
 	Limit         int32                  `protobuf:"varint,2,opt,name=limit,proto3" json:"limit,omitempty"`
 	Page          int32                  `protobuf:"varint,3,opt,name=page,proto3" json:"page,omitempty"`
-	UserIds       []int64                `protobuf:"varint,4,rep,packed,name=user_ids,json=userIds,proto3" json:"user_ids,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -26881,13 +26833,6 @@ func (x *ListUserOnlineRequest) GetPage() int32 {
 		return x.Page
 	}
 	return 0
-}
-
-func (x *ListUserOnlineRequest) GetUserIds() []int64 {
-	if x != nil {
-		return x.UserIds
-	}
-	return nil
 }
 
 type ListUserOnlineResponse struct {
@@ -30398,16 +30343,13 @@ const file_api_proto_rawDesc = "" +
 	"\x05state\x18\x05 \x01(\x05R\x05state\x12\x16\n" +
 	"\x06before\x18\x06 \x01(\rR\x06before\x12\x14\n" +
 	"\x05after\x18\a \x01(\rR\x05after\x12\x16\n" +
-	"\x06around\x18\b \x01(\rR\x06around\"\x8c\x01\n" +
+	"\x06around\x18\b \x01(\rR\x06around\"Y\n" +
 	"\x14ListClanUsersRequest\x12\x17\n" +
 	"\aclan_id\x18\x01 \x01(\x03R\x06clanId\x12\x12\n" +
 	"\x04page\x18\x02 \x01(\x05R\x04page\x12\x14\n" +
-	"\x05limit\x18\x03 \x01(\x05R\x05limit\x12\x16\n" +
-	"\x06cursor\x18\x04 \x01(\tR\x06cursor\x12\x19\n" +
-	"\buser_ids\x18\x05 \x03(\x03R\auserIds\"P\n" +
+	"\x05limit\x18\x03 \x01(\x05R\x05limit\"5\n" +
 	"\x1aListClanUsersStatusRequest\x12\x17\n" +
-	"\aclan_id\x18\x01 \x01(\x03R\x06clanId\x12\x19\n" +
-	"\buser_ids\x18\x02 \x03(\x03R\auserIds\"O\n" +
+	"\aclan_id\x18\x01 \x01(\x03R\x06clanId\"O\n" +
 	"\x13ClanUserStatusEntry\x12\x17\n" +
 	"\auser_id\x18\x01 \x01(\x03R\x06userId\x12\x1f\n" +
 	"\vuser_status\x18\x02 \x01(\tR\n" +
@@ -30764,12 +30706,9 @@ const file_api_proto_rawDesc = "" +
 	"\x0eage_restricted\x18\x1c \x01(\x05R\rageRestricted\x12\x14\n" +
 	"\x05topic\x18\x1d \x01(\tR\x05topic\x12\x12\n" +
 	"\x04e2ee\x18\x1e \x01(\x05R\x04e2ee\x12!\n" +
-	"\fmember_count\x18\x1f \x01(\x05R\vmemberCount\"\x8e\x01\n" +
+	"\fmember_count\x18\x1f \x01(\x05R\vmemberCount\"R\n" +
 	"\x0fChannelDescList\x12?\n" +
-	"\vchanneldesc\x18\x01 \x03(\v2\x1d.mezon.api.ChannelDescriptionR\vchanneldesc\x12\x1f\n" +
-	"\vtotal_count\x18\x02 \x01(\x05R\n" +
-	"totalCount\x12\x19\n" +
-	"\bhas_more\x18\x03 \x01(\bR\ahasMore\"l\n" +
+	"\vchanneldesc\x18\x01 \x03(\v2\x1d.mezon.api.ChannelDescriptionR\vchanneldesc\"l\n" +
 	"\x15ChannelDescListNoPool\x12?\n" +
 	"\vchanneldesc\x18\x01 \x03(\v2\x1d.mezon.api.ChannelDescriptionR\vchanneldesc\x12\x12\n" +
 	"\x04page\x18\x02 \x01(\x05R\x04page\"\xa8\x01\n" +
@@ -32156,13 +32095,11 @@ const file_api_proto_rawDesc = "" +
 	"\x0eMessageRefList\x12)\n" +
 	"\x04refs\x18\x01 \x03(\v2\x15.mezon.api.MessageRefR\x04refs\"O\n" +
 	"\x13MessageReactionList\x128\n" +
-	"\treactions\x18\x01 \x03(\v2\x1a.mezon.api.MessageReactionR\treactions\"\x82\x01\n" +
+	"\treactions\x18\x01 \x03(\v2\x1a.mezon.api.MessageReactionR\treactions\"a\n" +
 	"\x1cListChannelBadgeCountRequest\x12\x17\n" +
 	"\aclan_id\x18\x01 \x01(\x03R\x06clanId\x12\x14\n" +
 	"\x05limit\x18\x02 \x01(\x05R\x05limit\x12\x12\n" +
-	"\x04page\x18\x03 \x01(\x05R\x04page\x12\x1f\n" +
-	"\vchannel_ids\x18\x04 \x03(\x03R\n" +
-	"channelIds\"\x81\x01\n" +
+	"\x04page\x18\x03 \x01(\x05R\x04page\"\x81\x01\n" +
 	"\x1dListChannelBadgeCountResponse\x12?\n" +
 	"\vchanneldesc\x18\x01 \x03(\v2\x1d.mezon.api.ChannelDescriptionR\vchanneldesc\x12\x1f\n" +
 	"\vtotal_count\x18\x02 \x01(\x05R\n" +
@@ -32403,12 +32340,11 @@ const file_api_proto_rawDesc = "" +
 	"\vtotal_votes\x18\n" +
 	" \x01(\x05R\n" +
 	"totalVotes\x12?\n" +
-	"\rvoter_details\x18\v \x03(\v2\x1a.mezon.api.PollVoterDetailR\fvoterDetails\"u\n" +
+	"\rvoter_details\x18\v \x03(\v2\x1a.mezon.api.PollVoterDetailR\fvoterDetails\"Z\n" +
 	"\x15ListUserOnlineRequest\x12\x17\n" +
 	"\aclan_id\x18\x01 \x01(\x03R\x06clanId\x12\x14\n" +
 	"\x05limit\x18\x02 \x01(\x05R\x05limit\x12\x12\n" +
-	"\x04page\x18\x03 \x01(\x05R\x04page\x12\x19\n" +
-	"\buser_ids\x18\x04 \x03(\x03R\auserIds\"`\n" +
+	"\x04page\x18\x03 \x01(\x05R\x04page\"`\n" +
 	"\x16ListUserOnlineResponse\x12%\n" +
 	"\x05users\x18\x01 \x03(\v2\x0f.mezon.api.UserR\x05users\x12\x1f\n" +
 	"\vtotal_count\x18\x02 \x01(\x05R\n" +
