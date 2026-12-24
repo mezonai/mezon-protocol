@@ -532,6 +532,8 @@ message ClanUserList {
   string cursor = 2;
   // clan id
   int64 clan_id = 3;
+  int32 total_count = 4;
+  bool has_more = 5;
 }
 
 message RegistFcmDeviceTokenRequest {
@@ -654,12 +656,15 @@ message ListClanUsersRequest {
   int64 clan_id = 1;
   int32 page = 2;
   int32 limit = 3;
+  string cursor = 4;
+  repeated int64 user_ids = 5;
 }
 
 // List clan members' custom status strings (user_status) by clan.
 message ListClanUsersStatusRequest {
   // The clan ID to list from.
   int64 clan_id = 1;
+  repeated int64 user_ids = 2;
 }
 
 message ClanUserStatusEntry {
@@ -1353,6 +1358,8 @@ message ChannelDescription {
 message ChannelDescList {
   // A list of channel.
   repeated ChannelDescription channeldesc = 1;
+  int32 total_count = 2;
+  bool has_more = 3;
 }
 
 // A list of channel description, usually a result of a list operation.
@@ -3566,6 +3573,7 @@ message ListChannelBadgeCountRequest {
   int64 clan_id = 1;
   int32 limit = 2;
   int32 page = 3;
+  repeated int64 channel_ids = 4;
 }
 
 message ListChannelBadgeCountResponse {
@@ -3870,6 +3878,7 @@ message ListUserOnlineRequest {
   int64 clan_id = 1;
   int32 limit = 2;
   int32 page = 3;
+  repeated int64 user_ids = 4;
 }
 
 message ListUserOnlineResponse {
