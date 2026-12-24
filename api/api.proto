@@ -532,6 +532,8 @@ message ClanUserList {
   string cursor = 2;
   // clan id
   int64 clan_id = 3;
+  int32 total_count = 4;
+  bool has_more = 5;
 }
 
 message RegistFcmDeviceTokenRequest {
@@ -652,6 +654,8 @@ message ListChannelAttachmentRequest {
 message ListClanUsersRequest {
   // The clan ID to list from.
   int64 clan_id = 1;
+  int32 page = 2;
+  int32 limit = 3;
 }
 
 // List clan members' custom status strings (user_status) by clan.
@@ -1794,13 +1798,10 @@ message ListPermissionsRequest {
   int64 role_id = 1;
 }
 
-// List (and optionally filter) role-users.
 message ListRoleUsersRequest {
   int64 role_id = 1;
-  // Max number of records to return. Between 1 and 100.
   int32 limit = 2;
-  // An optional next page cursor.
-  string cursor = 3;
+  int32 page = 3;
 }
 
 // List Permission Of User In The Clan.
@@ -3867,6 +3868,7 @@ message GetPollResponse {
   repeated PollVoterDetail voter_details = 11;
 }
 
+// Deprecated: kept for backwards compatibility with ListDataSocket.
 message ListUserOnlineRequest {
   int64 clan_id = 1;
   int32 limit = 2;
@@ -3995,10 +3997,12 @@ message SfuBreakoutMergeRequest {
 
 message DMSetting {
   bool only_friends_dm = 1;
+  bool allow_find_me = 2;
 }
 
 message UpdateDMSettingRequest {
   bool only_friends_dm = 1;
+  google.protobuf.BoolValue allow_find_me = 2;
 }
 
 // Success body is NoParams. Failures use status codes.
@@ -4082,6 +4086,17 @@ message ReviewVoiceJoinResponse {
   int64 channel_id = 1;
   int64 user_id = 2;
   bool approved = 3;
+}
+
+message GetMeetJoinStatusRequest {
+  string token = 1;
+  int64 guest_user_id = 2;
+}
+
+message GetMeetJoinStatusResponse {
+  int32 status = 1;
+  string token = 2;
+  string url = 3;
 }
 
 // A user's avatar decoration. frame: -1 hidden, 0 automatic (derived from the user id), n = frame n of the client catalog.
