@@ -532,6 +532,8 @@ message ClanUserList {
   string cursor = 2;
   // clan id
   int64 clan_id = 3;
+  int32 total_count = 4;
+  bool has_more = 5;
 }
 
 message RegistFcmDeviceTokenRequest {
@@ -3866,6 +3868,7 @@ message GetPollResponse {
   repeated PollVoterDetail voter_details = 11;
 }
 
+// Deprecated: kept for backwards compatibility with ListDataSocket.
 message ListUserOnlineRequest {
   int64 clan_id = 1;
   int32 limit = 2;
