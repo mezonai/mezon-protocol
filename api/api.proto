@@ -658,11 +658,8 @@ message ListClanUsersRequest {
   int32 limit = 3;
 }
 
-// Fetch a single clan member's profile (including clan nick, clan avatar, roles) by user ID.
 message GetClanUserByIdRequest {
-  // The clan ID to look up in.
   int64 clan_id = 1;
-  // The target member's user ID.
   int64 user_id = 2;
 }
 

@@ -4043,13 +4043,10 @@ func (x *ListClanUsersRequest) GetLimit() int32 {
 	return 0
 }
 
-// Fetch a single clan member's profile (including clan nick, clan avatar, roles) by user ID.
 type GetClanUserByIdRequest struct {
-	state protoimpl.MessageState `protogen:"open.v1"`
-	// The clan ID to look up in.
-	ClanId int64 `protobuf:"varint,1,opt,name=clan_id,json=clanId,proto3" json:"clan_id,omitempty"`
-	// The target member's user ID.
-	UserId        int64 `protobuf:"varint,2,opt,name=user_id,json=userId,proto3" json:"user_id,omitempty"`
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	ClanId        int64                  `protobuf:"varint,1,opt,name=clan_id,json=clanId,proto3" json:"clan_id,omitempty"`
+	UserId        int64                  `protobuf:"varint,2,opt,name=user_id,json=userId,proto3" json:"user_id,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
