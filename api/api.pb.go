@@ -30069,7 +30069,7 @@ const file_api_proto_rawDesc = "" +
 	"\tclan_name\x18\t \x01(\tR\bclanName\x12\x1b\n" +
 	"\tclan_logo\x18\n" +
 	" \x01(\tR\bclanLogo\x127\n" +
-	"\achannel\x18\v \x01(\v2\x1d.mezon.api.ChannelDescriptionR\achannel\"\xc9\x03\n" +
+	"\achannel\x18\v \x01(\v2\x1d.mezon.api.ChannelDescriptionR\achannel\"\xb2\x03\n" +
 	"\x0fMessageReaction\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\x03R\x02id\x12\x19\n" +
 	"\bemoji_id\x18\x02 \x01(\x03R\aemojiId\x12\x14\n" +
@@ -30089,7 +30089,7 @@ const file_api_proto_rawDesc = "" +
 	"\x04mode\x18\f \x01(\x05R\x04mode\x12*\n" +
 	"\x11message_sender_id\x18\r \x01(\x03R\x0fmessageSenderId\x12\x1b\n" +
 	"\tis_public\x18\x0e \x01(\bR\bisPublic\x12\x19\n" +
-	"\btopic_id\x18\x0f \x01(\x03R\atopicIdJ\x04\b\x10\x10\x11R\x0femoji_recent_id\"\xd9\x01\n" +
+	"\btopic_id\x18\x0f \x01(\x03R\atopicId\"\xd9\x01\n" +
 	"\x11MessageAttachment\x12\x1a\n" +
 	"\bfilename\x18\x01 \x01(\tR\bfilename\x12\x12\n" +
 	"\x04size\x18\x02 \x01(\x05R\x04size\x12\x10\n" +
