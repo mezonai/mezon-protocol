@@ -270,8 +270,6 @@ message MessageReaction {
   bool is_public = 14;
   // topic id
   int64 topic_id = 15;
-  // emoji_recent_id
-  int64 emoji_recent_id = 16;
 }
 
 // Message attachment
@@ -735,22 +733,6 @@ message Notification {
   int64 topic_id = 13;
   // category.
   int32 category = 14;
-}
-
-//
-message EmojiRecent {
-  // ID of the emoji.
-  int64 emoji_recents_id = 1;
-  //
-  int64 emoji_id = 2;
-  // The UNIX time (for gRPC clients) or ISO string (for REST clients) when the emoji was created.
-  uint32 update_time_seconds = 3;
-}
-
-// A collection of zero or more notifications.
-message EmojiRecentList {
-  // Collection of emojiRecents.
-  repeated EmojiRecent emoji_recents = 1;
 }
 
 // A collection of zero or more notifications.
