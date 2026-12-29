@@ -2936,7 +2936,11 @@ type VoiceChannelUser struct {
 	// share screen user
 	ShareScreenIds []string `protobuf:"bytes,4,rep,name=share_screen_ids,json=shareScreenIds,proto3" json:"share_screen_ids,omitempty"`
 	// peer id
-	PeerIds       []int32 `protobuf:"varint,5,rep,packed,name=peer_ids,json=peerIds,proto3" json:"peer_ids,omitempty"`
+	PeerIds []int32 `protobuf:"varint,5,rep,packed,name=peer_ids,json=peerIds,proto3" json:"peer_ids,omitempty"`
+	// display names aligned with user_ids
+	Names []string `protobuf:"bytes,6,rep,name=names,proto3" json:"names,omitempty"`
+	// avatars aligned with user_ids
+	Avatars       []string `protobuf:"bytes,7,rep,name=avatars,proto3" json:"avatars,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -3002,6 +3006,20 @@ func (x *VoiceChannelUser) GetShareScreenIds() []string {
 func (x *VoiceChannelUser) GetPeerIds() []int32 {
 	if x != nil {
 		return x.PeerIds
+	}
+	return nil
+}
+
+func (x *VoiceChannelUser) GetNames() []string {
+	if x != nil {
+		return x.Names
+	}
+	return nil
+}
+
+func (x *VoiceChannelUser) GetAvatars() []string {
+	if x != nil {
+		return x.Avatars
 	}
 	return nil
 }
@@ -30183,14 +30201,16 @@ const file_api_proto_rawDesc = "" +
 	"\badded_by\x18\b \x01(\x03R\aaddedBy\x12\x1b\n" +
 	"\tis_banned\x18\t \x01(\bR\bisBanned\x12(\n" +
 	"\x10expired_ban_time\x18\n" +
-	" \x01(\x05R\x0eexpiredBanTime\"\xae\x01\n" +
+	" \x01(\x05R\x0eexpiredBanTime\"\xde\x01\n" +
 	"\x10VoiceChannelUser\x12\x19\n" +
 	"\buser_ids\x18\x01 \x03(\tR\auserIds\x12\x1d\n" +
 	"\n" +
 	"channel_id\x18\x02 \x01(\x03R\tchannelId\x12\x1b\n" +
 	"\troom_name\x18\x03 \x01(\tR\broomName\x12(\n" +
 	"\x10share_screen_ids\x18\x04 \x03(\tR\x0eshareScreenIds\x12\x19\n" +
-	"\bpeer_ids\x18\x05 \x03(\x05R\apeerIds\"c\n" +
+	"\bpeer_ids\x18\x05 \x03(\x05R\apeerIds\x12\x14\n" +
+	"\x05names\x18\x06 \x03(\tR\x05names\x12\x18\n" +
+	"\aavatars\x18\a \x03(\tR\aavatars\"c\n" +
 	"\x14VoiceChannelUserList\x12K\n" +
 	"\x13voice_channel_users\x18\x01 \x03(\v2\x1b.mezon.api.VoiceChannelUserR\x11voiceChannelUsers\"\xa2\x02\n" +
 	"\x11ChannelAttachment\x12\x0e\n" +
