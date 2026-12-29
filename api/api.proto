@@ -270,8 +270,6 @@ message MessageReaction {
   bool is_public = 14;
   // topic id
   int64 topic_id = 15;
-  reserved 16;
-  reserved "emoji_recent_id";
 }
 
 // Message attachment
