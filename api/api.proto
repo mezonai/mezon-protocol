@@ -470,6 +470,10 @@ message VoiceChannelUser {
   repeated string share_screen_ids = 4;
   // peer id
   repeated int32 peer_ids = 5;
+  // display names aligned with user_ids
+  repeated string names = 6;
+  // avatars aligned with user_ids
+  repeated string avatars = 7;
 }
 
 // A list of users belonging to a channel, along with their role.
