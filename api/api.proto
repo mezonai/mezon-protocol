@@ -474,6 +474,8 @@ message VoiceChannelUser {
   repeated string names = 6;
   // avatars aligned with user_ids
   repeated string avatars = 7;
+  // device types aligned with user_ids ("desktop" or "mobile")
+  repeated string device_types = 8;
 }
 
 // A list of users belonging to a channel, along with their role.

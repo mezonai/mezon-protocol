@@ -817,6 +817,8 @@ message VoiceLeavedEvent {
   int64 voice_user_id = 4;
   // peer id
   int32 peer_id = 5;
+  // device type ("desktop" or "mobile")
+  string device_type = 6;
 }
 
 // Voice Joined event
@@ -839,6 +841,8 @@ message VoiceJoinedEvent {
   string last_screenshot = 8;
   // peer id
   int32 peer_id = 9;
+  // device type ("desktop" or "mobile")
+  string device_type = 10;
 }
 
 // Voice start event
