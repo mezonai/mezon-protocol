@@ -24,14 +24,13 @@
 package rtapi
 
 import (
-	reflect "reflect"
-	sync "sync"
-	unsafe "unsafe"
-
 	api "github.com/mezonai/mezon-protocol/v2/api"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 	wrapperspb "google.golang.org/protobuf/types/known/wrapperspb"
+	reflect "reflect"
+	sync "sync"
+	unsafe "unsafe"
 )
 
 const (
@@ -3083,13 +3082,13 @@ type HashtagDm struct {
 	// The clan of this channel
 	ClanId int64 `protobuf:"varint,3,opt,name=clan_id,json=clanId,proto3" json:"clan_id,omitempty"`
 	// The clan name
-	ClanName       string `protobuf:"bytes,4,opt,name=clan_name,json=clanName,proto3" json:"clan_name,omitempty"`
-	MeetingCode    string `protobuf:"bytes,5,opt,name=meeting_code,json=meetingCode,proto3" json:"meeting_code,omitempty"`
-	Type           int32  `protobuf:"varint,6,opt,name=type,proto3" json:"type,omitempty"`
-	ChannelPrivate int32  `protobuf:"varint,7,opt,name=channel_private,json=channelPrivate,proto3" json:"channel_private,omitempty"`
-	ParentId       int64  `protobuf:"varint,8,opt,name=parent_id,json=parentId,proto3" json:"parent_id,omitempty"`
-	unknownFields  protoimpl.UnknownFields
-	sizeCache      protoimpl.SizeCache
+	ClanName string `protobuf:"bytes,4,opt,name=clan_name,json=clanName,proto3" json:"clan_name,omitempty"`
+	MeetingCode string `protobuf:"bytes,5,opt,name=meeting_code,json=meetingCode,proto3" json:"meeting_code,omitempty"`
+	Type int32 `protobuf:"varint,6,opt,name=type,proto3" json:"type,omitempty"`
+	ChannelPrivate int32 `protobuf:"varint,7,opt,name=channel_private,json=channelPrivate,proto3" json:"channel_private,omitempty"`
+	ParentId      int64 `protobuf:"varint,8,opt,name=parent_id,json=parentId,proto3" json:"parent_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *HashtagDm) Reset() {
@@ -3192,9 +3191,9 @@ type ChannelDescription struct {
 	// The channel private
 	ChannelPrivate int32 `protobuf:"varint,5,opt,name=channel_private,json=channelPrivate,proto3" json:"channel_private,omitempty"`
 	// meeting code
-	MeetingCode     string                    `protobuf:"bytes,6,opt,name=meeting_code,json=meetingCode,proto3" json:"meeting_code,omitempty"`
-	ClanName        string                    `protobuf:"bytes,7,opt,name=clan_name,json=clanName,proto3" json:"clan_name,omitempty"`
-	ParentId        int64                     `protobuf:"varint,8,opt,name=parent_id,json=parentId,proto3" json:"parent_id,omitempty"`
+	MeetingCode string `protobuf:"bytes,6,opt,name=meeting_code,json=meetingCode,proto3" json:"meeting_code,omitempty"`
+	ClanName string `protobuf:"bytes,7,opt,name=clan_name,json=clanName,proto3" json:"clan_name,omitempty"`
+	ParentId int64 `protobuf:"varint,8,opt,name=parent_id,json=parentId,proto3" json:"parent_id,omitempty"`
 	LastSentMessage *api.ChannelMessageHeader `protobuf:"bytes,12,opt,name=last_sent_message,json=lastSentMessage,proto3" json:"last_sent_message,omitempty"`
 	unknownFields   protoimpl.UnknownFields
 	sizeCache       protoimpl.SizeCache
@@ -4386,8 +4385,8 @@ type ChannelMessageRemove struct {
 	// is public
 	IsPublic bool `protobuf:"varint,5,opt,name=is_public,json=isPublic,proto3" json:"is_public,omitempty"`
 	// has_attachments.
-	HasAttachment bool  `protobuf:"varint,6,opt,name=has_attachment,json=hasAttachment,proto3" json:"has_attachment,omitempty"`
-	TopicId       int64 `protobuf:"varint,7,opt,name=topic_id,json=topicId,proto3" json:"topic_id,omitempty"`
+	HasAttachment bool `protobuf:"varint,6,opt,name=has_attachment,json=hasAttachment,proto3" json:"has_attachment,omitempty"`
+	TopicId int64 `protobuf:"varint,7,opt,name=topic_id,json=topicId,proto3" json:"topic_id,omitempty"`
 	// Message mention
 	Mentions []byte `protobuf:"bytes,8,opt,name=mentions,proto3" json:"mentions,omitempty"`
 	// Message reference
@@ -4772,8 +4771,8 @@ func (x *AddFriend) GetAccepted() bool {
 }
 
 type RemoveFriend struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	UserId        int64                  `protobuf:"varint,1,opt,name=user_id,json=userId,proto3" json:"user_id,omitempty"`
+	state protoimpl.MessageState `protogen:"open.v1"`
+	UserId        int64 `protobuf:"varint,1,opt,name=user_id,json=userId,proto3" json:"user_id,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -4816,8 +4815,8 @@ func (x *RemoveFriend) GetUserId() int64 {
 }
 
 type BlockFriend struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	UserId        int64                  `protobuf:"varint,1,opt,name=user_id,json=userId,proto3" json:"user_id,omitempty"`
+	state protoimpl.MessageState `protogen:"open.v1"`
+	UserId        int64 `protobuf:"varint,1,opt,name=user_id,json=userId,proto3" json:"user_id,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -4860,13 +4859,13 @@ func (x *BlockFriend) GetUserId() int64 {
 }
 
 type UnblockFriend struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	UserId        int64                  `protobuf:"varint,1,opt,name=user_id,json=userId,proto3" json:"user_id,omitempty"`
-	Username      string                 `protobuf:"bytes,2,opt,name=username,proto3" json:"username,omitempty"`
-	Avatar        string                 `protobuf:"bytes,3,opt,name=avatar,proto3" json:"avatar,omitempty"`
-	DisplayName   string                 `protobuf:"bytes,4,opt,name=display_name,json=displayName,proto3" json:"display_name,omitempty"`
-	Status        string                 `protobuf:"bytes,5,opt,name=status,proto3" json:"status,omitempty"`
-	UserStatus    string                 `protobuf:"bytes,6,opt,name=user_status,json=userStatus,proto3" json:"user_status,omitempty"`
+	state protoimpl.MessageState `protogen:"open.v1"`
+	UserId int64 `protobuf:"varint,1,opt,name=user_id,json=userId,proto3" json:"user_id,omitempty"`
+	Username string `protobuf:"bytes,2,opt,name=username,proto3" json:"username,omitempty"`
+	Avatar string `protobuf:"bytes,3,opt,name=avatar,proto3" json:"avatar,omitempty"`
+	DisplayName string `protobuf:"bytes,4,opt,name=display_name,json=displayName,proto3" json:"display_name,omitempty"`
+	Status string `protobuf:"bytes,5,opt,name=status,proto3" json:"status,omitempty"`
+	UserStatus    string `protobuf:"bytes,6,opt,name=user_status,json=userStatus,proto3" json:"user_status,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -5349,9 +5348,9 @@ type LastSeenMessageEvent struct {
 	Mode int32 `protobuf:"varint,4,opt,name=mode,proto3" json:"mode,omitempty"`
 	// The timestamp
 	TimestampSeconds uint32 `protobuf:"varint,5,opt,name=timestamp_seconds,json=timestampSeconds,proto3" json:"timestamp_seconds,omitempty"`
-	BadgeCount       int32  `protobuf:"varint,6,opt,name=badge_count,json=badgeCount,proto3" json:"badge_count,omitempty"`
-	unknownFields    protoimpl.UnknownFields
-	sizeCache        protoimpl.SizeCache
+	BadgeCount    int32 `protobuf:"varint,6,opt,name=badge_count,json=badgeCount,proto3" json:"badge_count,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *LastSeenMessageEvent) Reset() {
@@ -5547,7 +5546,9 @@ type VoiceLeavedEvent struct {
 	// voice user_id
 	VoiceUserId int64 `protobuf:"varint,4,opt,name=voice_user_id,json=voiceUserId,proto3" json:"voice_user_id,omitempty"`
 	// peer id
-	PeerId        int32 `protobuf:"varint,5,opt,name=peer_id,json=peerId,proto3" json:"peer_id,omitempty"`
+	PeerId int32 `protobuf:"varint,5,opt,name=peer_id,json=peerId,proto3" json:"peer_id,omitempty"`
+	// device type ("desktop" or "mobile")
+	DeviceType    string `protobuf:"bytes,6,opt,name=device_type,json=deviceType,proto3" json:"device_type,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -5617,6 +5618,13 @@ func (x *VoiceLeavedEvent) GetPeerId() int32 {
 	return 0
 }
 
+func (x *VoiceLeavedEvent) GetDeviceType() string {
+	if x != nil {
+		return x.DeviceType
+	}
+	return ""
+}
+
 // Voice Joined event
 type VoiceJoinedEvent struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
@@ -5637,7 +5645,9 @@ type VoiceJoinedEvent struct {
 	// last screenshot
 	LastScreenshot string `protobuf:"bytes,8,opt,name=last_screenshot,json=lastScreenshot,proto3" json:"last_screenshot,omitempty"`
 	// peer id
-	PeerId        int32 `protobuf:"varint,9,opt,name=peer_id,json=peerId,proto3" json:"peer_id,omitempty"`
+	PeerId int32 `protobuf:"varint,9,opt,name=peer_id,json=peerId,proto3" json:"peer_id,omitempty"`
+	// device type ("desktop" or "mobile")
+	DeviceType    string `protobuf:"bytes,10,opt,name=device_type,json=deviceType,proto3" json:"device_type,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -5733,6 +5743,13 @@ func (x *VoiceJoinedEvent) GetPeerId() int32 {
 		return x.PeerId
 	}
 	return 0
+}
+
+func (x *VoiceJoinedEvent) GetDeviceType() string {
+	if x != nil {
+		return x.DeviceType
+	}
+	return ""
 }
 
 // Voice start event
@@ -6443,9 +6460,9 @@ type CategoryEvent struct {
 	// the Clan that category belong to
 	ClanId int64 `protobuf:"varint,2,opt,name=clan_id,json=clanId,proto3" json:"clan_id,omitempty"`
 	// Category name
-	CategoryName  string `protobuf:"bytes,3,opt,name=category_name,json=categoryName,proto3" json:"category_name,omitempty"`
-	Id            int64  `protobuf:"varint,4,opt,name=id,proto3" json:"id,omitempty"`
-	Status        int32  `protobuf:"varint,5,opt,name=status,proto3" json:"status,omitempty"`
+	CategoryName string `protobuf:"bytes,3,opt,name=category_name,json=categoryName,proto3" json:"category_name,omitempty"`
+	Id int64 `protobuf:"varint,4,opt,name=id,proto3" json:"id,omitempty"`
+	Status        int32 `protobuf:"varint,5,opt,name=status,proto3" json:"status,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -6996,16 +7013,16 @@ type ChannelUpdatedEvent struct {
 	// e2ee
 	E2Ee int32 `protobuf:"varint,13,opt,name=e2ee,proto3" json:"e2ee,omitempty"`
 	// topic
-	Topic         string `protobuf:"bytes,14,opt,name=topic,proto3" json:"topic,omitempty"`
-	AgeRestricted int32  `protobuf:"varint,15,opt,name=age_restricted,json=ageRestricted,proto3" json:"age_restricted,omitempty"`
-	Active        int32  `protobuf:"varint,16,opt,name=active,proto3" json:"active,omitempty"`
+	Topic string `protobuf:"bytes,14,opt,name=topic,proto3" json:"topic,omitempty"`
+	AgeRestricted int32 `protobuf:"varint,15,opt,name=age_restricted,json=ageRestricted,proto3" json:"age_restricted,omitempty"`
+	Active int32 `protobuf:"varint,16,opt,name=active,proto3" json:"active,omitempty"`
 	// count message unread
 	CountMessUnread int32 `protobuf:"varint,17,opt,name=count_mess_unread,json=countMessUnread,proto3" json:"count_mess_unread,omitempty"`
 	// The users to add.
 	UserIds []int64 `protobuf:"varint,18,rep,packed,name=user_ids,json=userIds,proto3" json:"user_ids,omitempty"`
 	// This is the role that needs to be added to the channel
-	RoleIds       []int64 `protobuf:"varint,19,rep,packed,name=role_ids,json=roleIds,proto3" json:"role_ids,omitempty"`
-	ChannelAvatar string  `protobuf:"bytes,20,opt,name=channel_avatar,json=channelAvatar,proto3" json:"channel_avatar,omitempty"`
+	RoleIds []int64 `protobuf:"varint,19,rep,packed,name=role_ids,json=roleIds,proto3" json:"role_ids,omitempty"`
+	ChannelAvatar string `protobuf:"bytes,20,opt,name=channel_avatar,json=channelAvatar,proto3" json:"channel_avatar,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -7210,8 +7227,8 @@ type ChannelArchiveEvent struct {
 	// e2ee
 	E2Ee int32 `protobuf:"varint,13,opt,name=e2ee,proto3" json:"e2ee,omitempty"`
 	// topic
-	Topic         string `protobuf:"bytes,14,opt,name=topic,proto3" json:"topic,omitempty"`
-	AgeRestricted int32  `protobuf:"varint,15,opt,name=age_restricted,json=ageRestricted,proto3" json:"age_restricted,omitempty"`
+	Topic string `protobuf:"bytes,14,opt,name=topic,proto3" json:"topic,omitempty"`
+	AgeRestricted int32 `protobuf:"varint,15,opt,name=age_restricted,json=ageRestricted,proto3" json:"age_restricted,omitempty"`
 	// 0 = archived, 1 = active
 	Active int32 `protobuf:"varint,16,opt,name=active,proto3" json:"active,omitempty"`
 	// count message unread
@@ -7219,8 +7236,8 @@ type ChannelArchiveEvent struct {
 	// The users to add.
 	UserIds []int64 `protobuf:"varint,18,rep,packed,name=user_ids,json=userIds,proto3" json:"user_ids,omitempty"`
 	// This is the role that needs to be added to the channel
-	RoleIds       []int64 `protobuf:"varint,19,rep,packed,name=role_ids,json=roleIds,proto3" json:"role_ids,omitempty"`
-	ChannelAvatar string  `protobuf:"bytes,20,opt,name=channel_avatar,json=channelAvatar,proto3" json:"channel_avatar,omitempty"`
+	RoleIds []int64 `protobuf:"varint,19,rep,packed,name=role_ids,json=roleIds,proto3" json:"role_ids,omitempty"`
+	ChannelAvatar string `protobuf:"bytes,20,opt,name=channel_avatar,json=channelAvatar,proto3" json:"channel_avatar,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -7707,8 +7724,8 @@ type UserPresence struct {
 	// The username for display purposes.
 	Username string `protobuf:"bytes,3,opt,name=username,proto3" json:"username,omitempty"`
 	// A user-set status message for this stream, if applicable.
-	Status   *wrapperspb.StringValue `protobuf:"bytes,4,opt,name=status,proto3" json:"status,omitempty"`
-	IsMobile bool                    `protobuf:"varint,5,opt,name=is_mobile,json=isMobile,proto3" json:"is_mobile,omitempty"`
+	Status *wrapperspb.StringValue `protobuf:"bytes,4,opt,name=status,proto3" json:"status,omitempty"`
+	IsMobile bool `protobuf:"varint,5,opt,name=is_mobile,json=isMobile,proto3" json:"is_mobile,omitempty"`
 	// user_status
 	UserStatus    string `protobuf:"bytes,6,opt,name=user_status,json=userStatus,proto3" json:"user_status,omitempty"`
 	unknownFields protoimpl.UnknownFields
@@ -7888,12 +7905,12 @@ type UserChannelAdded struct {
 	// the custom status
 	Status string `protobuf:"bytes,3,opt,name=status,proto3" json:"status,omitempty"`
 	// the clan id
-	ClanId            int64             `protobuf:"varint,4,opt,name=clan_id,json=clanId,proto3" json:"clan_id,omitempty"`
-	Caller            *UserProfileRedis `protobuf:"bytes,5,opt,name=caller,proto3" json:"caller,omitempty"`
-	CreateTimeSeconds uint32            `protobuf:"varint,6,opt,name=create_time_seconds,json=createTimeSeconds,proto3" json:"create_time_seconds,omitempty"`
-	Active            int32             `protobuf:"varint,7,opt,name=active,proto3" json:"active,omitempty"`
-	unknownFields     protoimpl.UnknownFields
-	sizeCache         protoimpl.SizeCache
+	ClanId int64 `protobuf:"varint,4,opt,name=clan_id,json=clanId,proto3" json:"clan_id,omitempty"`
+	Caller *UserProfileRedis `protobuf:"bytes,5,opt,name=caller,proto3" json:"caller,omitempty"`
+	CreateTimeSeconds uint32 `protobuf:"varint,6,opt,name=create_time_seconds,json=createTimeSeconds,proto3" json:"create_time_seconds,omitempty"`
+	Active        int32 `protobuf:"varint,7,opt,name=active,proto3" json:"active,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *UserChannelAdded) Reset() {
@@ -9134,14 +9151,14 @@ func (x *CheckNameExistedEvent) GetClanId() int64 {
 type NotificationChannelCategorySetting struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Notification id
-	Id                   int64  `protobuf:"varint,1,opt,name=id,proto3" json:"id,omitempty"`
+	Id int64 `protobuf:"varint,1,opt,name=id,proto3" json:"id,omitempty"`
 	ChannelCategoryLabel string `protobuf:"bytes,2,opt,name=channel_category_label,json=channelCategoryLabel,proto3" json:"channel_category_label,omitempty"`
 	// Notification title
-	NotificationSettingType int32  `protobuf:"varint,3,opt,name=notification_setting_type,json=notificationSettingType,proto3" json:"notification_setting_type,omitempty"`
-	ChannelCategoryTitle    string `protobuf:"bytes,4,opt,name=channel_category_title,json=channelCategoryTitle,proto3" json:"channel_category_title,omitempty"`
-	Action                  int32  `protobuf:"varint,5,opt,name=action,proto3" json:"action,omitempty"`
-	unknownFields           protoimpl.UnknownFields
-	sizeCache               protoimpl.SizeCache
+	NotificationSettingType int32 `protobuf:"varint,3,opt,name=notification_setting_type,json=notificationSettingType,proto3" json:"notification_setting_type,omitempty"`
+	ChannelCategoryTitle string `protobuf:"bytes,4,opt,name=channel_category_title,json=channelCategoryTitle,proto3" json:"channel_category_title,omitempty"`
+	Action        int32 `protobuf:"varint,5,opt,name=action,proto3" json:"action,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *NotificationChannelCategorySetting) Reset() {
@@ -11916,13 +11933,15 @@ const file_rtapi_realtime_proto_rawDesc = "" +
 	"\tis_public\x18\x05 \x01(\bR\bisPublic\x12'\n" +
 	"\x0fsender_username\x18\x06 \x01(\tR\x0esenderUsername\x12.\n" +
 	"\x13sender_display_name\x18\a \x01(\tR\x11senderDisplayName\x12\x19\n" +
-	"\btopic_id\x18\b \x01(\x03R\atopicId\"\xa2\x01\n" +
+	"\btopic_id\x18\b \x01(\x03R\atopicId\"\xc3\x01\n" +
 	"\x10VoiceLeavedEvent\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x17\n" +
 	"\aclan_id\x18\x02 \x01(\x03R\x06clanId\x12(\n" +
 	"\x10voice_channel_id\x18\x03 \x01(\x03R\x0evoiceChannelId\x12\"\n" +
 	"\rvoice_user_id\x18\x04 \x01(\x03R\vvoiceUserId\x12\x17\n" +
-	"\apeer_id\x18\x05 \x01(\x05R\x06peerId\"\xaf\x02\n" +
+	"\apeer_id\x18\x05 \x01(\x05R\x06peerId\x12\x1f\n" +
+	"\vdevice_type\x18\x06 \x01(\tR\n" +
+	"deviceType\"\xd0\x02\n" +
 	"\x10VoiceJoinedEvent\x12\x17\n" +
 	"\aclan_id\x18\x01 \x01(\x03R\x06clanId\x12\x1b\n" +
 	"\tclan_name\x18\x02 \x01(\tR\bclanName\x12\x0e\n" +
@@ -11932,7 +11951,10 @@ const file_rtapi_realtime_proto_rawDesc = "" +
 	"\x13voice_channel_label\x18\x06 \x01(\tR\x11voiceChannelLabel\x12(\n" +
 	"\x10voice_channel_id\x18\a \x01(\x03R\x0evoiceChannelId\x12'\n" +
 	"\x0flast_screenshot\x18\b \x01(\tR\x0elastScreenshot\x12\x17\n" +
-	"\apeer_id\x18\t \x01(\x05R\x06peerId\"f\n" +
+	"\apeer_id\x18\t \x01(\x05R\x06peerId\x12\x1f\n" +
+	"\vdevice_type\x18\n" +
+	" \x01(\tR\n" +
+	"deviceType\"f\n" +
 	"\x11VoiceStartedEvent\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x17\n" +
 	"\aclan_id\x18\x02 \x01(\x03R\x06clanId\x12(\n" +
