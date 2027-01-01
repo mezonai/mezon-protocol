@@ -12483,7 +12483,9 @@ type UploadAttachmentRequest struct {
 	// channel id
 	ChannelId int64 `protobuf:"varint,7,opt,name=channel_id,json=channelId,proto3" json:"channel_id,omitempty"`
 	// need to transcode
-	TranscodeHls  bool `protobuf:"varint,8,opt,name=transcode_hls,json=transcodeHls,proto3" json:"transcode_hls,omitempty"`
+	TranscodeHls bool `protobuf:"varint,8,opt,name=transcode_hls,json=transcodeHls,proto3" json:"transcode_hls,omitempty"`
+	// Optional hex-encoded SHA-256 content hash for upload deduplication
+	Sha256        string `protobuf:"bytes,9,opt,name=sha256,proto3" json:"sha256,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -12572,6 +12574,13 @@ func (x *UploadAttachmentRequest) GetTranscodeHls() bool {
 		return x.TranscodeHls
 	}
 	return false
+}
+
+func (x *UploadAttachmentRequest) GetSha256() string {
+	if x != nil {
+		return x.Sha256
+	}
+	return ""
 }
 
 type ListMessageMentionRequest struct {
@@ -31063,7 +31072,7 @@ const file_api_proto_rawDesc = "" +
 	"\x1cUploadBatchAttachmentRequest\x12E\n" +
 	"\fupload_files\x18\x01 \x03(\v2\".mezon.api.UploadAttachmentRequestR\vuploadFiles\"[\n" +
 	"\x15UploadAttachmentBatch\x12B\n" +
-	"\x0euploaded_files\x18\x01 \x03(\v2\x1b.mezon.api.UploadAttachmentR\ruploadedFiles\"\xf6\x01\n" +
+	"\x0euploaded_files\x18\x01 \x03(\v2\x1b.mezon.api.UploadAttachmentR\ruploadedFiles\"\x8e\x02\n" +
 	"\x17UploadAttachmentRequest\x12\x1a\n" +
 	"\bfilename\x18\x01 \x01(\tR\bfilename\x12\x1a\n" +
 	"\bfiletype\x18\x02 \x01(\tR\bfiletype\x12\x12\n" +
@@ -31074,7 +31083,8 @@ const file_api_proto_rawDesc = "" +
 	"part_count\x18\x06 \x01(\x05R\tpartCount\x12\x1d\n" +
 	"\n" +
 	"channel_id\x18\a \x01(\x03R\tchannelId\x12#\n" +
-	"\rtranscode_hls\x18\b \x01(\bR\ftranscodeHls\"c\n" +
+	"\rtranscode_hls\x18\b \x01(\bR\ftranscodeHls\x12\x16\n" +
+	"\x06sha256\x18\t \x01(\tR\x06sha256\"c\n" +
 	"\x19ListMessageMentionRequest\x12\x14\n" +
 	"\x05limit\x18\x01 \x01(\x05R\x05limit\x12\x18\n" +
 	"\aforward\x18\x02 \x01(\bR\aforward\x12\x16\n" +

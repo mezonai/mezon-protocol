@@ -1999,6 +1999,8 @@ message UploadAttachmentRequest {
   int64 channel_id = 7;
   // need to transcode
   bool transcode_hls = 8;
+  // Optional hex-encoded SHA-256 content hash for upload deduplication
+  string sha256 = 9;
 }
 
 message ListMessageMentionRequest {
